@@ -1,1166 +1,176 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>貓尾草丨接待台帳</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓尾草 薪水結算</title>
 <style>
-  :root{
-    --ink:#17111a;
-    --panel:#1f1620;
-    --panel-2:#271b29;
-    --line:#4a3a45;
-    --line-soft:#382c37;
-    --brass:#c9a15d;
-    --brass-soft:#8a744a;
-    --ivory:#f0e6d8;
-    --ivory-dim:#a99c9f;
-    --wine:#8c3b4a;
-    --wine-soft:#5f2c36;
-    --ok:#7f9a6a;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--ink);
-    background-image:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,161,93,0.08), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(140,59,74,0.10), transparent 60%);
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    min-height:100vh;
-    padding:40px 20px 80px;
-  }
-  .wrap{max-width:1160px;margin:0 auto;}
-
-  .home-link{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:13px;color:var(--ivory-dim);text-decoration:none;
-    margin-bottom:12px;transition:color .15s ease;
-  }
-  .home-link:hover{color:var(--brass);}
-
-  header.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:16px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:20px;
-    margin-bottom:24px;
-  }
-  .brand{display:flex;align-items:baseline;gap:14px;}
-  .brand .mark{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:16px;
-    letter-spacing:0.15em;
-    color:var(--brass);
-    border:1px solid var(--brass-soft);
-    padding:4px 10px;
-    border-radius:3px;
-  }
-  h1{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:30px;
-    margin:0;
-    letter-spacing:0.03em;
-    color:var(--ivory);
-  }
-  .month-field{
-    display:flex;align-items:center;gap:8px;
-    font-size:15px;color:var(--ivory-dim);
-  }
-  .month-field input{
-    background:transparent;
-    border:none;
-    border-bottom:1px solid var(--line);
-    color:var(--brass);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:17px;
-    padding:2px 4px;
-    width:130px;
-  }
-  .month-field input:focus{outline:none;border-bottom-color:var(--brass);}
-
-  .save-status{
-    font-size:14px;color:var(--ivory-dim);
-    display:flex;align-items:center;gap:6px;
-    margin-top:6px;
-  }
-  .save-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);transition:opacity .3s;}
-  .save-dot.saving{background:var(--brass);}
-
-  h2.section-title{
-    font-family:'Noto Serif TC', serif;
-    font-size:17px;
-    font-weight:700;
-    color:var(--brass);
-    letter-spacing:0.04em;
-    margin:0 0 12px;
-  }
-
-  /* rules panel */
-  .rules-panel{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:26px;
-  }
-
-  /* collapsible employee panel */
-  details.rules-panel{padding:0;}
-  details.rules-panel > summary{
-    list-style:none;
-    cursor:pointer;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    font-family:'Noto Serif TC', serif;
-    font-size:17px;
-    font-weight:700;
-    color:var(--brass);
-    letter-spacing:0.04em;
-  }
-  details.rules-panel > summary::-webkit-details-marker{display:none;}
-  details.rules-panel > summary .emp-arrow{
-    font-size:13px;color:var(--brass-soft);transition:transform .2s ease;flex:0 0 auto;
-  }
-  details.rules-panel[open] > summary .emp-arrow{transform:rotate(180deg);}
-  details.rules-panel > summary:hover{background:var(--panel-2);}
-  .emp-collapsible-body{padding:16px 20px 18px;border-top:1px solid var(--line-soft);}
-
-  .rules-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
-    gap:14px;
-  }
-  .rule-card{
-    background:var(--panel-2);
-    border:1px solid var(--line-soft);
-    border-radius:8px;
-    padding:14px 16px;
-  }
-  .rule-card .pos-name{
-    font-family:'Noto Serif TC', serif;
-    font-size:16px;
-    font-weight:700;
-    color:var(--ivory);
-    margin-bottom:10px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .rule-card .pos-tag{
-    font-size:12px;
-    letter-spacing:0.05em;
-    color:var(--ivory-dim);
-    border:1px solid var(--line);
-    padding:2px 6px;
-    border-radius:3px;
-  }
-  .rule-field{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:5px 0;
-    border-bottom:1px dashed var(--line-soft);
-    font-size:14.5px;
-    color:var(--ivory-dim);
-  }
-  .rule-field:last-child{border-bottom:none;}
-  .rule-field input{
-    background:transparent;
-    border:none;
-    border-bottom:1px solid var(--line);
-    color:var(--brass);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:15px;
-    text-align:right;
-    width:80px;
-    padding:2px 2px;
-  }
-  .rule-field input:focus{outline:none;border-bottom-color:var(--brass);}
-  .rule-field.disabled{opacity:0.4;}
-  .rule-field.disabled input{pointer-events:none;}
-
-  .hint{font-size:13px;color:var(--ivory-dim);line-height:1.6;margin:0 0 14px;}
-
-  .employee-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
-  .employee-row{
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    background:var(--panel-2);border:1px solid var(--line-soft);
-    border-radius:8px;padding:10px 14px;
-  }
-  .employee-row .emp-name{
-    font-family:'Noto Serif TC', serif;font-size:15px;font-weight:700;
-    color:var(--ivory);min-width:80px;
-  }
-  .employee-row .emp-positions{display:flex;flex-wrap:wrap;gap:6px;flex:1;}
-  .pos-checkbox{
-    display:flex;align-items:center;gap:5px;
-    background:var(--panel);border:1px solid var(--line-soft);
-    border-radius:14px;padding:4px 10px 4px 8px;
-    font-size:12.5px;color:var(--ivory-dim);cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
-  .pos-checkbox input{accent-color:var(--brass);cursor:pointer;}
-  .pos-checkbox:has(input:checked){border-color:var(--brass-soft);color:var(--ivory);}
-  .employee-row .del-emp-btn{
-    flex:0 0 auto;background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:17px;line-height:1;padding:4px 6px;border-radius:5px;
-  }
-  .employee-row .del-emp-btn:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .add-employee-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line-soft);}
-  .add-employee-row input[type=text]{
-    background:var(--panel-2);border:1px solid var(--line-soft);color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;font-size:14px;padding:8px 12px;
-    border-radius:6px;min-width:120px;
-  }
-  .add-employee-positions{display:flex;flex-wrap:wrap;gap:6px;}
-
-  .note-card{
-    background:var(--panel-2);
-    border:1px dashed var(--line);
-    border-radius:8px;
-    padding:14px 16px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    color:var(--ivory-dim);
-    font-size:14.5px;
-    line-height:1.6;
-  }
-  .note-card .pos-name{
-    font-family:'Noto Serif TC', serif;
-    font-size:16px;
-    font-weight:700;
-    color:var(--ivory-dim);
-    margin-bottom:6px;
-  }
-
-  /* ledger table */
-  .ledger{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    overflow:hidden;
-    margin-bottom:24px;
-  }
-  .ledger-scroll{overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;min-width:2100px;}
-  thead th{
-    text-align:left;
-    font-size:13px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--brass);
-    font-weight:500;
-    padding:14px 10px;
-    border-bottom:1px solid var(--brass-soft);
-    white-space:nowrap;
-  }
-  thead th.num{text-align:right;}
-  tbody td{
-    padding:11px 10px;
-    border-bottom:1px solid var(--line-soft);
-    vertical-align:middle;
-  }
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{filter:brightness(1.2);}
-  tbody tr.paid-row{opacity:0.5;}
-  tbody tr.paid-row .col-name select,
-  tbody tr.paid-row .col-pos select{text-decoration:line-through;}
-  .paid-check{
-    width:17px;height:17px;
-    accent-color:var(--brass);
-    cursor:pointer;
-  }
-
-  td input[type=text], td input[type=number], td input[type=date], td select{
-    background:transparent;
-    border:1px solid transparent;
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15.5px;
-    padding:6px 7px;
-    border-radius:5px;
-    width:100%;
-    transition:border-color .15s, background .15s;
-  }
-  td select{appearance:none;-webkit-appearance:none;background-image:none;cursor:pointer;}
-  td select option{background:var(--panel);color:var(--ivory);}
-  td input[type=number]{
-    font-family:'IBM Plex Mono', monospace;
-    text-align:right;
-  }
-  td input[type=date]{font-family:'IBM Plex Mono', monospace;font-size:14.5px;}
-  td input:hover, td select:hover{background:rgba(255,255,255,0.03);}
-  td input:focus, td select:focus{outline:none;border-color:var(--brass-soft);background:rgba(201,161,93,0.06);}
-
-  .col-date{width:118px;}
-  .col-paid{width:36px;text-align:center;}
-  .col-name{width:132px;}
-  .col-pos{width:100px;}
-  .col-n{width:70px;}
-  .col-hours{width:82px;}
-  .col-sessions{width:74px;}
-  .col-guests{width:84px;}
-  .col-calc{width:112px;}
-  .col-total{width:122px;}
-  .col-note{min-width:130px;}
-  .col-res-date{width:100px;}
-  .col-res-name{width:120px;}
-  .col-res-staff{width:120px;}
-  .col-res-start{width:90px;}
-  .col-res-sessions{width:80px;}
-  .res-date-row, .res-time-row{display:flex;align-items:center;gap:3px;}
-  .res-date-row span, .res-time-row span{font-size:12px;color:var(--ivory-dim);flex:0 0 auto;}
-  .res-date-row input, .res-time-row input{width:0;flex:1;min-width:28px;text-align:center;padding:6px 3px;font-size:13.5px;}
-  table.table-compact{min-width:760px;}
-  .col-del{width:36px;text-align:center;}
-
-  .computed{color:var(--ivory);font-family:'IBM Plex Mono', monospace;text-align:right;padding-right:6px;font-size:15px;}
-  .computed.total{color:var(--brass);font-weight:500;}
-  .computed.dim{color:var(--ivory-dim);}
-  .computed.cut{color:var(--wine);}
-
-  .del-btn{
-    background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:18px;line-height:1;
-    padding:6px;border-radius:5px;
-  }
-  .del-btn:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .ledger-foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 20px;
-    background:var(--panel-2);
-    border-top:1px solid var(--line-soft);
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .add-btn{
-    background:transparent;
-    border:1px solid var(--brass-soft);
-    color:var(--brass);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15px;
-    padding:8px 16px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:background .15s, border-color .15s;
-  }
-  .add-btn:hover{background:rgba(201,161,93,0.1);border-color:var(--brass);}
-  .clear-entries-btn{
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--ivory-dim);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:12.5px;
-    padding:8px 14px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
-  .clear-entries-btn:hover{border-color:var(--wine);color:var(--wine);}
-  .foot-hint{font-size:14px;color:var(--ivory-dim);}
-
-  .empty{
-    text-align:center;
-    padding:50px 20px;
-    color:var(--ivory-dim);
-    font-size:15.5px;
-  }
-
-  /* summary section */
-  .summary-row{
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:20px;
-    align-items:start;
-  }
-  @media (max-width:820px){
-    .summary-row{grid-template-columns:1fr;}
-    table{min-width:2100px;}
-  }
-
-  .by-employee{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:18px 20px;
-  }
-  .emp-line{
-    display:grid;
-    grid-template-columns:1fr auto auto auto;
-    gap:14px;
-    align-items:baseline;
-    padding:9px 0;
-    border-bottom:1px dashed var(--line-soft);
-    font-size:15px;
-  }
-  .emp-line:last-child{border-bottom:none;}
-  .emp-line .nm{color:var(--ivory);font-weight:500;}
-  .emp-line .meta{color:var(--ivory-dim);font-size:13.5px;font-family:'IBM Plex Mono', monospace;}
-  .emp-line .amt{color:var(--brass);font-family:'IBM Plex Mono', monospace;font-weight:500;text-align:right;}
-
-  .receipt{
-    position:relative;
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:22px 24px 20px;
-  }
-  .receipt::before, .receipt::after{
-    content:"";
-    position:absolute;left:0;right:0;height:8px;
-    background-image:radial-gradient(circle at 6px 4px, var(--ink) 4px, transparent 4.5px);
-    background-size:14px 8px;
-    background-repeat:repeat-x;
-  }
-  .receipt::before{top:-4px;}
-  .receipt::after{bottom:-4px;transform:rotate(180deg);}
-  .receipt h2{margin:0 0 14px;}
-  .receipt-line{
-    display:flex;justify-content:space-between;
-    font-size:15.5px;
-    padding:7px 0;
-    border-bottom:1px dashed var(--line-soft);
-    color:var(--ivory-dim);
-  }
-  .receipt-line span.v{font-family:'IBM Plex Mono', monospace;color:var(--ivory);}
-  .receipt-line.grand{
-    border-bottom:none;margin-top:6px;padding-top:14px;
-    border-top:1px solid var(--brass-soft);
-  }
-  .receipt-line.grand .k{font-family:'Noto Serif TC', serif;font-size:18px;color:var(--ivory);font-weight:700;}
-  .receipt-line.grand .v{font-size:24px;color:var(--brass);font-weight:500;}
-
-  .side-card{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-top:12px;
-  }
-  .side-card h3{font-family:'Noto Serif TC', serif;font-size:15px;font-weight:700;margin:0 0 8px;color:var(--brass);}
-  .side-card p{font-size:14.5px;color:var(--ivory-dim);line-height:1.6;margin:0 0 10px;}
-  .ghost-btn{
-    width:100%;background:transparent;border:1px solid var(--line);
-    color:var(--ivory-dim);font-family:'Noto Sans TC', sans-serif;font-size:14.5px;
-    padding:8px 10px;border-radius:6px;cursor:pointer;
-    transition:border-color .15s,color .15s;
-  }
-  .ghost-btn:hover{border-color:var(--wine);color:var(--wine);}
-
-  ::selection{background:var(--brass-soft);color:var(--ink);}
+:root{--bg:#eef2ee;--card:#fff;--ink:#1f2a1f;--mute:#5d6b5d;--line:#cfd9cf;--accent:#3f5a3a;--accent-ink:#fff;--warn:#9a3b2e;--soft:#e2eae2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161c16;--card:#202820;--ink:#e6ede6;--mute:#9aa99a;--line:#35423a;--accent:#8fb585;--accent-ink:#142014;--warn:#e08a7b;--soft:#2a352b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+main{max-width:920px;margin:0 auto}
+.home-link{display:inline-block;margin-bottom:10px;color:var(--mute);text-decoration:none;font-size:.9rem}
+.home-link:hover{color:var(--accent)}
+h1{font-size:1.5rem;margin:0 0 2px;letter-spacing:.04em}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+label{color:var(--mute);font-size:.9rem}
+input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:36px}
+input[type=number]{width:110px}
+input.name{width:170px}
+button{cursor:pointer}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.x{padding:2px 8px;color:var(--warn)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.item{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.chip{display:inline-flex;gap:4px;align-items:center;background:var(--soft);border-radius:99px;padding:2px 4px 2px 10px;font-size:.85rem}
+.chip button{border:0;background:none;min-height:0;padding:0 6px;color:var(--warn)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500;font-size:.9rem}
+tfoot td{font-weight:600;border-bottom:0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.sum div{background:var(--soft);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
+.sum .big{font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.neg{color:var(--warn)}
+.note{color:var(--mute);font-size:.85rem;margin:8px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a href="index.html" class="home-link">← 回工具箱</a>
-
-  <header class="top">
-    <div>
-      <div class="brand">
-        <span class="mark">貓尾草</span>
-        <h1>接待台帳</h1>
-      </div>
-      <div class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveText">已儲存</span></div>
-    </div>
-    <div class="month-field">
-      日期
-      <input type="date" id="dateLabel" value="2026-08-18">
-    </div>
-  </header>
-
-  <div class="rules-panel">
-    <h2 class="section-title">職位薪水計算</h2>
-    <div class="rules-grid" id="rulesGrid"></div>
-  </div>
-
-  <div class="ledger">
-    <h2 class="section-title" style="padding:18px 20px 0;">每日紀錄（日結）</h2>
-    <div class="ledger-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th class="col-paid"></th>
-          <th class="col-name">姓名</th>
-          <th class="col-pos">職位</th>
-          <th class="num col-n">工時</th>
-          <th class="num col-n" title="小魚乾">小魚乾</th>
-          <th class="num col-n" title="交響樂">交響樂</th>
-          <th class="num col-n" title="特殊服務">特殊服務</th>
-          <th class="num col-n" title="吸貓派對">吸貓派對</th>
-          <th class="num col-n" title="與貓咪合照次數（僅攝影，每次預設含1隻貓）">合照</th>
-          <th class="num col-n" title="合照時額外增加的貓咪總數（僅攝影）">加貓</th>
-          <th class="num col-n" title="這位店貓被拍攝的次數（僅店貓，每次可得固定金額）">被拍</th>
-          <th class="num col-n" title="傷口包紮（僅醫護）">包紮</th>
-          <th class="num col-n" title="喵喵健康針（僅醫護）">健康針</th>
-          <th class="num col-calc">時薪收入</th>
-          <th class="num col-calc">服務收入</th>
-          <th class="num col-calc">店家抽成</th>
-          <th class="num col-calc">被拍貓分潤</th>
-          <th class="num col-total">當日應發</th>
-          <th class="col-note">備註</th>
-          <th class="col-del"></th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    </div>
-    <div class="empty" id="emptyState" style="display:none;">目前沒有紀錄，點下方按鈕新增第一筆。</div>
-    <div class="ledger-foot">
-      <button class="add-btn" id="addRow">+ 新增每日紀錄</button>
-      <span class="foot-hint" id="countHint">共 0 筆紀錄</span>
-      <button class="clear-entries-btn" id="clearEntriesBtn" type="button">清空本日紀錄</button>
-    </div>
-  </div>
-
-  <div class="ledger">
-    <h2 class="section-title" style="padding:18px 20px 0;">預約</h2>
-    <div class="ledger-scroll">
-    <table class="table-compact">
-      <thead>
-        <tr>
-          <th class="col-res-date">日期</th>
-          <th class="col-res-name">姓名</th>
-          <th class="col-res-staff">指名人員</th>
-          <th class="col-res-start">開始時間</th>
-          <th class="num col-res-sessions">節數</th>
-          <th class="col-note">備註</th>
-          <th class="col-del"></th>
-        </tr>
-      </thead>
-      <tbody id="resTbody"></tbody>
-    </table>
-    </div>
-    <div class="empty" id="resEmptyState" style="display:none;">目前沒有預約，點下方按鈕新增第一筆。</div>
-    <div class="ledger-foot">
-      <button class="add-btn" id="addResRow">+ 新增預約</button>
-      <span class="foot-hint" id="resCountHint">共 0 筆預約</span>
-    </div>
-  </div>
-
-  <div class="rules-panel">
-    <h2 class="section-title">自由筆記</h2>
-    <textarea id="freeNotes" placeholder="" style="width:100%;min-height:120px;resize:vertical;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ivory);font-family:'Noto Sans TC',sans-serif;font-size:15px;padding:12px 14px;line-height:1.7;"></textarea>
-  </div>
-
-  <div class="summary-row">
-    <div class="by-employee">
-      <h2 class="section-title">依員工彙總</h2>
-      <div id="empList"></div>
-    </div>
-    <div>
-      <div class="receipt">
-        <h2 class="section-title">全店彙總</h2>
-        <div class="receipt-line"><span>紀錄筆數</span><span class="v" id="sumCount">0 筆</span></div>
-        <div class="receipt-line"><span>總工時</span><span class="v" id="sumHours">0</span></div>
-        <div class="receipt-line"><span>服務總收入</span><span class="v" id="sumRevenue">$0</span></div>
-        <div class="receipt-line"><span>店家抽成合計</span><span class="v" id="sumCut">$0</span></div>
-        <div class="receipt-line" id="sumNetLine" style="display:none;"><span>店淨利潤＋入場費</span><span class="v" id="sumNet">$0</span></div>
-        <div class="receipt-line" id="sumShareLine" style="display:none;"><span>股東分潤應得</span><span class="v" id="sumShare">$0</span></div>
-        <div class="receipt-line" id="sumCatWarnLine" style="display:none;"><span style="color:var(--wine);">⚠ 合照貓數與被拍紀錄不符</span><span class="v" id="sumCatWarn"></span></div>
-        <div class="receipt-line grand"><span class="k">應發薪資總額</span><span class="v" id="sumTotal">$0</span></div>
-      </div>
-    </div>
-  </div>
-
-  <details class="rules-panel" open>
-    <summary>員工管理 <span class="emp-arrow">▾</span></summary>
-    <div class="emp-collapsible-body">
-      <p class="hint">在這裡新增／刪除員工、調整每位員工可選的職位，不用再找我改程式碼。刪除員工不會刪掉他過去的每日紀錄。</p>
-      <div id="employeeList" class="employee-list"></div>
-      <div class="add-employee-row">
-        <input type="text" id="newEmployeeName" placeholder="新員工姓名" maxlength="20">
-        <div class="add-employee-positions" id="newEmployeePositions"></div>
-        <button class="add-btn" id="addEmployeeBtn" type="button">＋ 新增員工</button>
-      </div>
-    </div>
-  </details>
-
-</div>
-
+<main>
+<a href="index.html" class="home-link">← 回工具箱</a>
+<h1>貓尾草 薪水結算</h1>
+<p class="sub">貓掌櫃每晚填寫,下方自動計算。資料存在這台裝置的瀏覽器中。</p>
+<div id="app"></div>
+</main>
 <script>
-const STORAGE_KEY = 'neko-payroll:state-v2';
-
-const POSITIONS = ['店貓','醫護','攝影','保安','股東'];
-const POSITION_COLORS = {
-  '店貓': '#d4a373',
-  '醫護': '#7fb3a8',
-  '攝影': '#a3607e',
-  '保安': '#6f8fae',
-  '股東': '#c9a15d'
+const ITEMS={
+ can:{n:"特級優質罐罐",p:30000,t:"s"},
+ sym:{n:"貓咪交響樂",p:100000,t:"s"},
+ spec:{n:"貓咪限定服務",p:300000,t:"s"},
+ heal:{n:"貓咪治癒",p:100000,t:"s"},
+ shot:{n:"喵喵健康針",p:300000,t:"s"},
+ photo:{n:"留影喵念",p:300000,t:"photo"},
+ party:{n:"吸貓派對",p:500000,t:"party"}
 };
+const ROLES={norm:{n:"一般(店貓/治癒喵/攝影獅)",r:30000},guard:{n:"喵衛",r:100000}};
+const ROSTER=["Winnie","一十木音也","米哈獅","西札伊","呼啊啊","長尾貓鯊","紅豆泥臭臭","破貓","累累","雪賢","晷藍","奧爾古斯塔斯","餘煙","醺柒"];
+const KEY="cattail-payroll-v1";
+const fmt=n=>(n<0?"-":"")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let uid=Date.now();const nid=()=>++uid;
+const fresh=()=>({date:new Date().toISOString().slice(0,10),guests:0,fee:50000,staff:[],sales:[]});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const name=id=>{const s=S.staff.find(x=>x.id==id);return s?(s.name||"(未命名)"):"?"};
+const nameOpts=s=>{const l=ROSTER.includes(s.name)||!s.name?ROSTER:[s.name,...ROSTER];return '<option value="">選擇名字</option>'+l.map(n=>`<option value="${esc(n)}"${n===s.name?" selected":""}${S.staff.some(o=>o!==s&&o.name===n)?" disabled":""}>${esc(n)}</option>`).join("")};
+const staffOpts=(sel,skip)=>'<option value="">選擇店員</option>'+S.staff.map(s=>`<option value="${s.id}"${s.id==sel?" selected":""}>${esc(s.name||"(未命名)")}</option>`).join("");
 
-// 職位規則：services=可記錄一般服務、medical=醫護專屬服務、photo=合照(攝影)、cat=可被拍攝(店貓)
-const DEFAULT_RULES = {
-  '店貓': { hourly: 30000, services: true, cat: true },
-  '醫護': { hourly: 30000, services: true, medical: true },
-  '攝影': { hourly: 30000, services: true, photo: true },
-  '保安': { hourly: 100000 },
-  '股東': { mode: 'revenue_share', sharePercent: 80, entranceFee: 0 }
-};
-// 服務價目與抽成
-const DEFAULT_PRICES = {
-  fish: 30000, symphony: 100000, special: 300000, party: 50000,
-  wound: 100000, shot: 300000,
-  photo: 300000, extraCat: 50000, catPay: 30000,
-  serviceCut: 30, photoCut: 20
-};
-
-// 員工名冊預設值：每位員工只能選擇這裡列出的職位（多職位的員工可在紀錄裡切換）
-// 實際使用的名冊存在 state.employeeRoster 裡，可以透過「員工管理」面板編輯
-const DEFAULT_EMPLOYEE_ROSTER = {};
-
-let state = {
-  date: todayStr(),
-  rules: JSON.parse(JSON.stringify(DEFAULT_RULES)),
-  prices: JSON.parse(JSON.stringify(DEFAULT_PRICES)),
-  employeeRoster: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEE_ROSTER)),
-  entries: [],
-  reservations: [],
-  notes: ''
-};
-
-function uid(){ return 'r' + Math.random().toString(36).slice(2, 9); }
-// 營業日：凌晨 6 點以前仍算前一天（夜間營業跨過午夜時，日期不會提早跳到隔天）
-const BUSINESS_DAY_START_HOUR = 6;
-function businessDate(){
-  return new Date(Date.now() - BUSINESS_DAY_START_HOUR * 3600 * 1000);
-}
-function todayStr(){
-  const d = businessDate();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-}
-function fmtMoney(n){
-  n = Math.round(Number(n) || 0);
-  return '$' + n.toLocaleString('en-US');
-}
-function escapeAttr(s){
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function calc(){
+ const pay={},sales=[];let store=0,rev=0;
+ S.staff.forEach(s=>pay[s.id]=0);
+ const give=(id,v)=>{if(id!=="" &&id!=null&&id in pay)pay[id]+=v};
+ S.sales.forEach(x=>{
+  const it=ITEMS[x.item];let tot=0,st=0;
+  if(it.t==="s"){tot=it.p*(x.qty||1);st=tot*.3;give(x.who,tot*.7)}
+  else if(it.t==="photo"){const n=x.extras.length;tot=it.p+50000*n;const rem=tot-30000*n;st=rem*.2;give(x.who,rem*.8);x.extras.forEach(e=>give(e,30000))}
+  else{tot=it.p;x.cats.forEach(c=>give(c,50000));st=tot-50000*x.cats.length}
+  store+=st;rev+=tot;
+ });
+ const entrance=S.guests*S.fee;
+ const base={};let baseTot=0;
+ S.staff.forEach(s=>{base[s.id]=ROLES[s.role].r*s.hours;baseTot+=base[s.id]});
+ const net=entrance+store-baseTot;
+ return{pay,base,baseTot,store,rev,entrance,net};
 }
 
-function newEntry(){
-  return {
-    id: uid(),
-    name: '',
-    position: '',
-    hours: 0,
-    fish: 0, symphony: 0, special: 0, party: 0,
-    photo: 0, extraCats: 0, photographed: 0,
-    wound: 0, shot: 0,
-    note: '',
-    paid: false
-  };
+function render(){
+ const c=calc();
+ let h=`<section><h2>當晚資料</h2><div class="row">
+ <label>日期 <input type="date" data-k="date" value="${S.date}"></label>
+ <label>入場人數 <input type="number" min="0" data-k="guests" value="${S.guests}"></label>
+ <label>入場費/人 <input type="number" min="0" step="1000" data-k="fee" value="${S.fee}"></label>
+ </div>
+ <p class="note">入場費收入:${fmt(c.entrance)} Gil</p></section>`;
+
+ h+=`<section><h2>店員與工時(0.5 小時為單位)</h2>`;
+ S.staff.forEach(s=>{h+=`<div class="row" data-sid="${s.id}">
+  <select data-f="name">${nameOpts(s)}</select>
+  <select data-f="role">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}"${k===s.role?" selected":""}>${r.n}</option>`).join("")}</select>
+  <label>時數 <input type="number" min="0" step="0.5" data-f="hours" value="${s.hours}"></label>
+  <span class="note">底薪 ${fmt(c.base[s.id])}</span>
+  <button class="x" data-act="delstaff" aria-label="刪除店員">刪除</button></div>`});
+ h+=`<button data-act="addstaff">新增店員</button></section>`;
+
+ h+=`<section><h2>銷售紀錄</h2>`;
+ S.sales.forEach(x=>{const it=ITEMS[x.item];
+  h+=`<div class="item" data-xid="${x.id}"><div class="row">
+  <input class="name" data-f="guest" value="${esc(x.guest||"")}" placeholder="客人名字@伺服器" aria-label="客人名字">
+  <select data-f="item">${Object.entries(ITEMS).map(([k,v])=>`<option value="${k}"${k===x.item?" selected":""}>${v.n} ${fmt(v.p)}</option>`).join("")}</select>`;
+  if(it.t==="s")h+=`<select data-f="who">${staffOpts(x.who)}</select><label>份數 <input type="number" min="1" data-f="qty" value="${x.qty}" style="width:70px"></label>`;
+  if(it.t==="photo")h+=`<label>攝影獅 <select data-f="who">${staffOpts(x.who)}</select></label>`;
+  h+=`<button class="x" data-act="delsale" aria-label="刪除紀錄">刪除</button></div>`;
+  if(it.t!=="s"){const key=it.t==="photo"?"extras":"cats";
+   h+=`<div class="row"><label>${it.t==="photo"?"額外入鏡的貓(每隻客人加 50,000)":"參加的貓(每隻 50,000)"}</label>`+
+   x[key].map(id=>`<span class="chip">${esc(name(id))}<button data-act="rm" data-key="${key}" data-id="${id}" aria-label="移除">×</button></span>`).join("")+
+   `<select data-add="${key}">${staffOpts("")}</select></div>`;
+   if(it.t==="party"&&x.cats.length>10)h+=`<p class="note neg">超過 10 隻,店家補貼 ${fmt((x.cats.length-10)*50000)} Gil</p>`}
+  h+=`</div>`});
+ h+=`<div class="row" style="margin-top:10px"><button class="pri" data-act="addsale">新增一筆銷售</button></div></section>`;
+
+ h+=`<section><h2>結算</h2><div class="tbl"><table><thead><tr><th>店員</th><th>工時</th><th>底薪</th><th>服務分成</th><th>應發</th></tr></thead><tbody>`;
+ S.staff.forEach(s=>{h+=`<tr><td>${esc(s.name||"(未命名)")}</td><td>${s.hours}</td><td>${fmt(c.base[s.id])}</td><td>${fmt(c.pay[s.id])}</td><td>${fmt(c.base[s.id]+c.pay[s.id])}</td></tr>`});
+ const sv=Object.values(c.pay).reduce((a,b)=>a+b,0);
+ h+=`</tbody><tfoot><tr><td>合計</td><td></td><td>${fmt(c.baseTot)}</td><td>${fmt(sv)}</td><td>${fmt(c.baseTot+sv)}</td></tr></tfoot></table></div>
+ <div class="sum" style="margin-top:12px">
+ <div><span>入場費</span><span>${fmt(c.entrance)}</span></div>
+ <div><span>服務營收</span><span>${fmt(c.rev)}</span></div>
+ <div><span>店家服務收入</span><span>${fmt(c.store)}</span></div>
+ <div><span>底薪支出</span><span>-${fmt(c.baseTot)}</span></div>
+ <div class="big"><span>淨利</span><span>${fmt(c.net)}</span></div>
+ <div><span>店家(2 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.2)}</span></div>
+ <div><span>股東(8 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.8)}</span></div></div>
+ <p class="note">淨利 = 入場費 + 店家服務收入 − 底薪。淨利為負時,分配金額也會是負數。</p>
+ <div class="row" style="margin-top:10px"><button data-act="copy">複製結算文字</button><button data-act="reset">清空本晚(保留店員)</button></div><p class="note" id="msg"></p></section>`;
+ document.getElementById("app").innerHTML=h;
 }
 
-function newReservation(){
-  const now = businessDate();
-  return {
-    id: uid(),
-    month: now.getMonth() + 1,
-    day: now.getDate(),
-    name: '',
-    staff: '',
-    hour: '',
-    minute: '',
-    sessions: 0,
-    note: ''
-  };
-}
-
-const NUM_FIELDS = ['hours','fish','symphony','special','party','photo','extraCats','photographed','wound','shot'];
-
-function calcEntry(entry){
-  const r = state.rules[entry.position] || {};
-  const P = state.prices;
-  const n = v => Number(v) || 0;
-  const isShare = r.mode === 'revenue_share';
-  const hourlyPay = isShare ? 0 : n(entry.hours) * n(r.hourly);
-  const general = r.services
-    ? n(entry.fish)*n(P.fish) + n(entry.symphony)*n(P.symphony) + n(entry.special)*n(P.special) + n(entry.party)*n(P.party)
-    : 0;
-  const medical = r.medical ? n(entry.wound)*n(P.wound) + n(entry.shot)*n(P.shot) : 0;
-  const svcGross = general + medical;
-  const svcCut = svcGross * n(P.serviceCut) / 100;
-
-  // 合照：被拍攝貓咪先分走固定金額，剩下的再由店家抽成
-  let photoRevenue = 0, photoCut = 0, catOut = 0, cats = 0;
-  if(r.photo){
-    cats = n(entry.photo) + n(entry.extraCats);
-    photoRevenue = n(entry.photo)*n(P.photo) + n(entry.extraCats)*n(P.extraCat);
-    catOut = cats * n(P.catPay);
-    photoCut = (photoRevenue - catOut) * n(P.photoCut) / 100;
-  }
-  const catIn = r.cat ? n(entry.photographed) * n(P.catPay) : 0;   // 被拍攝貓可得，不抽成
-
-  const gross = svcGross + photoRevenue;
-  const storeCut = svcCut + photoCut;
-  const total = hourlyPay + gross - storeCut + catIn - catOut;
-  return { hourlyPay, gross, storeCut, catIn, catOut, cats, total };
-}
-
-async function persistState(){
-  const payload = JSON.stringify(state);
-  let lastError = null;
-  if(window.storage && typeof window.storage.set === 'function'){
-    try{
-      await window.storage.set(STORAGE_KEY, payload, false);
-      return true;
-    }catch(e){ lastError = e; }
-  }
-  try{
-    localStorage.setItem(STORAGE_KEY, payload);
-    return true;
-  }catch(e){ lastError = e; }
-  throw lastError || new Error('no storage available');
-}
-
-async function loadState(){
-  if(window.storage && typeof window.storage.get === 'function'){
-    try{
-      const result = await window.storage.get(STORAGE_KEY, false);
-      if(result && result.value) return result.value;
-    }catch(e){ /* fall through to localStorage */ }
-  }
-  try{
-    const v = localStorage.getItem(STORAGE_KEY);
-    if(v) return v;
-  }catch(e){ /* no storage available at all */ }
-  return null;
-}
-
-let saveTimer = null;
-function scheduleSave(){
-  const dot = document.getElementById('saveDot');
-  const text = document.getElementById('saveText');
-  dot.classList.add('saving');
-  text.textContent = '儲存中…';
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    try{
-      await persistState();
-      dot.classList.remove('saving');
-      text.textContent = '已儲存';
-    }catch(e){
-      dot.classList.remove('saving');
-      text.textContent = '儲存失敗，請確認網路或改用工具箱首頁的備份功能';
-    }
-  }, 400);
-}
-
-function renderRules(){
-  const grid = document.getElementById('rulesGrid');
-  grid.innerHTML = '';
-  POSITIONS.forEach(pos => {
-    const r = state.rules[pos];
-    const color = POSITION_COLORS[pos] || 'var(--brass)';
-    const card = document.createElement('div');
-    card.className = 'rule-card';
-    card.style.boxShadow = `inset 4px 0 0 ${color}`;
-    card.style.background = `${color}1f`;
-    if(r.mode === 'revenue_share'){
-      card.innerHTML = `
-        <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">淨利分潤</span></div>
-        <div class="rule-field"><span>（店淨利潤＋入場費）抽成 %</span><input type="number" data-pos="${pos}" data-key="sharePercent" value="${r.sharePercent}" min="0" max="100" step="1"></div>
-        <div class="rule-field"><span>入場費金額（手動輸入）</span><input type="number" data-pos="${pos}" data-key="entranceFee" value="${r.entranceFee}" min="0" step="1000"></div>
-        <p style="margin:8px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">應得＝（店家抽成收入＋入場費金額－全部時薪支出）× 抽成%。店家抽成與時薪會自動抓「每日紀錄」。</p>
-      `;
-    }else{
-      card.innerHTML = `
-        <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">${r.services ? '時薪＋服務' : '純時薪'}</span></div>
-        <div class="rule-field"><span>時薪</span><input type="number" data-pos="${pos}" data-key="hourly" value="${r.hourly}" min="0" step="1000"></div>
-      `;
-    }
-    grid.appendChild(card);
-  });
-
-  const P = state.prices;
-  const money = (key, label) => `<div class="rule-field"><span>${label}</span><input type="number" data-price="${key}" value="${P[key]}" min="0" step="1000"></div>`;
-  const pct = (key, label) => `<div class="rule-field"><span>${label}</span><input type="number" data-price="${key}" value="${P[key]}" min="0" max="100" step="1"></div>`;
-  const note = (text) => `<p style="margin:8px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">${text}</p>`;
-  const addCard = (title, color, body) => {
-    const card = document.createElement('div');
-    card.className = 'rule-card';
-    card.style.boxShadow = `inset 4px 0 0 ${color}`;
-    card.style.background = `${color}14`;
-    card.innerHTML = `<div class="pos-name" style="color:${color};">${title}</div>${body}`;
-    grid.appendChild(card);
-  };
-
-  addCard('一般服務價目', '#d4a373',
-    money('fish', '小魚乾') +
-    money('symphony', '交響樂') +
-    money('special', '特殊服務') +
-    money('party', '吸貓派對') +
-    pct('serviceCut', '店家額外抽成 %') +
-    note('店家抽成也適用於醫護服務。'));
-
-  addCard('醫護服務價目（僅醫護）', '#7fb3a8',
-    money('wound', '傷口包紮') +
-    money('shot', '喵喵健康針') +
-    note('店家抽成比例同「一般服務價目」。'));
-
-  addCard('與貓咪合照（僅攝影）', '#a3607e',
-    money('photo', '合照（含1隻貓）') +
-    money('extraCat', '每多一隻貓收入＋') +
-    money('catPay', '被拍攝貓每隻可得（不抽成）') +
-    pct('photoCut', '店家抽成 %（扣完貓咪分潤後）'));
-}
-
-document.getElementById('rulesGrid').addEventListener('input', (e) => {
-  const priceKey = e.target.dataset.price;
-  if(priceKey){
-    state.prices[priceKey] = Number(e.target.value) || 0;
-    renderEntries();
-    scheduleSave();
-    return;
-  }
-  const pos = e.target.dataset.pos;
-  const key = e.target.dataset.key;
-  if(!pos || !key) return;
-  state.rules[pos][key] = Number(e.target.value) || 0;
-  renderEntries();
-  scheduleSave();
+const app=document.getElementById("app");
+const sale=el=>S.sales.find(x=>x.id==el.closest("[data-xid]")?.dataset.xid);
+app.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.k){const k=t.dataset.k;S[k]=k==="date"?t.value:Math.max(0,+t.value||0)}
+ else if(t.dataset.add){const x=sale(t);if(t.value&&!x[t.dataset.add].includes(t.value)&&!(t.dataset.add==="extras"&&t.value==x.who))x[t.dataset.add].push(t.value)}
+ else if(t.dataset.f){
+  const r=t.closest("[data-sid]");
+  if(r){const s=S.staff.find(x=>x.id==r.dataset.sid);const f=t.dataset.f;s[f]=f==="hours"?Math.max(0,Math.round((+t.value||0)*2)/2):t.value}
+  else{const x=sale(t);const f=t.dataset.f;x[f]=f==="qty"?Math.max(1,+t.value||1):t.value}}
+ save();render();
 });
-
-function nameOptions(selected){
-  const names = Object.keys(state.employeeRoster);
-  const opts = ['<option value=""' + (selected ? '' : ' selected') + '>請選擇員工</option>']
-    .concat(names.map(n => `<option value="${escapeAttr(n)}" ${n === selected ? 'selected' : ''}>${escapeAttr(n)}</option>`));
-  return opts.join('');
-}
-
-function positionOptionsForEmployee(name, selected){
-  const allowed = state.employeeRoster[name] || POSITIONS;
-  return allowed.map(p => `<option value="${p}" ${p === selected ? 'selected' : ''}>${p}</option>`).join('');
-}
-
-function computeShareholderPay(){
-  const rule = state.rules['股東'] || { sharePercent: 0, entranceFee: 0 };
-  let storeKept = 0;   // 店家從各項服務留下的抽成
-  let staffWages = 0;  // 其他職位的時薪支出
-  state.entries.forEach(e => {
-    const rr = state.rules[e.position];
-    if(!rr || rr.mode === 'revenue_share') return;
-    const c = calcEntry(e);
-    storeKept += c.storeCut;
-    staffWages += c.hourlyPay;
-  });
-  const fee = Number(rule.entranceFee) || 0;
-  const netRevenue = Math.max(0, storeKept + fee - staffWages);
-  const pct = Number(rule.sharePercent) || 0;
-  const total = Math.round(netRevenue * pct / 100);
-  const count = state.entries.filter(e => e.position === '股東').length;
-  const perEntry = count ? Math.round(total / count) : 0;
-  return { total, perEntry, count, netRevenue, storeKept, staffWages, fee };
-}
-
-function calcDisplay(entry, shareInfo){
-  const r = state.rules[entry.position] || {};
-  const c = calcEntry(entry);
-  const isShare = r.mode === 'revenue_share';
-  const hasSvc = !!(r.services || r.photo);
-  return {
-    hourly: isShare ? '—' : fmtMoney(c.hourlyPay),
-    gross: hasSvc ? fmtMoney(c.gross) : '—',
-    cut: hasSvc ? '－' + fmtMoney(c.storeCut) : '—',
-    cat: r.photo ? '－' + fmtMoney(c.catOut) : (r.cat ? '＋' + fmtMoney(c.catIn) : '—'),
-    total: fmtMoney(isShare ? shareInfo.perEntry : c.total)
-  };
-}
-
-function refreshShareholderRowTotals(){
-  const info = computeShareholderPay();
-  document.querySelectorAll('#tbody tr').forEach(tr => {
-    const entry = state.entries.find(x => x.id === tr.dataset.id);
-    if(entry && entry.position === '股東'){
-      const totalCell = tr.querySelector('td.col-total .computed');
-      if(totalCell) totalCell.textContent = fmtMoney(info.perEntry);
-    }
-  });
-}
-
-function numCell(field, value, enabled){
-  return `<td class="col-n"><input type="number" data-field="${field}" min="0" step="${field === 'hours' ? '0.5' : '1'}" value="${value ?? 0}" ${enabled ? '' : 'disabled'}></td>`;
-}
-
-function renderEntries(){
-  const tbody = document.getElementById('tbody');
-  tbody.innerHTML = '';
-  document.getElementById('emptyState').style.display = state.entries.length ? 'none' : 'block';
-  document.getElementById('countHint').textContent = `共 ${state.entries.length} 筆紀錄`;
-
-  const shareInfo = computeShareholderPay();
-
-  state.entries.forEach(entry => {
-    const r = state.rules[entry.position] || {};
-    const isShare = r.mode === 'revenue_share';
-    const d = calcDisplay(entry, shareInfo);
-    const posColor = POSITION_COLORS[entry.position] || 'var(--brass)';
-    const allowedPositions = state.employeeRoster[entry.name] || POSITIONS;
-    const posLocked = allowedPositions.length <= 1;
-    const tr = document.createElement('tr');
-    tr.dataset.id = entry.id;
-    tr.style.background = `${posColor}2e`;
-    tr.style.boxShadow = `inset 4px 0 0 ${posColor}`;
-    if(entry.paid) tr.classList.add('paid-row');
-    tr.innerHTML = `
-      <td class="col-paid"><input type="checkbox" class="paid-check" data-field="paid" ${entry.paid ? 'checked' : ''} aria-label="已發薪"></td>
-      <td class="col-name"><select data-field="name">${nameOptions(entry.name)}</select></td>
-      <td class="col-pos"><select data-field="position" ${posLocked ? 'disabled' : ''} style="color:${posColor};border-color:${posColor}88;background:${posColor}3d;font-weight:700;border-radius:5px;">${positionOptionsForEmployee(entry.name, entry.position)}</select></td>
-      ${numCell('hours', entry.hours, !isShare)}
-      ${numCell('fish', entry.fish, !!r.services)}
-      ${numCell('symphony', entry.symphony, !!r.services)}
-      ${numCell('special', entry.special, !!r.services)}
-      ${numCell('party', entry.party, !!r.services)}
-      ${numCell('photo', entry.photo, !!r.photo)}
-      ${numCell('extraCats', entry.extraCats, !!r.photo)}
-      ${numCell('photographed', entry.photographed, !!r.cat)}
-      ${numCell('wound', entry.wound, !!r.medical)}
-      ${numCell('shot', entry.shot, !!r.medical)}
-      <td class="col-calc"><div class="computed dim">${d.hourly}</div></td>
-      <td class="col-calc"><div class="computed dim">${d.gross}</div></td>
-      <td class="col-calc"><div class="computed cut">${d.cut}</div></td>
-      <td class="col-calc"><div class="computed dim">${d.cat}</div></td>
-      <td class="col-total"><div class="computed total">${d.total}</div></td>
-      <td class="col-note"><input type="text" data-field="note" placeholder="備註" value="${escapeAttr(entry.note)}"></td>
-      <td class="col-del"><button class="del-btn" data-action="delete" aria-label="刪除">×</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  renderSummary();
-}
-
-function renderSummary(){
-  let sumHours = 0, sumGross = 0, sumCut = 0, sumTotal = 0;
-  let photoCats = 0, photographedTotal = 0;
-  const byEmp = {};
-  const shareInfo = computeShareholderPay();
-
-  state.entries.forEach(entry => {
-    const c = calcEntry(entry);
-    const r = state.rules[entry.position] || {};
-    const entryTotal = entry.position === '股東' ? shareInfo.perEntry : c.total;
-    sumHours += r.mode === 'revenue_share' ? 0 : (Number(entry.hours) || 0);
-    sumGross += c.gross;
-    sumCut += c.storeCut;
-    sumTotal += entryTotal;
-    if(r.photo) photoCats += c.cats;
-    if(r.cat) photographedTotal += Number(entry.photographed) || 0;
-
-    const key = (entry.name || '').trim() || '（未選員工）';
-    if(!byEmp[key]) byEmp[key] = { total: 0, hours: 0, records: 0, position: entry.position };
-    byEmp[key].total += entryTotal;
-    byEmp[key].hours += r.mode === 'revenue_share' ? 0 : (Number(entry.hours) || 0);
-    byEmp[key].records += 1;
-  });
-
-  document.getElementById('sumCount').textContent = `${state.entries.length} 筆`;
-  document.getElementById('sumHours').textContent = sumHours.toLocaleString('en-US');
-  document.getElementById('sumRevenue').textContent = fmtMoney(sumGross);
-  document.getElementById('sumCut').textContent = fmtMoney(sumCut);
-
-  const showShare = shareInfo.count > 0;
-  document.getElementById('sumNetLine').style.display = showShare ? '' : 'none';
-  document.getElementById('sumShareLine').style.display = showShare ? '' : 'none';
-  document.getElementById('sumNet').textContent = fmtMoney(shareInfo.netRevenue);
-  document.getElementById('sumShare').textContent = fmtMoney(shareInfo.total);
-
-  const mismatch = photoCats !== photographedTotal;
-  document.getElementById('sumCatWarnLine').style.display = mismatch ? '' : 'none';
-  document.getElementById('sumCatWarn').textContent = `合照 ${photoCats} 隻／被拍紀錄 ${photographedTotal} 次`;
-
-  document.getElementById('sumTotal').textContent = fmtMoney(sumTotal);
-
-  const empList = document.getElementById('empList');
-  const names = Object.keys(byEmp).sort((a,b) => byEmp[b].total - byEmp[a].total);
-  if(names.length === 0){
-    empList.innerHTML = `<div class="foot-hint" style="padding:6px 0;">尚無資料</div>`;
-  } else {
-    empList.innerHTML = names.map(name => {
-      const d = byEmp[name];
-      return `<div class="emp-line">
-        <span class="nm">${escapeAttr(name)}　<span style="color:${POSITION_COLORS[d.position] || 'var(--ivory-dim)'};font-size:13px;font-weight:600;">${d.position || ''}</span></span>
-        <span class="meta">${d.records} 筆</span>
-        <span class="meta">工時 ${d.hours}</span>
-        <span class="amt">${fmtMoney(d.total)}</span>
-      </div>`;
-    }).join('');
-  }
-}
-
-function updateRowComputed(tr, entry){
-  const d = calcDisplay(entry, computeShareholderPay());
-  const calcCells = tr.querySelectorAll('td.col-calc .computed');
-  calcCells[0].textContent = d.hourly;
-  calcCells[1].textContent = d.gross;
-  calcCells[2].textContent = d.cut;
-  calcCells[3].textContent = d.cat;
-  tr.querySelector('td.col-total .computed').textContent = d.total;
-}
-
-document.getElementById('tbody').addEventListener('input', (e) => {
-  const field = e.target.dataset.field;
-  if(!field) return;
-  const tr = e.target.closest('tr');
-  const entry = state.entries.find(x => x.id === tr.dataset.id);
-  if(!entry) return;
-  if(NUM_FIELDS.includes(field)){
-    entry[field] = e.target.value === '' ? 0 : Number(e.target.value);
-    updateRowComputed(tr, entry);
-    refreshShareholderRowTotals();
-  } else if(field === 'note'){
-    // note: just store the value, no re-render, so focus is never lost mid-typing
-    entry[field] = e.target.value;
-  }
-  renderSummary();
-  scheduleSave();
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const a=b.dataset.act;
+ if(a==="addstaff")S.staff.push({id:String(nid()),name:ROSTER.find(n=>!S.staff.some(o=>o.name===n))||"",role:"norm",hours:2});
+ else if(a==="delstaff"){const id=b.closest("[data-sid]").dataset.sid;S.staff=S.staff.filter(s=>s.id!=id);S.sales.forEach(x=>{x.extras=x.extras.filter(i=>i!=id);x.cats=x.cats.filter(i=>i!=id);if(x.who==id)x.who=""})}
+ else if(a==="addsale")S.sales.push({id:String(nid()),guest:"",item:"can",who:"",qty:1,extras:[],cats:[]});
+ else if(a==="delsale")S.sales=S.sales.filter(x=>x.id!=b.closest("[data-xid]").dataset.xid);
+ else if(a==="rm"){const x=sale(b);x[b.dataset.key]=x[b.dataset.key].filter(i=>i!=b.dataset.id)}
+ else if(a==="reset"){if(confirm("要清空本晚的入場、餐點與銷售紀錄嗎?店員名單會保留。")){S={...fresh(),staff:S.staff}}}
+ else if(a==="copy"){
+  const c=calc();
+  const txt=`貓尾草結算 ${S.date}\n`+S.staff.map(s=>`${s.name||"(未命名)"}:${fmt(c.base[s.id]+c.pay[s.id])}(底薪 ${fmt(c.base[s.id])} + 分成 ${fmt(c.pay[s.id])})`).join("\n")+`\n淨利 ${fmt(c.net)}|店家 ${fmt(c.net*.2)}|股東 ${fmt(c.net*.8)}`;
+  const done=m=>{const el=document.getElementById("msg");if(el)el.textContent=m};
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>done("已複製結算文字。"),()=>done("無法自動複製,請手動選取。"));
+  return;
+ }else return;
+ save();render();
 });
-
-document.getElementById('tbody').addEventListener('change', (e) => {
-  const field = e.target.dataset.field;
-  const tr = e.target.closest('tr');
-  const entry = state.entries.find(x => x.id === tr.dataset.id);
-  if(!entry) return;
-  if(field === 'name'){
-    entry.name = e.target.value;
-    const allowed = state.employeeRoster[entry.name] || POSITIONS;
-    if(!allowed.includes(entry.position)) entry.position = allowed[0] || '';
-    renderEntries();
-    scheduleSave();
-  } else if(field === 'position'){
-    entry.position = e.target.value;
-    renderEntries();
-    scheduleSave();
-  } else if(field === 'paid'){
-    entry.paid = e.target.checked;
-    tr.classList.toggle('paid-row', entry.paid);
-    scheduleSave();
-  }
-});
-
-document.getElementById('tbody').addEventListener('click', (e) => {
-  if(e.target.dataset.action === 'delete'){
-    const tr = e.target.closest('tr');
-    state.entries = state.entries.filter(x => x.id !== tr.dataset.id);
-    renderEntries();
-    scheduleSave();
-  }
-});
-
-document.getElementById('addRow').addEventListener('click', () => {
-  state.entries.push(newEntry());
-  renderEntries();
-  scheduleSave();
-  const rows = document.querySelectorAll('#tbody tr');
-  if(rows.length){
-    const lastId = state.entries[state.entries.length - 1].id;
-    const targetRow = [...rows].find(r => r.dataset.id === lastId);
-    if(targetRow) targetRow.querySelector('input[data-field="name"]').focus();
-  }
-});
-
-document.getElementById('clearEntriesBtn').addEventListener('click', () => {
-  if(!state.entries.length) return;
-  if(!confirm(`確定要清空本日全部 ${state.entries.length} 筆每日紀錄嗎？此動作無法復原。`)) return;
-  state.entries = [];
-  state.date = todayStr();
-  document.getElementById('dateLabel').value = state.date;
-  renderEntries();
-  scheduleSave();
-});
-
-document.getElementById('dateLabel').addEventListener('input', (e) => {
-  state.date = e.target.value;
-  scheduleSave();
-});
-
-document.getElementById('resTbody').addEventListener('input', (e) => {
-  const field = e.target.dataset.field;
-  if(!field) return;
-  const tr = e.target.closest('tr');
-  const r = state.reservations.find(x => x.id === tr.dataset.id);
-  if(!r) return;
-  const numericFields = ['sessions', 'month', 'day', 'hour', 'minute'];
-  if(numericFields.includes(field)){
-    r[field] = e.target.value === '' ? (field === 'sessions' ? 0 : '') : Number(e.target.value);
-  } else {
-    r[field] = e.target.value;
-  }
-  scheduleSave();
-});
-
-document.getElementById('resTbody').addEventListener('click', (e) => {
-  if(e.target.dataset.action === 'delete'){
-    const tr = e.target.closest('tr');
-    state.reservations = state.reservations.filter(x => x.id !== tr.dataset.id);
-    renderReservations();
-    scheduleSave();
-  }
-});
-
-document.getElementById('addResRow').addEventListener('click', () => {
-  state.reservations.push(newReservation());
-  renderReservations();
-  scheduleSave();
-  const rows = document.querySelectorAll('#resTbody tr');
-  if(rows.length){
-    const lastId = state.reservations[state.reservations.length - 1].id;
-    const targetRow = [...rows].find(r => r.dataset.id === lastId);
-    if(targetRow) targetRow.querySelector('input[data-field="name"]').focus();
-  }
-});
-
-document.getElementById('freeNotes').addEventListener('input', (e) => {
-  state.notes = e.target.value;
-  scheduleSave();
-});
-
-async function init(){
-  try{
-    const raw = await loadState();
-    if(raw){
-      const loaded = JSON.parse(raw);
-      state = Object.assign(state, loaded);
-      const mergedRules = {};
-      Object.keys(DEFAULT_RULES).forEach(k => {
-        mergedRules[k] = Object.assign({}, DEFAULT_RULES[k], (loaded.rules || {})[k]);
-      });
-      state.rules = mergedRules;
-      state.prices = Object.assign({}, DEFAULT_PRICES, loaded.prices || {});
-    } else {
-      state.entries = [newEntry()];
-    }
-  }catch(e){
-    state.entries = [newEntry()];
-  }
-  if(!Array.isArray(state.reservations)) state.reservations = [];
-  if(typeof state.notes !== 'string') state.notes = '';
-  if(!state.employeeRoster || !Object.keys(state.employeeRoster).length){
-    state.employeeRoster = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEE_ROSTER));
-  }
-  document.getElementById('dateLabel').value = state.date;
-  document.getElementById('freeNotes').value = state.notes;
-  renderRules();
-  renderNewEmployeePositionCheckboxes();
-  renderEmployeeList();
-  renderEntries();
-  renderReservations();
-}
-
-init();
+render();
 </script>
 </body>
 </html>
