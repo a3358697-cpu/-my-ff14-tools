@@ -511,7 +511,7 @@
           <th class="num col-hours">工時</th>
           <th class="num col-sessions">節數</th>
           <th class="num col-guests">額外人頭</th>
-          <th class="num col-calc">時薪收入</th>
+          <th class="num col-calc">底薪收入</th>
           <th class="num col-calc">業績小計</th>
           <th class="num col-calc">店家抽成</th>
           <th class="num col-total">當日應發</th>
@@ -573,7 +573,13 @@
         <div class="receipt-line"><span>總節數</span><span class="v" id="sumSessions">0</span></div>
         <div class="receipt-line"><span>總業績（指名+人頭）</span><span class="v" id="sumRevenue">$0</span></div>
         <div class="receipt-line" id="sumReceptionLine" style="display:none;"><span>接待抽成應得</span><span class="v" id="sumReception">$0</span></div>
-        <div class="receipt-line grand"><span class="k">應發薪資總額</span><span class="v" id="sumTotal">$0</span></div>
+        <div class="receipt-line grand"><span class="k">員工實際拿到薪資</span><span class="v" id="sumTotal">$0</span></div>
+        <div class="receipt-line"><span>店家抽成收入</span><span class="v" id="sumStoreCut">$0</span></div>
+        <div class="receipt-line" id="sumFeeLine" style="display:none;"><span>＋ 入場費</span><span class="v" id="sumFee">$0</span></div>
+        <div class="receipt-line"><span>－ 員工底薪支出</span><span class="v" id="sumWages">$0</span></div>
+        <div class="receipt-line" id="sumRecPaidLine" style="display:none;"><span>－ 接待分潤支出</span><span class="v" id="sumRecPaid">$0</span></div>
+        <div class="receipt-line grand"><span class="k">店家實際拿到</span><span class="v" id="sumStoreNet">$0</span></div>
+        <p style="margin:10px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">員工實際拿到＝底薪＋業績扣掉店家抽成後的分成（含接待分潤）。店家實際拿到＝店家抽成＋入場費－員工底薪－接待分潤。</p>
       </div>
     </div>
   </div>
@@ -596,10 +602,10 @@
 <script>
 const STORAGE_KEY = 'rp-payroll:state-v2';
 
-const POSITIONS = ['正式','實習','保安','攝影','接待'];
+const POSITIONS = ['正式調酒','實習調酒','保安','攝影','接待'];
 const POSITION_COLORS = {
-  '正式': '#c9a15d',
-  '實習': '#7f9a6a',
+  '正式調酒': '#c9a15d',
+  '實習調酒': '#7f9a6a',
   '保安': '#6f8fae',
   '攝影': '#a3607e',
   '接待': '#d1874a'
@@ -608,25 +614,28 @@ const POSITION_COLORS = {
 // 員工名冊預設值：每位員工只能選擇這裡列出的職位（多職位的員工可在紀錄裡切換）
 // 實際使用的名冊存在 state.employeeRoster 裡，可以透過「員工管理」面板編輯
 const DEFAULT_EMPLOYEE_ROSTER = {
-  '阿希': ['正式'],
-  '瑪萩': ['正式'],
-  '梅洛': ['正式'],
-  '梅菲斯': ['正式'],
-  '生鮮雞蛋': ['實習'],
-  '犬本丸': ['實習'],
-  '哈瓦特': ['實習'],
-  '耶夢加德': ['實習'],
-  '珀洛托': ['正式','接待'],
-  '神聖吉娃娃': ['實習','保安'],
+  '阿希': ['正式調酒'],
+  '瑪萩': ['正式調酒'],
+  '梅洛': ['正式調酒'],
+  '梅菲斯': ['正式調酒'],
+  '生鮮雞蛋': ['實習調酒'],
+  '犬本丸': ['實習調酒'],
+  '哈瓦特': ['實習調酒'],
+  '耶夢加德': ['實習調酒'],
+  '珀洛托': ['正式調酒','接待'],
+  '神聖吉娃娃': ['實習調酒','保安'],
   '呼啊啊': ['保安'],
   '傑傑諾利': ['攝影']
 };
 
+// 營業日切換時間（需在 state 初始化之前宣告）
+const BUSINESS_DAY_START_HOUR = 6;
+
 let state = {
   date: todayStr(),
   rules: {
-    '正式': { hourly: 50000, sessionFee: 150000, guestBonus: 50000, cutRate: 30, hasSession: true },
-    '實習': { hourly: 50000, sessionFee: 100000, guestBonus: 50000, cutRate: 30, hasSession: true },
+    '正式調酒': { hourly: 50000, sessionFee: 150000, guestBonus: 50000, cutRate: 30, hasSession: true },
+    '實習調酒': { hourly: 50000, sessionFee: 100000, guestBonus: 50000, cutRate: 30, hasSession: true },
     '保安': { hourly: 100000, sessionFee: 0, guestBonus: 0, cutRate: 0, hasSession: false },
     '攝影': { hourly: 0, sessionFee: 700000, guestBonus: 0, cutRate: 20, hasSession: true },
     '接待': { mode: 'revenue_share', sharePercent: 70, entranceFee: 0, hasSession: false }
@@ -634,12 +643,12 @@ let state = {
   employeeRoster: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEE_ROSTER)),
   entries: [],
   reservations: [],
-  notes: ''
+  notes: '',
+  rulesRev: 2
 };
 
 function uid(){ return 'r' + Math.random().toString(36).slice(2, 9); }
 // 營業日：凌晨 6 點以前仍算前一天（夜間營業跨過午夜時，日期不會提早跳到隔天）
-const BUSINESS_DAY_START_HOUR = 6;
 function businessDate(){
   return new Date(Date.now() - BUSINESS_DAY_START_HOUR * 3600 * 1000);
 }
@@ -649,7 +658,7 @@ function todayStr(){
 }
 function fmtMoney(n){
   n = Math.round(Number(n) || 0);
-  return '$' + n.toLocaleString('en-US');
+  return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US');
 }
 function escapeAttr(s){
   return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -762,12 +771,12 @@ function renderRules(){
         <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">營收分潤</span></div>
         <div class="rule-field"><span>店家總營收抽成 %</span><input type="number" data-pos="${pos}" data-key="sharePercent" value="${r.sharePercent}" min="0" max="100" step="1"></div>
         <div class="rule-field"><span>入場費金額（手動輸入）</span><input type="number" data-pos="${pos}" data-key="entranceFee" value="${r.entranceFee}" min="0" step="1000"></div>
-        <p style="margin:8px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">應得＝（店家抽成收入＋入場費金額－其他職位時薪支出）× 抽成%。店家抽成收入與時薪支出會自動抓「每日紀錄」裡其他職位的數字。</p>
+        <p style="margin:8px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">應得＝（店家抽成收入＋入場費金額－其他職位底薪支出）× 抽成%。店家抽成收入與底薪支出會自動抓「每日紀錄」裡其他職位的數字。</p>
       `;
     }else{
       card.innerHTML = `
-        <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">${r.hasSession ? '時薪＋抽成' : '純時薪'}</span></div>
-        <div class="rule-field"><span>時薪</span><input type="number" data-pos="${pos}" data-key="hourly" value="${r.hourly}" min="0" step="1000"></div>
+        <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">${r.hasSession ? '底薪＋抽成' : '純底薪'}</span></div>
+        <div class="rule-field"><span>底薪（每小時）</span><input type="number" data-pos="${pos}" data-key="hourly" value="${r.hourly}" min="0" step="1000"></div>
         <div class="rule-field ${r.hasSession ? '' : 'disabled'}"><span>指名一節</span><input type="number" data-pos="${pos}" data-key="sessionFee" value="${r.sessionFee}" min="0" step="1000" ${r.hasSession ? '' : 'disabled'}></div>
         <div class="rule-field ${r.hasSession ? '' : 'disabled'}"><span>每加一位人頭</span><input type="number" data-pos="${pos}" data-key="guestBonus" value="${r.guestBonus}" min="0" step="1000" ${r.hasSession ? '' : 'disabled'}></div>
         <div class="rule-field ${r.hasSession ? '' : 'disabled'}"><span>店家抽成 %</span><input type="number" data-pos="${pos}" data-key="cutRate" value="${r.cutRate}" min="0" max="100" step="1" ${r.hasSession ? '' : 'disabled'}></div>
@@ -983,7 +992,7 @@ function renderReservations(){
 }
 
 function renderSummary(){
-  let sumHours = 0, sumSessions = 0, sumRevenue = 0, sumCut = 0, sumTotal = 0;
+  let sumHours = 0, sumSessions = 0, sumRevenue = 0, sumCut = 0, sumTotal = 0, sumWages = 0;
   const byEmp = {};
   const receptionInfo = computeReceptionPay();
 
@@ -995,6 +1004,7 @@ function renderSummary(){
     sumSessions += r.hasSession ? (Number(entry.sessions) || 0) : 0;
     sumRevenue += c.revenue;
     sumCut += c.cut;
+    sumWages += c.hourlyPay;
     sumTotal += entryTotal;
 
     const key = entry.name.trim() || '（未選員工）';
@@ -1018,6 +1028,15 @@ function renderSummary(){
     receptionLine.style.display = 'none';
   }
   document.getElementById('sumTotal').textContent = fmtMoney(sumTotal);
+  const recPaid = receptionInfo.perEntry * receptionInfo.count;
+  const entranceFee = receptionInfo.fee;
+  document.getElementById('sumStoreCut').textContent = fmtMoney(sumCut);
+  document.getElementById('sumFeeLine').style.display = entranceFee > 0 ? '' : 'none';
+  document.getElementById('sumFee').textContent = fmtMoney(entranceFee);
+  document.getElementById('sumWages').textContent = fmtMoney(sumWages);
+  document.getElementById('sumRecPaidLine').style.display = receptionInfo.count > 0 ? '' : 'none';
+  document.getElementById('sumRecPaid').textContent = fmtMoney(recPaid);
+  document.getElementById('sumStoreNet').textContent = fmtMoney(sumCut + entranceFee - sumWages - recPaid);
 
   const empList = document.getElementById('empList');
   const names = Object.keys(byEmp).sort((a,b) => byEmp[b].total - byEmp[a].total);
@@ -1272,15 +1291,42 @@ document.getElementById('tbody').addEventListener('change', (e) => {
   scheduleSave();
 });
 
+// 舊資料升級：職位改名（正式→正式調酒、實習→實習調酒），並一次性套用新的薪資規則
+const POSITION_RENAMES = { '正式': '正式調酒', '實習': '實習調酒' };
+function migrateLoaded(l){
+  if(l.rules){
+    Object.entries(POSITION_RENAMES).forEach(([o, n]) => {
+      if(l.rules[o]){ if(!l.rules[n]) l.rules[n] = l.rules[o]; delete l.rules[o]; }
+    });
+  }
+  if(l.employeeRoster){
+    Object.keys(l.employeeRoster).forEach(k => {
+      l.employeeRoster[k] = l.employeeRoster[k].map(p => POSITION_RENAMES[p] || p);
+    });
+  }
+  if(Array.isArray(l.entries)){
+    l.entries.forEach(e => { if(POSITION_RENAMES[e.position]) e.position = POSITION_RENAMES[e.position]; });
+  }
+  if((l.rulesRev || 0) < 2){
+    l.rules = l.rules || {};
+    const set = (pos, vals) => { l.rules[pos] = Object.assign(l.rules[pos] || {}, vals); };
+    set('正式調酒', { hourly: 50000, sessionFee: 150000, cutRate: 30, hasSession: true });
+    set('實習調酒', { hourly: 50000, sessionFee: 100000, cutRate: 30, hasSession: true });
+    set('保安', { hourly: 100000, hasSession: false });
+    l.rulesRev = 2;
+  }
+}
+
 async function init(){
   try{
     const raw = await loadState();
     if(raw){
       const loaded = JSON.parse(raw);
+      migrateLoaded(loaded);
       state = Object.assign(state, loaded);
       state.rules = Object.assign({
-        '正式': { hourly: 50000, sessionFee: 150000, guestBonus: 50000, cutRate: 30, hasSession: true },
-        '實習': { hourly: 50000, sessionFee: 100000, guestBonus: 50000, cutRate: 30, hasSession: true },
+        '正式調酒': { hourly: 50000, sessionFee: 150000, guestBonus: 50000, cutRate: 30, hasSession: true },
+        '實習調酒': { hourly: 50000, sessionFee: 100000, guestBonus: 50000, cutRate: 30, hasSession: true },
         '保安': { hourly: 100000, sessionFee: 0, guestBonus: 0, cutRate: 0, hasSession: false },
         '攝影': { hourly: 0, sessionFee: 700000, guestBonus: 0, cutRate: 20, hasSession: true },
         '接待': { mode: 'revenue_share', sharePercent: 70, entranceFee: 0, hasSession: false }
