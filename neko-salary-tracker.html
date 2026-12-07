@@ -65,13 +65,14 @@ let uid=Date.now();const nid=()=>String(++uid);
 const fresh=()=>({date:new Date().toISOString().slice(0,10),guests:0,fee:50000,staff:[],sales:[],paid:{}});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+S.staff.forEach(s=>{if(s.gh===undefined){if(s.role==="guard"){s.gh=s.hours;s.hours=0}else s.gh=0}});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nm=s=>s.pick==="__other"?(s.other||"(其他)"):(s.pick||"(未選)");
 const nameOf=id=>{const s=S.staff.find(x=>x.id===id);return s?nm(s):"(已移除)"};
 const staffOpts=sel=>'<option value="">選擇店員</option>'+S.staff.map(s=>`<option value="${s.id}"${s.id===sel?" selected":""}>${esc(nm(s))}</option>`).join("");
 
 function calc(){
- const P={};S.staff.forEach(s=>P[s.id]={base:(s.role==="guard"?100000:30000)*s.hours,can:s.cans*21000,photo:0,extra:0,inj:0,party:0,oth:0});
+ const P={};S.staff.forEach(s=>P[s.id]={base:30000*s.hours+100000*(s.gh||0),can:s.cans*21000,photo:0,extra:0,inj:0,party:0,oth:0});
  const cnt={},rev={},amt={},guest={};let svcStore=0,canRev=0,missing=0;
  Object.keys(ITEMS).forEach(k=>{cnt[k]=0;rev[k]=0});
  S.sales.forEach(x=>{
@@ -117,12 +118,12 @@ function render(){
  h+=`<div class="row" style="margin-top:10px"><button class="pri" data-act="addsale">新增一筆購買</button></div>
  <div class="tbl" style="margin-top:8px"><table><thead><tr><th>客人</th><th>合計</th></tr></thead><tbody>${Object.entries(c.guest).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<tr><td>${esc(g)}</td><td>${fmt(v)}</td></tr>`).join("")}</tbody></table></div>
  <div class="tbl" style="margin-top:8px"><table><thead><tr><th>項目</th><th>數量</th><th>金額</th></tr></thead><tbody><tr><td>入場費</td><td>${S.guests}</td><td>${fmt(c.entrance)}</td></tr>${Object.entries(ITEMS).filter(([k])=>c.cnt[k]).map(([k,v])=>`<tr><td>${v.n}</td><td>${c.cnt[k]}</td><td>${fmt(c.rev[k])}</td></tr>`).join("")}</tbody><tfoot><tr><td>當晚總營收</td><td></td><td>${fmt(c.totalRev)}</td></tr></tfoot></table></div></section>
- <section><h2>店員紀錄(工時與罐罐)</h2>`;
+ <section><h2>店員紀錄(工時與罐罐)</h2><p class="note" style="margin:-4px 0 8px">一個人可以同時有一般工時和喵衛工時,輪班的喵衛各自填自己站崗的時數。</p>`;
  S.staff.forEach(s=>{const p=c.P[s.id];
   h+=`<div class="it" data-sid="${s.id}"><div class="row"><select data-f="pick"><option value="">選擇名字</option>${ROSTER.map(n=>`<option value="${esc(n)}"${n===s.pick?" selected":""}${S.staff.some(o=>o!==s&&o.pick===n)?" disabled":""}>${esc(n)}</option>`).join("")}<option value="__other"${s.pick==="__other"?" selected":""}>其他(自行輸入)</option></select>`;
   if(s.pick==="__other")h+=`<input class="o" data-f="other" value="${esc(s.other||"")}" placeholder="輸入名字" aria-label="其他名字">`;
-  h+=`<select data-f="role"><option value="norm"${s.role==="norm"?" selected":""}>一般</option><option value="guard"${s.role==="guard"?" selected":""}>喵衛</option></select>
-  <label>工時 <input type="number" min="0" step="0.5" data-f="hours" value="${s.hours}" style="width:68px"></label>
+  h+=`<label>一般工時 <input type="number" min="0" step="0.5" data-f="hours" value="${s.hours}" style="width:68px"></label>
+  <label>喵衛工時 <input type="number" min="0" step="0.5" data-f="gh" value="${s.gh||0}" style="width:68px"></label>
   <label>罐罐 <input type="number" min="0" data-f="cans" value="${s.cans}" style="width:72px"></label>
   <button class="x" data-act="delstaff" aria-label="刪除店員">刪</button><span class="tot">底薪 ${fmt(p.base)}・罐罐 ${fmt(p.can)}・服務 ${fmt(p.photo+p.extra+p.inj+p.party+p.oth)}・<b>應發 ${fmt(p.total)}</b></span></div></div>`});
  h+=`<div class="row" style="margin-top:10px"><button class="pri" data-act="addstaff">新增店員</button></div>
@@ -145,13 +146,13 @@ app.addEventListener("change",e=>{
  else if(t.dataset.k){const k=t.dataset.k;S[k]=k==="date"?t.value:Math.max(0,+t.value||0)}
  else if(t.dataset.add){const x=sale(t);if(t.value&&!x.list.includes(t.value)&&!((x.item==="photo"||x.item==="shot")&&t.value===x.who))x.list.push(t.value)}
  else if(f){const r=t.closest("[data-sid]");
-  if(r){const s=S.staff.find(o=>o.id===r.dataset.sid);s[f]=f==="hours"?Math.max(0,Math.round((+t.value||0)*2)/2):f==="cans"?Math.max(0,Math.floor(+t.value||0)):t.value}
+  if(r){const s=S.staff.find(o=>o.id===r.dataset.sid);s[f]=(f==="hours"||f==="gh")?Math.max(0,Math.round((+t.value||0)*2)/2):f==="cans"?Math.max(0,Math.floor(+t.value||0)):t.value}
   else{const x=sale(t);x[f]=f==="qty"?Math.max(1,Math.floor(+t.value||1)):t.value;if(f==="item"){x.list=[];x.qty=1}}}
  save();render();
 });
 app.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const a=b.dataset.act;
- if(a==="addstaff")S.staff.push({id:nid(),pick:ROSTER.find(n=>!S.staff.some(o=>o.pick===n))||"",other:"",role:"norm",hours:2,cans:0});
+ if(a==="addstaff")S.staff.push({id:nid(),pick:ROSTER.find(n=>!S.staff.some(o=>o.pick===n))||"",other:"",hours:2,gh:0,cans:0});
  else if(a==="delstaff"){const id=b.closest("[data-sid]").dataset.sid;S.staff=S.staff.filter(s=>s.id!==id);delete S.paid[id];S.sales.forEach(x=>{x.list=x.list.filter(i=>i!==id);if(x.who===id)x.who=""})}
  else if(a==="addsale")S.sales.push({id:nid(),guest:"",item:"can",qty:1,who:"",list:[]});
  else if(a==="delsale")S.sales=S.sales.filter(x=>x.id!==b.closest("[data-xid]").dataset.xid);
