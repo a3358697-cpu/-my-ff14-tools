@@ -40,6 +40,21 @@ tfoot td,.b{font-weight:700}
 .grp{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0;padding:4px 8px;background:var(--soft);border-radius:6px;font-weight:700;font-size:.9rem}
 .paidrow td{color:var(--mute)}
 .paidrow td.b{text-decoration:line-through}
+
+.salecols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.salecol{min-width:0}
+.colcap{font-weight:700;color:var(--mute);font-size:.9rem;margin:0 0 6px}
+@media (max-width:860px){.salecols{grid-template-columns:1fr}}
+.qa{background:rgb(var(--gc)/.22);border-color:rgb(var(--gc))}
+.sg .it.bad{outline:2px solid var(--warn);outline-offset:-2px}
+.filebtn{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--bg);display:inline-flex;align-items:center;min-height:34px;color:var(--ink);font-size:inherit}
+.sg{margin-bottom:12px}
+.g-can{--gc:74 124 89}.g-sym{--gc:66 118 176}.g-spec{--gc:194 92 128}.g-heal{--gc:38 150 150}.g-shot{--gc:200 84 70}.g-photo{--gc:200 140 30}.g-party{--gc:130 90 180}
+.sg .grp{margin:0;background:rgb(var(--gc)/.3);border-left:6px solid rgb(var(--gc));break-after:avoid}
+.sg .it{border-top:0;margin:6px 0 0;padding:8px 8px 6px 10px;border-left:4px solid rgb(var(--gc));background:rgb(var(--gc)/.09);border-radius:0 8px 8px 0;break-inside:avoid}
+.twotbl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.staffgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:860px){.twotbl,.staffgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -100,11 +115,12 @@ function render(){
  let h=`<section><div class="row"><label>日期 <input type="date" data-k="date" value="${S.date}"></label>
  <label>入場人數 <input type="number" min="0" data-k="guests" value="${S.guests}"></label>
  <label>入場費/人 <input type="number" min="0" step="1000" data-k="fee" value="${S.fee}"></label>
- <span class="note">入場費收入 ${fmt(c.entrance)} Gil</span></div></section><div class="cols"><section><h2>客人購買紀錄</h2>`;
- const order=Object.keys(ITEMS);let lastItem="";
+ <span class="note">入場費收入 ${fmt(c.entrance)} Gil</span></div></section><section><h2>客人購買紀錄</h2>`;
+ const order=Object.keys(ITEMS);let lastItem="";const baseH=h;h="";let L="",R="";const push=()=>{if(lastItem){if(lastItem==="can")L+=h+"</div>";else R+=h+"</div>"}h=""};
  S.sales.slice().sort((a,b)=>order.indexOf(a.item)-order.indexOf(b.item)||a.id.localeCompare(b.id,undefined,{numeric:true})).forEach(x=>{const it=ITEMS[x.item];
-  if(x.item!==lastItem){lastItem=x.item;const n=S.sales.filter(y=>y.item===x.item).length;h+=`<div class="grp"><span>${it.n}</span><span>${n} 筆・${fmt(c.rev[x.item])}</span></div>`}
-  h+=`<div class="it" data-xid="${x.id}"><div class="row"><input class="g" list="gl" data-f="guest" value="${esc(x.guest||"")}" placeholder="客人名字@伺服器" aria-label="客人名字">
+  if(x.item!==lastItem){push();lastItem=x.item;const n=S.sales.filter(y=>y.item===x.item).length;h+=`<div class="sg g-${x.item}"><div class="grp"><span>${it.n}</span><span>${n} 筆・${fmt(c.rev[x.item])}</span></div>`}
+  const bad=(it.t==="s"||it.t==="shot"||it.t==="photo")?!x.who:it.t==="party"?!x.list.length:false;
+  h+=`<div class="it${bad?" bad":""}" data-xid="${x.id}"><div class="row"><input class="g" list="gl" data-f="guest" value="${esc(x.guest||"")}" placeholder="客人名字@伺服器" aria-label="客人名字">
   <select data-f="item">${Object.entries(ITEMS).map(([k,v])=>`<option value="${k}"${k===x.item?" selected":""}>${v.n}</option>`).join("")}</select>`;
   if(it.t==="can"||it.t==="s")h+=`<label>份數 <input type="number" min="1" data-f="qty" value="${x.qty}" style="width:64px"></label>`;
   h+=`<span class="amt">${fmt(c.amt[x.id]||0)}</span><button class="x" data-act="delsale" aria-label="刪除">刪</button></div>`;
@@ -114,26 +130,27 @@ function render(){
   if(it.t==="photo"||it.t==="party"||it.t==="shot"){
    h+=`<div class="row"><label>${it.t==="photo"?"額外入鏡(每隻 +50,000)":it.t==="shot"?"被打針的貓咪(每隻拿 30,000,由店家出)":"參加的貓咪(每隻 50,000)"}</label>`+x.list.map(id=>`<span class="chip">${esc(nameOf(id))}<button data-act="rm" data-id="${id}" aria-label="移除">×</button></span>`).join("")+`<select data-add="1">${staffOpts("")}</select></div>`;
    if(it.t==="party"&&x.list.length>10)h+=`<p class="note neg">超過 10 隻,店家補貼 ${fmt((x.list.length-10)*50000)}</p>`}
-  h+=`</div>`});
- h+=`<div class="row" style="margin-top:10px"><button class="pri" data-act="addsale">新增一筆購買</button></div>
- <div class="tbl" style="margin-top:8px"><table><thead><tr><th>客人</th><th>合計</th></tr></thead><tbody>${Object.entries(c.guest).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<tr><td>${esc(g)}</td><td>${fmt(v)}</td></tr>`).join("")}</tbody></table></div>
- <div class="tbl" style="margin-top:8px"><table><thead><tr><th>項目</th><th>數量</th><th>金額</th></tr></thead><tbody><tr><td>入場費</td><td>${S.guests}</td><td>${fmt(c.entrance)}</td></tr>${Object.entries(ITEMS).filter(([k])=>c.cnt[k]).map(([k,v])=>`<tr><td>${v.n}</td><td>${c.cnt[k]}</td><td>${fmt(c.rev[k])}</td></tr>`).join("")}</tbody><tfoot><tr><td>當晚總營收</td><td></td><td>${fmt(c.totalRev)}</td></tr></tfoot></table></div></section>
- <section><h2>店員紀錄(工時與罐罐)</h2><p class="note" style="margin:-4px 0 8px">一個人可以同時有一般工時和喵衛工時,輪班的喵衛各自填自己站崗的時數。</p>`;
+  h+=`</div>`});push();
+ h=baseH+`<div class="salecols"><div class="salecol"><div class="colcap">罐罐</div>${L||'<p class="note">還沒有罐罐購買</p>'}</div><div class="salecol"><div class="colcap">其他服務</div>${R||'<p class="note">還沒有其他服務</p>'}</div></div>`;
+ h+=`<div class="row" style="margin-top:10px"><label>新增一筆購買</label>${Object.entries(ITEMS).map(([k,v])=>`<button class="qa g-${k}" data-act="addsale" data-item="${k}">+ ${v.n}</button>`).join("")}</div>
+ <div class="twotbl"><div class="tbl"><table><thead><tr><th>客人</th><th>合計</th></tr></thead><tbody>${Object.entries(c.guest).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<tr><td>${esc(g)}</td><td>${fmt(v)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="tbl"><table><thead><tr><th>項目</th><th>數量</th><th>金額</th></tr></thead><tbody><tr><td>入場費</td><td>${S.guests}</td><td>${fmt(c.entrance)}</td></tr>${Object.entries(ITEMS).filter(([k])=>c.cnt[k]).map(([k,v])=>`<tr><td>${v.n}</td><td>${c.cnt[k]}</td><td>${fmt(c.rev[k])}</td></tr>`).join("")}</tbody><tfoot><tr><td>當晚總營收</td><td></td><td>${fmt(c.totalRev)}</td></tr></tfoot></table></div></div></section>
+ <section><h2>店員紀錄(工時與罐罐)</h2><p class="note" style="margin:-4px 0 8px">一個人可以同時有一般工時和喵衛工時,輪班的喵衛各自填自己站崗的時數。</p><div class="staffgrid">`;
  S.staff.forEach(s=>{const p=c.P[s.id];
   h+=`<div class="it" data-sid="${s.id}"><div class="row"><select data-f="pick"><option value="">選擇名字</option>${ROSTER.map(n=>`<option value="${esc(n)}"${n===s.pick?" selected":""}${S.staff.some(o=>o!==s&&o.pick===n)?" disabled":""}>${esc(n)}</option>`).join("")}<option value="__other"${s.pick==="__other"?" selected":""}>其他(自行輸入)</option></select>`;
   if(s.pick==="__other")h+=`<input class="o" data-f="other" value="${esc(s.other||"")}" placeholder="輸入名字" aria-label="其他名字">`;
   h+=`<label>一般工時 <input type="number" min="0" step="0.5" data-f="hours" value="${s.hours}" style="width:68px"></label>
   <label>喵衛工時 <input type="number" min="0" step="0.5" data-f="gh" value="${s.gh||0}" style="width:68px"></label>
   <label>罐罐 <input type="number" min="0" data-f="cans" value="${s.cans}" style="width:72px"></label>
-  <button class="x" data-act="delstaff" aria-label="刪除店員">刪</button><span class="tot">底薪 ${fmt(p.base)}・罐罐 ${fmt(p.can)}・服務 ${fmt(p.photo+p.extra+p.inj+p.party+p.oth)}・<b>應發 ${fmt(p.total)}</b></span></div></div>`});
+  <button class="x" data-act="delstaff" aria-label="刪除店員">刪</button><span class="tot">底薪 ${fmt(p.base)}・罐罐 ${fmt(p.can)}・服務 ${fmt(p.photo+p.extra+p.inj+p.party+p.oth)}・<b>應發 ${fmt(p.total)}</b></span></div></div>`});h+="</div>";
  h+=`<div class="row" style="margin-top:10px"><button class="pri" data-act="addstaff">新增店員</button></div>
- <p class="note">罐罐:客人購買 ${c.cnt.can} 罐 / 店員收到 ${c.cansStaff} 罐${c.cnt.can!==c.cansStaff?`,<span class="neg">差 ${Math.abs(c.cnt.can-c.cansStaff)} 罐</span>`:",對上了"}。店員薪水照收到的罐數算,差額由店家吸收。</p></section></div>
+ <p class="note">罐罐:客人購買 ${c.cnt.can} 罐 / 店員收到 ${c.cansStaff} 罐${c.cnt.can!==c.cansStaff?`,<span class="neg">差 ${Math.abs(c.cnt.can-c.cansStaff)} 罐</span>`:",對上了"}。店員薪水照收到的罐數算,差額由店家吸收。</p></section>
  <section><h2>結算</h2><div class="tbl"><table><thead><tr><th>已發</th><th>店員</th><th>底薪</th><th>罐罐</th><th>拍攝</th><th>額外入鏡</th><th>被打針</th><th>吸貓派對</th><th>其他服務</th><th>應發</th></tr></thead><tbody>${S.staff.map(s=>{const p=c.P[s.id],pd=!!S.paid[s.id];return`<tr class="${pd?"paidrow":""}"><td><input type="checkbox" data-paid="${s.id}" ${pd?"checked":""} aria-label="${esc(nm(s))}已發放" style="min-height:0;width:18px;height:18px"></td><td>${esc(nm(s))}</td><td>${fmt(p.base)}</td><td>${fmt(p.can)}</td><td>${fmt(p.photo)}</td><td>${fmt(p.extra)}</td><td>${fmt(p.inj)}</td><td>${fmt(p.party)}</td><td>${fmt(p.oth)}</td><td class="b">${fmt(p.total)}</td></tr>`}).join("")}</tbody><tfoot><tr><td></td><td>合計</td><td>${fmt(c.baseTot)}</td><td>${fmt(c.canPay)}</td><td colspan="5"></td><td>${fmt(c.payTot)}</td></tr></tfoot></table></div>
  <p class="note">${(()=>{const n=S.staff.filter(x=>S.paid[x.id]).length,un=S.staff.filter(x=>!S.paid[x.id]).reduce((t,x)=>t+c.P[x.id].total,0);return S.staff.length?(n===S.staff.length?"<b>全部發完了 ✓</b>":`已發 ${n}/${S.staff.length} 位・還沒發 <b>${fmt(un)}</b> Gil`):""})()}</p>
  <div class="sum" style="margin-top:10px"><div><span>入場費</span><span>${fmt(c.entrance)}</span></div><div><span>罐罐(收入−店員實拿)</span><span>${fmt(c.storeCan)}</span></div><div><span>服務店家分成</span><span>${fmt(c.svcStore)}</span></div><div><span>店家總收入</span><span>${fmt(c.storeInc)}</span></div><div><span>扣底薪</span><span>-${fmt(c.baseTot)}</span></div>
  <div class="big"><span>淨利</span><span>${fmt(c.net)}</span></div><div><span>店家(2 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.2)}</span></div><div><span>股東(8 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.8)}</span></div></div>
  <p class="note">對帳:總營收−店員應發−淨利 = <b class="${c.diff?"neg":""}">${fmt(c.diff)}</b>(應為 0)${c.missing?`・<span class="neg">有 ${c.missing} 筆服務還沒選貓咪</span>`:""}</p>
- <div class="row" style="margin-top:8px"><button data-act="copy">複製結算文字</button><button data-act="reset">清空本晚(保留店員名單)</button></div><p class="note" id="msg"></p></section>`;
+ <div class="row" style="margin-top:8px"><button data-act="copy">複製結算文字</button><button data-act="export">匯出備份</button><label class="filebtn">匯入備份<input type="file" accept="application/json" data-imp="1" hidden></label><button data-act="reset">清空本晚(保留店員名單)</button></div><p class="note" id="msg"></p></section>`;
  document.getElementById("app").innerHTML=h;
  document.getElementById("gl").innerHTML=Object.keys(c.guest).filter(g=>g!=="(未填客人)").map(g=>`<option value="${esc(g)}">`).join("");
  drawLB();
@@ -142,6 +159,7 @@ const app=document.getElementById("app");
 const sale=el=>S.sales.find(x=>x.id===el.closest("[data-xid]")?.dataset.xid);
 app.addEventListener("change",e=>{
  const t=e.target,f=t.dataset.f;
+ if(t.dataset.imp!==undefined){const file=t.files&&t.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!Array.isArray(o.staff)||!Array.isArray(o.sales))throw 0;if(confirm("匯入會覆蓋目前的紀錄,確定嗎?")){S=Object.assign(fresh(),o);S.staff.forEach(x=>{if(x.gh===undefined){x.gh=0}});save();render()}}catch(err){alert("這不是有效的備份檔")}};rd.readAsText(file);return}
  if(t.dataset.paid!==undefined){S.paid[t.dataset.paid]=t.checked}
  else if(t.dataset.k){const k=t.dataset.k;S[k]=k==="date"?t.value:Math.max(0,+t.value||0)}
  else if(t.dataset.add){const x=sale(t);if(t.value&&!x.list.includes(t.value)&&!((x.item==="photo"||x.item==="shot")&&t.value===x.who))x.list.push(t.value)}
@@ -154,9 +172,10 @@ app.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const a=b.dataset.act;
  if(a==="addstaff")S.staff.push({id:nid(),pick:ROSTER.find(n=>!S.staff.some(o=>o.pick===n))||"",other:"",hours:2,gh:0,cans:0});
  else if(a==="delstaff"){const id=b.closest("[data-sid]").dataset.sid;S.staff=S.staff.filter(s=>s.id!==id);delete S.paid[id];S.sales.forEach(x=>{x.list=x.list.filter(i=>i!==id);if(x.who===id)x.who=""})}
- else if(a==="addsale")S.sales.push({id:nid(),guest:"",item:"can",qty:1,who:"",list:[]});
+ else if(a==="addsale")S.sales.push({id:nid(),guest:"",item:b.dataset.item||"can",qty:1,who:"",list:[]});
  else if(a==="delsale")S.sales=S.sales.filter(x=>x.id!==b.closest("[data-xid]").dataset.xid);
  else if(a==="rm"){const x=sale(b);x.list=x.list.filter(i=>i!==b.dataset.id)}
+ else if(a==="export"){const blob=new Blob([JSON.stringify(S)],{type:"application/json"});const u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download="貓尾草-結算備份-"+S.date+".json";document.body.appendChild(u);u.click();u.remove();setTimeout(()=>URL.revokeObjectURL(u.href),2000);return}
  else if(a==="reset"){if(confirm("要清空本晚的入場、購買與罐罐紀錄嗎?店員名單與工時會保留。")){S={...fresh(),staff:S.staff.map(s=>({...s,cans:0}))}}}
  else if(a==="copy"){const c=calc();
   const txt=`貓尾草結算 ${S.date}\n`+S.staff.map(s=>`${nm(s)}:${fmt(c.P[s.id].total)}${S.paid[s.id]?"(已發)":""}(底薪 ${fmt(c.P[s.id].base)}+罐罐 ${fmt(c.P[s.id].can)}+服務 ${fmt(c.P[s.id].total-c.P[s.id].base-c.P[s.id].can)})`).join("\n")+`\n總營收 ${fmt(c.totalRev)}|淨利 ${fmt(c.net)}|店家 ${fmt(c.net*.2)}|股東 ${fmt(c.net*.8)}`;
