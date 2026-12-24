@@ -115,7 +115,7 @@ function render(){
  let h=`<section><div class="row"><label>日期 <input type="date" data-k="date" value="${S.date}"></label>
  <label>入場人數 <input type="number" min="0" data-k="guests" value="${S.guests}"></label>
  <label>入場費/人 <input type="number" min="0" step="1000" data-k="fee" value="${S.fee}"></label>
- <span class="note">入場費收入 ${fmt(c.entrance)} Gil</span></div></section><section><h2>客人購買紀錄</h2>`;
+ <span class="note">入場費收入 ${fmt(c.entrance)} Gil</span></div></section><section><h2>客人購買紀錄</h2><div class="row"><button data-act="img" data-kind="sales" data-mode="dl">匯出圖片</button><button data-act="img" data-kind="sales" data-mode="cp">複製圖片</button><span class="note imgmsg"></span></div>`;
  const order=Object.keys(ITEMS);let lastItem="";const baseH=h;h="";let L="",R="";const push=()=>{if(lastItem){if(lastItem==="can")L+=h+"</div>";else R+=h+"</div>"}h=""};
  S.sales.slice().sort((a,b)=>order.indexOf(a.item)-order.indexOf(b.item)||a.id.localeCompare(b.id,undefined,{numeric:true})).forEach(x=>{const it=ITEMS[x.item];
   if(x.item!==lastItem){push();lastItem=x.item;const n=S.sales.filter(y=>y.item===x.item).length;h+=`<div class="sg g-${x.item}"><div class="grp"><span>${it.n}</span><span>${n} 筆・${fmt(c.rev[x.item])}</span></div>`}
@@ -150,7 +150,7 @@ function render(){
  <div class="sum" style="margin-top:10px"><div><span>入場費</span><span>${fmt(c.entrance)}</span></div><div><span>罐罐(收入−店員實拿)</span><span>${fmt(c.storeCan)}</span></div><div><span>服務店家分成</span><span>${fmt(c.svcStore)}</span></div><div><span>店家總收入</span><span>${fmt(c.storeInc)}</span></div><div><span>扣底薪</span><span>-${fmt(c.baseTot)}</span></div>
  <div class="big"><span>淨利</span><span>${fmt(c.net)}</span></div><div><span>店家(2 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.2)}</span></div><div><span>股東(8 成)</span><span class="${c.net<0?"neg":""}">${fmt(c.net*.8)}</span></div></div>
  <p class="note">對帳:總營收−店員應發−淨利 = <b class="${c.diff?"neg":""}">${fmt(c.diff)}</b>(應為 0)${c.missing?`・<span class="neg">有 ${c.missing} 筆服務還沒選貓咪</span>`:""}</p>
- <div class="row" style="margin-top:8px"><button data-act="copy">複製結算文字</button><button data-act="export">匯出備份</button><label class="filebtn">匯入備份<input type="file" accept="application/json" data-imp="1" hidden></label><button data-act="reset">清空本晚(保留店員名單)</button></div><p class="note" id="msg"></p></section>`;
+ <div class="row" style="margin-top:8px"><button data-act="copy">複製結算文字</button><button data-act="img" data-kind="settle" data-mode="dl">匯出結算圖片</button><button data-act="img" data-kind="settle" data-mode="cp">複製結算圖片</button><button data-act="export">匯出備份</button><label class="filebtn">匯入備份<input type="file" accept="application/json" data-imp="1" hidden></label><button data-act="reset">清空本晚(保留店員名單)</button></div><p class="note" id="msg"></p></section>`;
  document.getElementById("app").innerHTML=h;
  document.getElementById("gl").innerHTML=Object.keys(c.guest).filter(g=>g!=="(未填客人)").map(g=>`<option value="${esc(g)}">`).join("");
  drawLB();
@@ -177,6 +177,7 @@ app.addEventListener("click",e=>{
  else if(a==="rm"){const x=sale(b);x.list=x.list.filter(i=>i!==b.dataset.id)}
  else if(a==="export"){const blob=new Blob([JSON.stringify(S)],{type:"application/json"});const u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download="貓尾草-結算備份-"+S.date+".json";document.body.appendChild(u);u.click();u.remove();setTimeout(()=>URL.revokeObjectURL(u.href),2000);return}
  else if(a==="reset"){if(confirm("要清空本晚的入場、購買與罐罐紀錄嗎?店員名單與工時會保留。")){S={...fresh(),staff:S.staff.map(s=>({...s,cans:0}))}}}
+ else if(a==="img"){exportImg(b);return}
  else if(a==="copy"){const c=calc();
   const txt=`貓尾草結算 ${S.date}\n`+S.staff.map(s=>`${nm(s)}:${fmt(c.P[s.id].total)}${S.paid[s.id]?"(已發)":""}(底薪 ${fmt(c.P[s.id].base)}+罐罐 ${fmt(c.P[s.id].can)}+服務 ${fmt(c.P[s.id].total-c.P[s.id].base-c.P[s.id].can)})`).join("\n")+`\n總營收 ${fmt(c.totalRev)}|淨利 ${fmt(c.net)}|店家 ${fmt(c.net*.2)}|股東 ${fmt(c.net*.8)}`;
   const done=m=>{const el=document.getElementById("msg");if(el)el.textContent=m};
@@ -228,6 +229,100 @@ document.getElementById("lbzero").addEventListener("change",drawLB);
 const lbMsg=t=>{document.getElementById("lbmsg").textContent=t};
 document.getElementById("lbdl").addEventListener("click",()=>{drawLB();document.getElementById("lb").toBlob(b=>{if(!b){lbMsg("無法產生圖片");return}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="貓尾草罐罐榜-"+S.date+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);lbMsg("已下載圖片。")},"image/png")});
 document.getElementById("lbcp").addEventListener("click",()=>{drawLB();document.getElementById("lb").toBlob(b=>{try{navigator.clipboard.write([new ClipboardItem({"image/png":b})]).then(()=>lbMsg("已複製圖片,可直接貼到 Discord。"),()=>lbMsg("無法複製,請改用下載。"))}catch(e){lbMsg("這個瀏覽器不支援複製圖片,請改用下載。")}},"image/png")});
+
+/* ===== 匯出圖片(客人購買紀錄 / 結算) ===== */
+const IMG_FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+function buildImg(title,sub,blocks,W){
+ W=W||1080;const P=40,IW=W-P*2,SC=2;
+ const cv=document.createElement("canvas"),g=cv.getContext("2d");
+ const BODY="400 24px "+IMG_FF,BOLD="700 24px "+IMG_FF,HEAD="700 21px "+IMG_FF;
+ const wrap=(t,w,font)=>{g.font=font;const out=[];String(t).split("\n").forEach(par=>{let l="";for(const ch of par){if(g.measureText(l+ch).width>w&&l){out.push(l);l=ch}else l+=ch}out.push(l)});return out};
+ const neg=t=>/^-\d/.test(String(t).trim());
+ const pass=draw=>{
+  let y=0;
+  if(draw){g.fillStyle="#f4efe2";g.fillRect(0,0,W,9999);g.fillStyle="#3f5a3a";g.fillRect(0,0,W,120);
+   g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle="#fff";g.font="700 44px "+IMG_FF;g.fillText(title,P,62);
+   g.fillStyle="#cfe0cb";g.font="400 24px "+IMG_FF;g.fillText(sub,P,98)}
+  y=120+28;
+  blocks.forEach(b=>{
+   if(b.type==="cap"){if(draw){g.textAlign="left";g.fillStyle="#3f5a3a";g.font="700 28px "+IMG_FF;g.fillText(b.text,P,y+26)}y+=44}
+   else if(b.type==="note"){if(draw){g.textAlign="left";g.fillStyle="#5d6b5d";g.font=BODY;g.fillText(b.text,P,y+24)}y+=40}
+   else if(b.type==="table"){
+    const xs=[];let acc=P;b.cols.forEach(c=>{xs.push(acc);acc+=c.w*IW});
+    const cw=i=>b.cols[i].w*IW;
+    const cell=(i,txt,font,color,rowY,lines)=>{if(!draw)return;g.font=font;g.fillStyle=color;
+     const al=b.cols[i].a==="r"?"right":"left";g.textAlign=al;const x=al==="right"?xs[i]+cw(i)-10:xs[i]+10;
+     let f=font;if(al==="right"){const mt=font.match(/^(\d+) (\d+)px (.*)$/);let sz=+mt[2];while(sz>13){g.font=mt[1]+" "+sz+"px "+mt[3];if(g.measureText(lines[0]).width<=cw(i)-20)break;sz--}f=mt[1]+" "+sz+"px "+mt[3]}
+     g.font=f;lines.forEach((ln,k)=>g.fillText(ln,x,rowY+8+23+k*30))};
+    // header
+    if(draw){g.fillStyle="#dfe8dc";g.fillRect(P,y,IW,44)}
+    b.cols.forEach((c,i)=>cell(i,c.h,HEAD,"#5d6b5d",y-2,[c.h]));
+    y+=44;
+    const drawRow=(r,foot)=>{
+     if(r.g!==undefined){if(draw){g.fillStyle="#e8efe5";g.fillRect(P,y,IW,44);g.textAlign="left";g.fillStyle="#1f2a1f";g.font=BOLD;g.fillText(r.g,P+10,y+31);g.textAlign="right";g.fillStyle="#5d6b5d";g.font=BODY;g.fillText(r.r,P+IW-10,y+31)}y+=44;return}
+     const lines=r.map((t,i)=>b.cols[i].a==="r"?[String(t)]:wrap(t,cw(i)-20,foot?BOLD:BODY)),n=Math.max(1,...lines.map(l=>l.length)),h=n*30+16;
+     if(draw){if(foot){g.fillStyle="#e8efe5";g.fillRect(P,y,IW,h)}g.fillStyle="#cfd9cf";g.fillRect(P,y+h-1,IW,1)}
+     r.forEach((t,i)=>cell(i,t,foot?BOLD:BODY,neg(t)?"#9a3b2e":"#1f2a1f",y,lines[i]));
+     y+=h};
+    b.rows.forEach(r=>drawRow(r,false));(b.foot||[]).forEach(r=>drawRow(r,true));
+   }
+   else if(b.type==="kv"){
+    const cw2=(IW-16)/2,rh=60;b.items.forEach((it,i)=>{const x=P+(i%2)*(cw2+16),yy=y+Math.floor(i/2)*(rh+12);
+     if(draw){g.fillStyle=it.big?"#3f5a3a":"#e2eae2";g.fillRect(x,yy,cw2,rh);g.textBaseline="alphabetic";g.textAlign="left";
+      g.fillStyle=it.big?"#fff":"#5d6b5d";g.font="400 23px "+IMG_FF;g.fillText(it.k,x+16,yy+38);
+      g.textAlign="right";g.fillStyle=it.big?"#fff":neg(it.v)?"#9a3b2e":"#1f2a1f";g.font="700 27px "+IMG_FF;g.fillText(it.v,x+cw2-16,yy+39)}});
+    y+=Math.ceil(b.items.length/2)*(rh+12)}
+   y+=28});
+  if(draw){g.textAlign="center";g.fillStyle="#8a977f";g.font="700 22px "+IMG_FF;g.fillText("貓尾草 CATTAIL",W/2,y+14)}
+  y+=44;return y};
+ const H=pass(false);
+ cv.width=W*SC;cv.height=H*SC;g.scale(SC,SC);pass(true);return cv}
+
+function imgSales(){
+ const c=calc(),order=Object.keys(ITEMS),nmF=id=>nameOf(id);
+ const sales=S.sales.slice().sort((a,b)=>order.indexOf(a.item)-order.indexOf(b.item)||a.id.localeCompare(b.id,undefined,{numeric:true}));
+ const memo=x=>{const it=ITEMS[x.item],l=x.list.map(nmF).join("、");
+  if(it.t==="s")return x.who?"提供:"+nmF(x.who):"";
+  if(it.t==="shot")return [x.who?"治癒喵:"+nmF(x.who):"",l?"被打針:"+l:""].filter(Boolean).join("\n");
+  if(it.t==="photo")return [x.who?"拍攝:"+nmF(x.who):"",l?"入鏡:"+l:""].filter(Boolean).join("\n");
+  if(it.t==="party")return l?"參加:"+l:"";return ""};
+ const rows=[];let last="";
+ sales.forEach(x=>{const it=ITEMS[x.item];if(x.item!==last){last=x.item;rows.push({g:it.n,r:sales.filter(y=>y.item===x.item).length+" 筆・"+fmt(c.rev[x.item])})}
+  rows.push([(x.guest||"").trim()||"(未填客人)",memo(x),String(it.t==="can"||it.t==="s"?(x.qty||1):1),fmt(c.amt[x.id]||0)])});
+ const blocks=[];
+ if(rows.length)blocks.push({type:"cap",text:"購買明細"},{type:"table",cols:[{h:"客人",w:.3},{h:"內容",w:.38},{h:"數量",w:.1,a:"r"},{h:"金額",w:.22,a:"r"}],rows});
+ else blocks.push({type:"note",text:"還沒有購買紀錄"});
+ const gs=Object.entries(c.guest).sort((a,b)=>b[1]-a[1]);
+ if(gs.length)blocks.push({type:"cap",text:"客人合計"},{type:"table",cols:[{h:"客人",w:.65},{h:"合計",w:.35,a:"r"}],rows:gs.map(([k,v])=>[k,fmt(v)])});
+ const st=[];if(S.guests>0)st.push(["入場費",String(S.guests),fmt(c.entrance)]);
+ order.filter(k=>c.cnt[k]).forEach(k=>st.push([ITEMS[k].n,String(c.cnt[k]),fmt(c.rev[k])]));
+ if(st.length)blocks.push({type:"cap",text:"項目統計"},{type:"table",cols:[{h:"項目",w:.5},{h:"數量",w:.2,a:"r"},{h:"金額",w:.3,a:"r"}],rows:st,foot:[["當晚總營收","",fmt(c.totalRev)]]});
+ return buildImg("貓尾草 客人購買紀錄",S.date.replace(/-/g,"/")+" 營業",blocks)}
+
+function imgSettle(){
+ const c=calc();
+ const defs=[["base","底薪",1],["can","罐罐"],["photo","拍攝"],["extra","額外入鏡"],["inj","被打針"],["party","吸貓派對"],["oth","其他服務"]];
+ const use=defs.filter(d=>d[2]||S.staff.some(s=>c.P[s.id][d[0]]));
+ const nc=use.length+1,fw=.17,ow=(1-fw)/nc;
+ const cols=[{h:"店員",w:fw},...use.map(d=>({h:d[1],w:ow,a:"r"})),{h:"應發",w:ow,a:"r"}];
+ const rows=S.staff.map(s=>{const p=c.P[s.id];return [nm(s),...use.map(d=>fmt(p[d[0]])),fmt(p.total)]});
+ const foot=[["合計",...use.map(d=>fmt(S.staff.reduce((t,s)=>t+c.P[s.id][d[0]],0))),fmt(c.payTot)]];
+ const blocks=[];
+ if(rows.length)blocks.push({type:"cap",text:"店員薪資"},{type:"table",cols,rows,foot});else blocks.push({type:"note",text:"還沒有店員紀錄"});
+ blocks.push({type:"cap",text:"營收結算"},{type:"kv",items:[
+  {k:"入場費",v:fmt(c.entrance)},{k:"罐罐(收入−店員實拿)",v:fmt(c.storeCan)},
+  {k:"服務店家分成",v:fmt(c.svcStore)},{k:"店家總收入",v:fmt(c.storeInc)},
+  {k:"扣底薪",v:"-"+fmt(c.baseTot)},{k:"淨利",v:fmt(c.net),big:1},
+  {k:"店家(2 成)",v:fmt(c.net*.2)},{k:"股東(8 成)",v:fmt(c.net*.8)}]});
+ return buildImg("貓尾草 營業結算",S.date.replace(/-/g,"/")+" 營業・當晚總營收 "+fmt(c.totalRev),blocks,1280)}
+
+function exportImg(b){
+ const kind=b.dataset.kind,mode=b.dataset.mode,box=b.closest("section"),m=box&&box.querySelector(".imgmsg,#msg");
+ const say=t=>{if(m)m.textContent=t};
+ let cv;try{cv=kind==="sales"?imgSales():imgSettle()}catch(e){say("無法產生圖片");return}
+ const name=(kind==="sales"?"貓尾草購買紀錄-":"貓尾草結算-")+S.date+".png";
+ if(mode==="dl"){cv.toBlob(bl=>{if(!bl){say("無法產生圖片");return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);say("已下載圖片。")},"image/png")}
+ else{try{navigator.clipboard.write([new ClipboardItem({"image/png":new Promise((res,rej)=>cv.toBlob(bl=>bl?res(bl):rej(),"image/png"))})]).then(()=>say("已複製圖片,可直接貼到 Discord。"),()=>say("無法複製,請改用下載。"))}catch(e){say("這個瀏覽器不支援複製圖片,請改用下載。")}}}
 
 render();
 </script>
