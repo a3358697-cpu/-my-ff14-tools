@@ -7,401 +7,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#17111a;
-    --panel:#1f1620;
-    --panel-2:#271b29;
-    --line:#4a3a45;
-    --line-soft:#382c37;
-    --brass:#c9a15d;
-    --brass-soft:#8a744a;
-    --ivory:#f0e6d8;
-    --ivory-dim:#a99c9f;
-    --wine:#8c3b4a;
-    --wine-soft:#5f2c36;
-    --ok:#7f9a6a;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--ink);
-    background-image:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,161,93,0.08), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(140,59,74,0.10), transparent 60%);
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    min-height:100vh;
-    padding:40px 20px 80px;
-  }
-  .wrap{max-width:900px;margin:0 auto;}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{min-height:100vh;font-family:'Noto Sans TC',sans-serif;color:#eadfce;font-size:14.5px;background:radial-gradient(ellipse 70% 320px at 50% 0,#c3a67920,transparent),#0b0809;padding:26px 16px 40px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto}.back{color:#a4917f;font-size:12.5px;text-decoration:none}
+h1,h2,.serif{font-family:'Noto Serif TC',serif}
+h1{text-align:center;font-size:28px;letter-spacing:.22em;text-indent:.22em;margin:8px 0 18px}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}button:disabled{opacity:.3;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c3a679;outline-offset:2px}
+input,textarea{outline:none;font-size:16px}input::placeholder,textarea::placeholder{color:#857667}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.tabs{display:flex;gap:2px;width:max-content;max-width:100%;margin:0 auto 20px;padding:4px;border:1px solid #c3a67933;border-radius:99px;background:#130f10}
+.tabs button{padding:7px 16px;border-radius:99px;color:#a4917f;font-size:13.5px;white-space:nowrap}.tabs button[aria-selected=true]{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600}
+@media(max-width:400px){.tabs button{padding:7px 11px;font-size:13px}}
+.card{background:linear-gradient(165deg,#1d1617,#130f10 70%);border:1px solid #c3a67924;border-radius:18px;padding:16px 18px 18px;box-shadow:inset 0 1px 0 #ffe8c012,0 14px 30px #0007;margin-bottom:14px;min-width:0}
+.card>h2,.card>header{font-size:16px;letter-spacing:.1em;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid;border-image:linear-gradient(90deg,#c3a67966,#c3a67911) 1}
+.card>header{display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.grid>.card{margin:0}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.btn{border:1px solid #c3a67944;border-radius:10px;padding:7px 13px;font-size:13px;color:#c3a679;white-space:nowrap}.btn:hover{border-color:#d9bd8c}
+.gold{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600;border-color:transparent}
+.del{color:#6f6054;font-size:20px;font-weight:300;padding:2px 4px 2px 8px;flex:0 0 auto}.del:hover{color:#e0876a}
+.field{background:#0b0809aa;border:1px solid #c3a67933;border-radius:11px;padding:8px 13px;min-width:0}.field:focus{border-color:#d9bd8c}
+.line-input{width:100%;background:none;border:0;border-bottom:1px solid #c3a67933;padding:6px 0;min-width:0}.line-input:focus{border-bottom-color:#d9bd8c}
+.addc{display:flex;justify-content:space-between;width:100%;margin-top:14px;border:1px dashed #c3a67944;border-radius:14px;padding:12px 18px;color:#a4917f}.addc u{text-decoration:none;color:#c3a679}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow .field{flex:1}
+.muted{color:#857667;font-size:12.5px;line-height:1.7}.empty{text-align:center;color:#857667;font-size:13px;padding:20px 0}
+textarea{width:100%;min-height:120px;resize:vertical;line-height:1.75;background:#0b080988;border:1px solid #c3a6791f;border-radius:11px;padding:12px 14px}textarea:focus{border-color:#c3a67988}
+#saveText{display:block;text-align:center;color:#e0876a;font-size:12.5px;margin-top:14px}
 
-  .home-link{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:13px;color:var(--ivory-dim);text-decoration:none;
-    margin-bottom:12px;transition:color .15s ease;
-  }
-  .home-link:hover{color:var(--brass);}
-
-  header.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:16px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:20px;
-    margin-bottom:24px;
-  }
-  .brand{display:flex;align-items:baseline;gap:14px;}
-  .brand .mark{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:16px;
-    letter-spacing:0.15em;
-    color:var(--brass);
-    border:1px solid var(--brass-soft);
-    padding:4px 10px;
-    border-radius:3px;
-  }
-  h1{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:30px;
-    margin:0;
-    letter-spacing:0.03em;
-    color:var(--ivory);
-  }
-  .save-status{
-    font-size:14px;color:var(--ivory-dim);
-    display:flex;align-items:center;gap:6px;
-    margin-top:6px;
-  }
-  .save-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);transition:opacity .3s;}
-  .save-dot.saving{background:var(--brass);}
-
-  h2.section-title{
-    font-family:'Noto Serif TC', serif;
-    font-size:17px;
-    font-weight:700;
-    color:var(--brass);
-    letter-spacing:0.04em;
-    margin:0 0 12px;
-  }
-
-  .rules-panel{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:26px;
-  }
-  .rules-panel p.hint{font-size:13px;color:var(--ivory-dim);margin:0 0 14px;line-height:1.6;}
-
-  /* process (流程) */
-  .process-list{display:flex;flex-direction:column;}
-  .process-row{
-    display:flex;align-items:center;gap:12px;
-    padding:9px 0;
-    border-bottom:1px dashed var(--line-soft);
-  }
-  .process-row:last-child{border-bottom:none;}
-  .process-num{
-    width:24px;height:24px;border-radius:50%;
-    background:var(--panel-2);border:1px solid var(--line-soft);
-    color:var(--brass);font-family:'IBM Plex Mono', monospace;font-size:12px;
-    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
-  }
-  .process-row input{
-    flex:1;background:transparent;border:none;
-    border-bottom:1px solid transparent;
-    color:var(--ivory);font-family:'Noto Sans TC', sans-serif;font-size:14.5px;
-    padding:4px 4px;
-  }
-  .process-row input:hover{border-bottom-color:var(--line);}
-  .process-row input:focus{outline:none;border-bottom-color:var(--brass-soft);}
-  .process-row .del-chip{
-    background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:14px;padding:4px 8px;line-height:1;border-radius:50%;flex:0 0 auto;
-  }
-  .process-row .del-chip:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  /* confirm items */
-  .confirm-items{display:flex;flex-wrap:wrap;gap:8px;}
-  .confirm-chip{
-    display:flex;align-items:center;gap:4px;
-    background:var(--panel-2);
-    border:1px solid var(--line-soft);
-    border-radius:20px;
-    padding:5px 6px 5px 14px;
-  }
-  .confirm-chip input{
-    background:transparent;border:none;color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:13.5px;width:auto;min-width:70px;padding:2px;
-  }
-  .confirm-chip input:focus{outline:none;}
-  .confirm-chip .del-chip{
-    background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:14px;padding:3px 8px;line-height:1;border-radius:50%;
-  }
-  .confirm-chip .del-chip:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .add-row-inline{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
-  .add-row-inline input[type=text]{
-    background:var(--panel-2);
-    border:1px solid var(--line-soft);
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:14px;
-    padding:8px 12px;
-    border-radius:6px;
-    min-width:180px;
-    flex:1;
-  }
-  .add-row-inline input:focus{outline:none;border-color:var(--brass-soft);}
-  .add-btn{
-    background:transparent;
-    border:1px solid var(--brass-soft);
-    color:var(--brass);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15px;
-    padding:8px 16px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:background .15s, border-color .15s;
-    white-space:nowrap;
-  }
-  .add-btn:hover{background:rgba(201,161,93,0.1);border-color:var(--brass);}
-
-  /* counter widget */
-  .counter-card{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:34px 24px 30px;
-    margin-bottom:26px;
-    text-align:center;
-  }
-  .counter-display{margin-bottom:26px;font-family:'IBM Plex Mono', monospace;}
-  .counter-display .big{font-size:46px;color:var(--brass);font-weight:600;line-height:1;}
-  .counter-display .big small{font-size:16px;color:var(--ivory-dim);font-family:'Noto Sans TC',sans-serif;margin-left:4px;}
-  .counter-display .amt{font-size:18px;color:var(--ivory-dim);margin-top:8px;}
-  .counter-display .amt b{color:var(--brass);font-weight:600;}
-  .counter-main-btn{
-    width:170px;height:170px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, rgba(201,161,93,0.32), rgba(201,161,93,0.10));
-    border:2px solid var(--brass);
-    color:var(--brass);
-    font-family:'Noto Serif TC', serif;
-    font-size:22px;font-weight:700;
-    cursor:pointer;
-    transition:transform .1s ease, background .15s ease;
-  }
-  .counter-main-btn:active{transform:scale(0.95);background:rgba(201,161,93,0.4);}
-  .counter-side{
-    margin-top:60px;
-    display:flex;justify-content:center;gap:56px;flex-wrap:wrap;
-  }
-  .counter-minor-btn{
-    min-width:88px;padding:12px 18px;border-radius:8px;
-    border:1px solid var(--line);background:transparent;
-    color:var(--ivory-dim);font-family:'Noto Sans TC', sans-serif;font-size:14px;
-    cursor:pointer;transition:border-color .15s,color .15s;
-  }
-  .counter-minor-btn:hover{border-color:var(--wine);color:var(--wine);}
-  .counter-minor-btn.undo:hover{border-color:var(--brass);color:var(--brass);}
-  .counter-price-row{
-    margin-top:22px;font-size:12.5px;color:var(--ivory-dim);
-    display:flex;align-items:center;justify-content:center;gap:8px;
-  }
-  .counter-price-row input{
-    width:90px;background:var(--panel-2);border:1px solid var(--line-soft);
-    color:var(--brass);font-family:'IBM Plex Mono', monospace;font-size:13px;
-    padding:5px 7px;border-radius:5px;text-align:right;
-  }
-  .counter-price-row input:focus{outline:none;border-color:var(--brass-soft);}
-
-  .counter-reset-row{margin-top:26px;padding-top:16px;border-top:1px dashed var(--line-soft);text-align:center;}
-  .reset-count-btn{
-    background:transparent;border:1px solid var(--line);color:var(--ivory-dim);
-    font-family:'Noto Sans TC', sans-serif;font-size:12px;
-    padding:7px 14px;border-radius:6px;cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
-  .reset-count-btn:hover{border-color:var(--wine);color:var(--wine);}
-
-  /* entries (ID log) */
-  .ledger{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    overflow:hidden;
-    margin-bottom:26px;
-  }
-  .ledger-scroll{overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;min-width:520px;}
-  thead th{
-    text-align:left;
-    font-size:13px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--brass);
-    font-weight:500;
-    padding:14px 10px;
-    border-bottom:1px solid var(--brass-soft);
-    white-space:nowrap;
-  }
-  tbody td{
-    padding:11px 10px;
-    border-bottom:1px solid var(--line-soft);
-    vertical-align:middle;
-  }
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{filter:brightness(1.2);}
-
-  td input[type=text]{
-    background:transparent;
-    border:1px solid transparent;
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15.5px;
-    padding:6px 7px;
-    border-radius:5px;
-    width:100%;
-    transition:border-color .15s, background .15s;
-  }
-  td input:hover{background:rgba(255,255,255,0.03);}
-  td input:focus{outline:none;border-color:var(--brass-soft);background:rgba(201,161,93,0.06);}
-
-  .visit-count{font-family:'IBM Plex Mono', monospace;font-size:13.5px;color:var(--ivory-dim);}
-
-  .col-id{width:160px;}
-  .col-visits{width:100px;}
-  .col-note{min-width:160px;}
-  .col-del{width:36px;text-align:center;}
-
-  .del-btn{
-    background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:18px;line-height:1;
-    padding:6px;border-radius:5px;
-  }
-  .del-btn:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .ledger-foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 20px;
-    background:var(--panel-2);
-    border-top:1px solid var(--line-soft);
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .foot-hint{font-size:14px;color:var(--ivory-dim);font-family:'IBM Plex Mono', monospace;}
-
-  .empty{
-    text-align:center;
-    padding:50px 20px;
-    color:var(--ivory-dim);
-    font-size:15.5px;
-  }
-
-  textarea{
-    width:100%;min-height:120px;resize:vertical;
-    background:var(--panel-2);border:1px solid var(--line-soft);
-    border-radius:8px;color:var(--ivory);
-    font-family:'Noto Sans TC',sans-serif;font-size:15px;
-    padding:12px 14px;line-height:1.7;
-  }
-  textarea:focus{outline:none;border-color:var(--brass-soft);}
-
-  ::selection{background:var(--brass-soft);color:var(--ink);}
+.wrap{max-width:620px}
+.counter{text-align:center;padding:26px 18px}.big{font-size:64px;color:#ecd09c;line-height:1.1}.big small{font-size:15px;color:#a4917f;margin-left:6px}.amt{color:#a4917f;margin:4px 0 24px}.amt b{color:#ecd09c;font-weight:600;font-size:17px}
+.plus{width:176px;height:176px;border-radius:50%;font-size:34px;color:#ecd09c;border:1px solid #d9bd8c;background:radial-gradient(circle at 50% 30%,#c3a67944,#c3a6790d);box-shadow:0 0 0 7px #c3a6790f,0 0 34px #c3a67926;touch-action:manipulation;user-select:none;-webkit-user-select:none}.plus:active{transform:scale(.96)}
+.side{display:flex;justify-content:center;gap:52px;margin-top:34px}.side .btn{min-width:88px;padding:11px}
+.price{display:flex;justify-content:center;align-items:center;gap:8px;color:#857667;font-size:12.5px;margin-top:28px}.price input{width:96px;text-align:right;background:none;border:0;border-bottom:1px solid #c3a67933;color:#ecd09c}
+.reset{color:#857667;font-size:12px;margin-top:22px;padding:6px 10px}.reset:hover{color:#e0876a}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #c3a67926}.entry .gid{font-weight:600}.entry .note{grid-column:1/-1;font-size:14px;color:#a4917f;border-color:transparent}.visit-count{color:#c3a679;font-size:12.5px;white-space:nowrap}
+.process-row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #ffffff0a}
+.process-num{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font:12px 'Noto Serif TC',serif;color:#dcc193;border:1px solid #c3a67944;background:#c3a67918}
+.process-row input{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid transparent;padding:6px 0}.process-row input:focus{border-bottom-color:#d9bd8c}
+.del-chip{color:#6f6054;font-size:18px;padding:2px 8px}.del-chip:hover{color:#e0876a}
+#processList:empty::after{content:'還沒有流程步驟';display:block;text-align:center;color:#857667;font-size:13px;padding:10px 0}
+#confirmItemsList:empty::after{content:'還沒有確認項目';margin:auto;color:#857667;font-size:13px;padding:6px 0}
+#confirmItemsList{display:flex;flex-wrap:wrap;gap:8px}.confirm-chip{display:flex;align-items:center;border:1px solid #c3a67933;border-radius:99px;padding:3px 4px 3px 14px;max-width:100%}.confirm-chip input{field-sizing:content;width:130px;min-width:40px;max-width:220px;background:none;border:0}
+@supports (field-sizing:content){.confirm-chip input{width:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html" class="home-link">← 回工具箱</a>
-
-  <header class="top">
-    <div>
-      <div class="brand">
-        <span class="mark">貓尾草</span>
-        <h1>保安紀錄</h1>
-      </div>
-      <div class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveText">已儲存</span></div>
-    </div>
-  </header>
-
-  <div class="rules-panel">
-    <h2 class="section-title">流程</h2>
-    <p class="hint">門口接待的標準步驟，可以自行增刪調整順序內容。</p>
-    <div class="process-list" id="processList"></div>
-    <div class="add-row-inline">
-      <input type="text" id="newProcessInput" placeholder="新增流程步驟">
-      <button class="add-btn" id="addProcessBtn">＋ 新增步驟</button>
-    </div>
-  </div>
-
-  <div class="rules-panel">
-    <h2 class="section-title">確認事項</h2>
-    <p class="hint">每位客人入場前建議確認的項目，供對照用。</p>
-    <div class="confirm-items" id="confirmItemsList"></div>
-    <div class="add-row-inline">
-      <input type="text" id="newConfirmItemInput" placeholder="新增確認項目">
-      <button class="add-btn" id="addConfirmItemBtn">＋ 新增項目</button>
-    </div>
-  </div>
-
-  <div class="counter-card">
-    <h2 class="section-title" style="text-align:left;">今日人數與金額</h2>
-    <div class="counter-display">
-      <div class="big"><span id="counterCount">0</span><small>人</small></div>
-      <div class="amt">目前金額　<b id="counterAmount">$0</b></div>
-    </div>
-    <button class="counter-main-btn" id="plusBtn" type="button">+1</button>
-    <div class="counter-side">
-      <button class="counter-minor-btn" id="minusBtn" type="button">－1</button>
-      <button class="counter-minor-btn undo" id="undoBtn" type="button">復原</button>
-    </div>
-    <div class="counter-price-row">
-      每人金額　<input type="number" id="priceEachInput" min="0" step="1000">　Gil
-    </div>
-    <div class="counter-reset-row">
-      <button class="reset-count-btn" id="resetCounterBtn" type="button">重置計數（歸零，供新一天開始使用）</button>
-    </div>
-  </div>
-
-  <div class="ledger">
-    <h2 class="section-title" style="padding:18px 20px 0;">入場紀錄</h2>
-    <div class="ledger-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th class="col-id">ID</th>
-          <th class="col-visits">到訪次數</th>
-          <th class="col-note">備註</th>
-          <th class="col-del"></th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    </div>
-    <div class="empty" id="emptyState" style="display:none;">目前沒有紀錄，點下方按鈕新增第一筆。</div>
-    <div class="ledger-foot">
-      <button class="add-btn" id="addRow">＋ 新增紀錄</button>
-      <span class="foot-hint" id="countHint">共 0 筆</span>
-    </div>
-  </div>
-
-  <div class="rules-panel">
-    <h2 class="section-title">自由筆記</h2>
-    <textarea id="freeNotes"></textarea>
-  </div>
-
+<a class="back" href="index.html">‹ 回工具箱</a>
+<h1>保安紀錄</h1>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-i="0" aria-selected="true">人數</button><button type="button" role="tab" data-i="1" aria-selected="false">入場紀錄</button><button type="button" role="tab" data-i="2" aria-selected="false">流程確認</button><button type="button" role="tab" data-i="3" aria-selected="false">筆記</button></div>
+<div data-pane="0">
+<section class="card counter"><div class="big serif"><span id="counterCount">0</span><small>人</small></div><div class="amt">目前金額　<b id="counterAmount">$0</b></div>
+<button type="button" class="plus serif" id="plusBtn">+1</button>
+<div class="side"><button type="button" class="btn" id="minusBtn">－1</button><button type="button" class="btn" id="undoBtn">復原</button></div>
+<label class="price">每人金額<input type="number" id="priceEachInput" min="0" step="1000">Gil</label>
+<button type="button" class="reset" id="resetCounterBtn">重置計數（歸零）</button></section>
 </div>
-
+<div data-pane="1" hidden>
+<section class="card"><header><h2 style="flex:1;font-size:16px">入場紀錄</h2><span class="muted" id="countHint">共 0 筆</span></header><div id="tbody"></div><div class="empty" id="emptyState" style="display:none">目前沒有紀錄</div><button type="button" class="addc" id="addRow"><span>新增紀錄</span><u>＋</u></button></section>
+</div>
+<div data-pane="2" hidden>
+<section class="card"><h2>流程</h2><div id="processList"></div><div class="addrow"><input type="text" class="field" id="newProcessInput" placeholder="新增流程步驟"><button type="button" class="btn" id="addProcessBtn" aria-label="新增步驟">＋</button></div></section>
+<section class="card"><h2>確認事項</h2><div id="confirmItemsList"></div><div class="addrow"><input type="text" class="field" id="newConfirmItemInput" placeholder="新增確認項目"><button type="button" class="btn" id="addConfirmItemBtn" aria-label="新增項目">＋</button></div></section>
+</div>
+<div data-pane="3" hidden>
+<section class="card"><h2>自由筆記</h2><textarea id="freeNotes" aria-label="自由筆記"></textarea></section>
+</div>
+<span id="saveText" aria-live="polite"></span>
+</div>
 <script>
+
 const STORAGE_KEY = 'neko-security:state-v1';
 
 let state = {
@@ -457,22 +133,15 @@ async function loadState(){
 
 let saveTimer = null;
 function scheduleSave(){
-  const dot = document.getElementById('saveDot');
   const text = document.getElementById('saveText');
-  dot.classList.add('saving');
-  text.textContent = '儲存中…';
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
-    try{
-      await persistState();
-      dot.classList.remove('saving');
-      text.textContent = '已儲存';
-    }catch(e){
-      dot.classList.remove('saving');
-      text.textContent = '儲存失敗，請確認網路或改用工具箱首頁的備份功能';
-    }
+    saveTimer = null;
+    try{ await persistState(); text.textContent = ''; }
+    catch(e){ text.textContent = '儲存失敗，請確認網路或改用工具箱首頁的備份功能'; }
   }, 400);
 }
+window.addEventListener('pagehide', ()=>{ if(saveTimer) persistState(); });
 
 /* ---------- 流程 process ---------- */
 function renderProcess(){
@@ -601,7 +270,7 @@ function updateVisitCounts(){
     if(!key) return;
     counts[key] = (counts[key] || 0) + 1;
   });
-  document.querySelectorAll('#tbody tr').forEach(tr => {
+  document.querySelectorAll('#tbody .entry').forEach(tr => {
     const entry = state.entries.find(x => x.id === tr.dataset.id);
     if(!entry) return;
     const key = (entry.guestId || '').trim();
@@ -615,15 +284,15 @@ function renderEntries(){
   document.getElementById('emptyState').style.display = state.entries.length ? 'none' : 'block';
 
   state.entries.forEach(entry => {
-    const tr = document.createElement('tr');
-    tr.dataset.id = entry.id;
-    tr.innerHTML = `
-      <td class="col-id"><input type="text" data-field="guestId" placeholder="ID" value="${escapeAttr(entry.guestId)}"></td>
-      <td class="col-visits"><span class="visit-count">—</span></td>
-      <td class="col-note"><input type="text" data-field="note" placeholder="備註" value="${escapeAttr(entry.note)}"></td>
-      <td class="col-del"><button class="del-btn" data-action="delete" aria-label="刪除">×</button></td>
-    `;
-    tbody.appendChild(tr);
+    const row = document.createElement('div');
+    row.className = 'entry';
+    row.dataset.id = entry.id;
+    row.innerHTML = `
+      <input type="text" class="line-input gid" data-field="guestId" placeholder="ID" value="${escapeAttr(entry.guestId)}">
+      <span class="visit-count">—</span>
+      <button type="button" class="del" data-action="delete" aria-label="刪除">×</button>
+      <input type="text" class="line-input note" data-field="note" placeholder="備註" value="${escapeAttr(entry.note)}">`;
+    tbody.appendChild(row);
   });
 
   updateVisitCounts();
@@ -632,7 +301,7 @@ function renderEntries(){
 document.getElementById('tbody').addEventListener('input', (e) => {
   const field = e.target.dataset.field;
   if(!field) return;
-  const tr = e.target.closest('tr');
+  const tr = e.target.closest('.entry');
   const entry = state.entries.find(x => x.id === tr.dataset.id);
   if(!entry) return;
   entry[field] = e.target.value;
@@ -641,7 +310,7 @@ document.getElementById('tbody').addEventListener('input', (e) => {
 });
 document.getElementById('tbody').addEventListener('click', (e) => {
   if(e.target.dataset.action === 'delete'){
-    const tr = e.target.closest('tr');
+    const tr = e.target.closest('.entry');
     state.entries = state.entries.filter(x => x.id !== tr.dataset.id);
     renderEntries();
     scheduleSave();
@@ -651,7 +320,7 @@ document.getElementById('addRow').addEventListener('click', () => {
   state.entries.push(newEntry());
   renderEntries();
   scheduleSave();
-  const rows = document.querySelectorAll('#tbody tr');
+  const rows = document.querySelectorAll('#tbody .entry');
   if(rows.length){
     const lastId = state.entries[state.entries.length - 1].id;
     const targetRow = [...rows].find(r => r.dataset.id === lastId);
@@ -689,6 +358,12 @@ async function init(){
 }
 
 init();
+
+
+document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('click', ()=>{
+  document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected', t === tab));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden = p.dataset.pane !== tab.dataset.i);
+}));
 </script>
 </body>
 </html>
