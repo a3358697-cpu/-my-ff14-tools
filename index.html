@@ -8,192 +8,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-void:#080607;
-    --bg-void-2:#0e0a0b;
-    --bg-panel:#151010;
-    --bg-panel-2:#1c1515;
-    --border-soft:#54453a;
-    --text-parchment:#e8ddd0;
-    --text-muted:#a4917f;
-    --text-dim:#6b5c4d;
-    --accent-gold:#c3a679;
-    --accent-gold-soft:#87715a;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    min-height:100vh;
-    background:
-      radial-gradient(circle, rgba(195,166,121,0.05) 1px, transparent 1.5px) 0 0/28px 28px,
-      radial-gradient(circle at 15% 0%, rgba(195,166,121,0.045), transparent 45%),
-      linear-gradient(180deg, var(--bg-void) 0%, var(--bg-void-2) 100%);
-    color:var(--text-parchment);
-    font-family:'Noto Sans TC','Noto Serif TC',serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .stage{max-width:1180px;margin:0 auto;padding:60px 20px 80px;}
-  h1{
-    font-family:'Cinzel','Noto Serif TC',serif;
-    font-weight:600;
-    font-size:28px;
-    letter-spacing:0.08em;
-    text-align:center;
-    margin:0 0 8px;
-  }
-  p.sub{
-    text-align:center;
-    color:var(--text-muted);
-    font-size:14px;
-    margin:0 0 44px;
-    letter-spacing:0.05em;
-  }
-  .categories{display:grid;grid-template-columns:repeat(5, 1fr);gap:20px;align-items:start;}
-  @media (max-width:1100px){.categories{grid-template-columns:repeat(3, 1fr);}}
-  @media (max-width:980px){.categories{grid-template-columns:repeat(2, 1fr);}}
-  @media (max-width:520px){.categories{grid-template-columns:1fr;}}
-  .category{display:flex;flex-direction:column;gap:12px;}
-  .category-title{
-    font-family:'Noto Serif TC',serif;
-    font-size:14.5px;
-    font-weight:600;
-    color:var(--accent-gold);
-    text-align:center;
-    letter-spacing:0.1em;
-    margin:0 0 2px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--border-soft);
-  }
-  a.tool-card{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    background:linear-gradient(160deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
-    border:1px solid var(--border-soft);
-    border-radius:14px;
-    padding:16px 16px;
-    text-decoration:none;
-    color:var(--text-parchment);
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  a.tool-card:hover{border-color:var(--accent-gold-soft);transform:translateY(-2px);}
-  .tool-icon{
-    width:34px;height:34px;flex:0 0 auto;
-    display:flex;align-items:center;justify-content:center;
-    font-size:17px;color:var(--accent-gold);
-    border:1px solid var(--border-soft);
-    border-radius:9px;
-  }
-  .tool-name{font-family:'Noto Serif TC',serif;font-size:15.5px;font-weight:600;margin:0 0 3px;}
-  .tool-desc{font-size:12px;color:var(--text-muted);margin:0;line-height:1.5;}
-  .placeholder-card{
-    border:1px dashed var(--border-soft);
-    border-radius:14px;
-    padding:16px 16px;
-    text-align:center;
-  }
-  .placeholder-card .tool-name{color:var(--text-dim);}
-  .placeholder-card .tool-desc{color:var(--text-dim);opacity:0.75;}
-  .backup-panel{
-    margin-top:40px;
-    padding-top:28px;
-    border-top:1px solid var(--border-soft);
-  }
-  .backup-panel h2{
-    font-family:'Noto Serif TC',serif;
-    font-size:16px;
-    font-weight:600;
-    margin:0 0 6px;
-    color:var(--accent-gold);
-  }
-  .backup-panel p{
-    font-size:13px;
-    color:var(--text-muted);
-    line-height:1.6;
-    margin:0 0 16px;
-  }
-  .backup-actions{display:flex;gap:10px;flex-wrap:wrap;}
-  .backup-btn{
-    background:var(--bg-panel-2);
-    border:1px solid var(--border-soft);
-    color:var(--text-parchment);
-    font-family:'Noto Sans TC',sans-serif;
-    font-size:14px;
-    padding:10px 18px;
-    border-radius:9px;
-    cursor:pointer;
-    transition:border-color .15s ease, color .15s ease;
-  }
-  .backup-btn:hover{border-color:var(--accent-gold-soft);color:var(--accent-gold);}
-  .backup-last{margin-top:14px;font-size:13.5px;color:var(--text-muted);}
-  .backup-last.warn{color:#e0876a;font-weight:600;}
-  .backup-status{margin-top:12px;font-size:12.5px;color:var(--text-dim);min-height:1.4em;}
-
-  .links-panel{
-    margin-top:40px;
-    padding-top:28px;
-    border-top:1px solid var(--border-soft);
-  }
-  .links-panel h2{
-    font-family:'Noto Serif TC',serif;
-    font-size:16px;
-    font-weight:600;
-    margin:0 0 14px;
-    color:var(--accent-gold);
-  }
-  .links-row{display:flex;flex-wrap:wrap;gap:10px;}
-  .links-row + .links-row{margin-top:10px;}
-  a.link-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:var(--bg-panel-2);
-    border:1px solid var(--border-soft);
-    color:var(--text-parchment);
-    font-family:'Noto Serif TC',serif;
-    font-size:14px;
-    padding:10px 18px;
-    border-radius:9px;
-    text-decoration:none;
-    transition:border-color .15s ease, color .15s ease, transform .15s ease;
-  }
-  a.link-btn:hover{border-color:var(--accent-gold-soft);color:var(--accent-gold);transform:translateY(-1px);}
-  a.link-btn .arrow{font-size:12px;color:var(--accent-gold-soft);}
-  footer{text-align:center;margin-top:40px;font-size:11.5px;color:var(--text-dim);letter-spacing:0.05em;}
-
-  /* 簡約版面 */
-  h1{margin-bottom:24px;}
-  .stage{padding-bottom:20px;}
-  .categories{gap:16px;}
-  .category{gap:8px;}
-  .category-title{border:0;padding-bottom:6px;}
-  a.tool-card{padding:10px 12px;border-color:#332a24;border-radius:12px;}
-  .tool-name{margin:0;}
-  .tool-icon{border:0;background:rgba(195,166,121,.09);}
-  .ext{font-size:12px;opacity:.55;}
-  .tool-icon svg,.lg-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-  .links-panel,.backup-panel{margin-top:22px;padding-top:14px;border-color:#332a24;}
-  .lg{display:grid;grid-template-columns:28px 1fr;gap:8px;margin-top:10px;align-items:start;}
-  .lg-icon{color:var(--accent-gold);padding-top:8px;text-align:center;}
-  .links-row,.links-row + .links-row{margin:0;gap:8px;}
-  a.link-btn{font-size:13.5px;padding:6px 11px;border-color:#332a24;}
-  .backup-panel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;}
-  .backup-panel h2{margin:0;font-size:14px;}
-  .backup-btn{padding:7px 13px;font-size:13px;}
-  .backup-last,.backup-status{margin:0;}
-  .backup-status{min-height:0;color:var(--text-muted);}
-  footer{margin-top:20px;color:var(--text-muted);}
-  @media (max-width:520px){
-    .categories{gap:12px;}
-    .category{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-    .category-title{grid-column:1/-1;text-align:left;padding:0;}
-    a.tool-card{gap:9px;padding:9px;}
-    .tool-name{font-size:14px;}
-    a.link-btn{font-size:13px;padding:5px 9px;}
-    .lg{grid-template-columns:20px 1fr;}
-    .links-row,.links-row + .links-row{gap:6px;}
-    footer{display:none;}
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse 70% 320px at 50% 0,#c3a67920,transparent),#0b0809;color:#eadfce;font-family:'Noto Sans TC',sans-serif;-webkit-font-smoothing:antialiased}
+.stage{max-width:1180px;margin:0 auto;padding:52px 20px 48px}
+h1,.category-title,.tool-name,h2{font-family:'Noto Serif TC',serif}
+h1{text-align:center;font-size:30px;font-weight:600;letter-spacing:.24em;text-indent:.24em;margin-bottom:38px}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:start}
+.category,.links-panel,.backup-panel{background:linear-gradient(165deg,#1d1617,#130f10 70%);border:1px solid #c3a67924;border-radius:18px;box-shadow:inset 0 1px 0 #ffe8c012,0 14px 30px #0007}
+.category{padding:18px 10px 10px}
+.category-title{text-align:center;font-size:15px;font-weight:600;color:#d9bd8c;letter-spacing:.18em;text-indent:.18em;padding-bottom:13px;margin:0 6px 6px;border-bottom:1px solid;border-image:linear-gradient(90deg,#c3a67911,#c3a67966,#c3a67911) 1}
+a.tool-card{display:flex;align-items:center;gap:12px;padding:13px 8px;min-height:60px;border-radius:12px;color:inherit;text-decoration:none;transition:background .15s}
+a.tool-card:hover{background:#c3a67914}a:focus-visible,button:focus-visible{outline:2px solid #c3a679;outline-offset:2px}
+.tool-icon{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;border:1px solid #c3a67933;background:#c3a67912;color:#d9bd8c}
+.tool-name{font-size:16px;font-weight:600;line-height:1.5}.ext{font-size:12px;opacity:.55}
+.tool-icon svg,.lg-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.links-panel{margin-top:30px;padding:8px 20px}
+.lg{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:16px 0}.lg+.lg{border-top:1px solid #c3a6791a}
+.lg-icon{color:#d9bd8c;padding-top:13px;text-align:center}
+.links-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}
+a.link-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 6px;font-size:16px;color:#eadfce;text-decoration:none;border:1px solid #c3a67933;border-radius:12px;background:#0b080966;line-height:1.4}
+a.link-btn:hover{border-color:#d9bd8c;color:#ecd09c}
+.backup-panel{margin-top:18px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.backup-panel h2{font-size:15px;color:#d9bd8c;letter-spacing:.1em}.backup-actions{display:flex;gap:10px;flex-wrap:wrap}
+.backup-btn{font:14.5px 'Noto Sans TC',sans-serif;color:#c3a679;background:none;border:1px solid #c3a67944;border-radius:10px;padding:9px 16px;cursor:pointer}.backup-btn:hover{border-color:#d9bd8c}
+.backup-last,.backup-status{font-size:13.5px;color:#a4917f}.backup-last.warn{color:#e0876a}.backup-last:empty,.backup-status:empty{display:none}
+footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spacing:.05em}
+@media(max-width:1100px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .stage{padding:30px 16px 32px}h1{font-size:26px;margin-bottom:26px}
+ .categories{grid-template-columns:minmax(0,1fr);gap:16px}
+ .category{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;padding:16px 8px 8px}.category-title{grid-column:1/-1}
+ a.tool-card{gap:10px;padding:8px 6px;min-height:52px}.tool-name{font-size:15.5px}
+ .links-panel{padding:6px 14px}.lg{grid-template-columns:20px minmax(0,1fr);gap:9px;padding:12px 0}a.link-btn{min-height:44px}
+ .links-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}a.link-btn{font-size:15px;padding:8px 2px}
+ footer{display:none}
+}
+@media(max-width:359px){.links-row{grid-template-columns:repeat(2,minmax(0,1fr))}a.tool-card{gap:7px}.tool-name{font-size:14px}}
 </style>
 </head>
 <body>
@@ -262,7 +113,7 @@
       <a class="tool-card" href="https://a3358697-cpu.github.io/cafe-werewolf/#host" target="_blank" rel="noopener noreferrer">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 4h6l5-4-1 10-7 7-7-7zM9 12h.01M15 12h.01"/></svg></div>
         <div>
-          <div class="tool-name">狼人殺(主持用) <span class="ext">↗</span></div>
+          <div class="tool-name">狼人殺<span style="white-space:nowrap">(主持用) <span class="ext">↗</span></span></div>
         </div>
       </a>
     </div>
@@ -302,7 +153,7 @@
 
   <div class="links-panel" aria-label="常用連結">
     <div class="lg">
-      <span class="lg-icon" title="遊戲工具" role="img" aria-label="遊戲工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a5 5 0 00-5 7l-6 6 3 3 6-6a5 5 0 007-5l-3 3-3-1-1-3z"/>\</svg></span>
+      <span class="lg-icon" title="遊戲工具" role="img" aria-label="遊戲工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a5 5 0 00-5 7l-6 6 3 3 6-6a5 5 0 007-5l-3 3-3-1-1-3z"/></svg></span>
       <div class="links-row">
       <a class="link-btn" href="https://5p.nbb.ffxiv.cn/#/workshop" target="_blank" rel="noopener noreferrer">潛水艇工坊</a>
       <a class="link-btn" href="https://beherw.github.io/FFXIV_Market/" target="_blank" rel="noopener noreferrer">市場查詢</a>
@@ -314,7 +165,7 @@
     </div>
     </div>
     <div class="lg">
-      <span class="lg-icon" title="店舖" role="img" aria-label="店舖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5zM10 20v-6h4v6"/>\</svg></span>
+      <span class="lg-icon" title="店舖" role="img" aria-label="店舖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5zM10 20v-6h4v6"/></svg></span>
       <div class="links-row">
       <a class="link-btn" href="https://sweet-cotton-cafeff14.vercel.app/" target="_blank" rel="noopener noreferrer">甜綿菓室</a>
       <a class="link-btn" href="https://night-lounge.vercel.app/" target="_blank" rel="noopener noreferrer">夜酌</a>
@@ -323,7 +174,7 @@
     </div>
     </div>
     <div class="lg">
-      <span class="lg-icon" title="常用" role="img" aria-label="常用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/>\</svg></span>
+      <span class="lg-icon" title="常用" role="img" aria-label="常用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/></svg></span>
       <div class="links-row">
       <a class="link-btn" href="https://reurl.cc/main/tw" target="_blank" rel="noopener noreferrer">縮短網址</a>
       <a class="link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
@@ -331,7 +182,7 @@
     </div>
     </div>
     <div class="lg">
-      <span class="lg-icon" title="社群" role="img" aria-label="社群"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/>\</svg></span>
+      <span class="lg-icon" title="社群" role="img" aria-label="社群"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg></span>
       <div class="links-row">
       <a class="link-btn" href="https://housing.hohoshshou.dpdns.org/" target="_blank" rel="noopener noreferrer">旅者營地</a>
       <a class="link-btn" href="https://xiv-tc-rp-map.vercel.app/" target="_blank" rel="noopener noreferrer">光之街角</a>
