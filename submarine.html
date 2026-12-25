@@ -6,228 +6,55 @@
 <title>潛水艇 ‧ 乙太紀錄簿</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg-void:#0a0807;
-    --bg-void-2:#120e0c;
-    --bg-panel:#1a1411;
-    --bg-panel-2:#221a16;
-    --bg-panel-3:#2a201b;
-    --border-soft:#54453a;
-    --border-gold:#7d6a54;
-    --text-parchment:#e8ddd0;
-    --text-muted:#a4917f;
-    --text-dim:#6b5c4d;
-    --accent-gold:#c3a679;
-    --accent-gold-soft:#87715a;
-    --accent-aether:#6fd3e0;
-    --accent-aether-dim:#3a7d8a;
-    --accent-coral:#e0876a;
-    --shadow-deep: 0 20px 60px rgba(0,0,0,0.55);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  html,body{margin:0;padding:0;}
-  body{
-    min-height:100vh;
-    font-size:17px;
-    background:
-      radial-gradient(circle, rgba(195,166,121,0.05) 1px, transparent 1.5px) 0 0/28px 28px,
-      radial-gradient(circle at 15% 0%, rgba(195,166,121,0.045), transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(58,125,138,0.04), transparent 40%),
-      linear-gradient(180deg, var(--bg-void) 0%, var(--bg-void-2) 100%);
-    color:var(--text-parchment);
-    font-family:'Noto Sans TC','Noto Serif TC',serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .stage{max-width:960px;margin:0 auto;padding:26px 18px 70px;}
-
-  .home-link{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:13px;color:var(--text-dim);text-decoration:none;
-    margin-bottom:12px;transition:color .15s ease;
-  }
-  .home-link:hover{color:var(--accent-gold);}
-
-  header.top{
-    display:flex;align-items:center;gap:16px;
-    margin-bottom:18px;padding-bottom:18px;
-    border-bottom:1px solid var(--border-soft);
-  }
-  .crystal{width:36px;height:36px;flex:0 0 auto;position:relative;animation:spin 14s linear infinite;}
-  .crystal svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(111,211,224,0.55));}
-  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion: reduce){.crystal{animation:none;}}
-  .title-block{flex:1;min-width:0;}
-  h1{
-    font-family:'Cinzel','Noto Serif TC',serif;font-weight:600;font-size:26px;
-    letter-spacing:0.06em;margin:0 0 3px;color:var(--text-parchment);
-  }
-  h1 .sub-cn{
-    font-family:'Noto Serif TC',serif;font-size:16px;font-weight:500;
-    color:var(--accent-aether);letter-spacing:0.15em;margin-left:8px;
-  }
-  .save-status{font-size:13px;color:var(--text-dim);text-align:right;line-height:1.6;}
-  .save-status b{color:var(--accent-gold);font-weight:600;}
-
-  .block{
-    background:linear-gradient(160deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
-    border:1px solid var(--border-soft);
-    border-radius:16px;
-    box-shadow:var(--shadow-deep);
-    padding:24px;
-    margin-bottom:24px;
-  }
-  .block h2{
-    font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;
-    color:var(--accent-gold);margin:0 0 6px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .block h2::before{content:'◆';font-size:8px;color:var(--accent-gold-soft);}
-  .block p.desc{margin:0 0 16px;font-size:13.5px;color:var(--text-muted);line-height:1.6;}
-
-  .add-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
-  input[type=text], input[type=number], input[type=time]{
-    background:var(--bg-void-2);border:1px solid var(--border-soft);color:var(--text-parchment);
-    font-family:'Noto Sans TC',sans-serif;font-size:15.5px;padding:10px 13px;border-radius:8px;outline:none;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  input[type=text]{flex:1;min-width:140px;}
-  input:focus{border-color:var(--accent-aether-dim);box-shadow:0 0 0 2px rgba(111,211,224,0.15);}
-  button{
-    font-family:'Noto Sans TC',sans-serif;cursor:pointer;border-radius:8px;border:1px solid var(--border-soft);
-    background:var(--bg-panel-3);color:var(--text-parchment);font-size:14.5px;padding:10px 16px;
-    transition:border-color .15s ease, color .15s ease;
-  }
-  button:hover{border-color:var(--accent-gold-soft);color:var(--accent-gold);}
-  .btn-primary{
-    background:linear-gradient(160deg, rgba(195,166,121,0.22), rgba(195,166,121,0.07));
-    border-color:var(--accent-gold-soft);color:var(--accent-gold);font-weight:600;
-  }
-  .btn-primary:hover{border-color:var(--accent-gold);color:#fff;}
-  .btn-ghost{background:transparent;border-color:transparent;color:var(--text-dim);padding:6px 8px;font-size:17px;line-height:1;}
-  .btn-ghost:hover{color:var(--accent-coral);}
-
-  .empty-state{text-align:center;padding:26px 12px;color:var(--text-dim);font-size:14px;border:1px dashed var(--border-soft);border-radius:10px;}
-  .empty-state .glyph{font-size:20px;display:block;margin-bottom:6px;color:var(--accent-gold-soft);}
-
-  /* submarines */
-  .char-list{display:flex;flex-direction:column;gap:8px;}
-  .char-card{
-    background:var(--bg-void-2);border:1px solid var(--border-soft);
-    border-left:4px solid var(--char-color, var(--accent-gold));
-    border-radius:9px;padding:9px 12px 10px;
-  }
-  .char-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
-  .char-color-input{width:22px;height:22px;flex:0 0 auto;padding:0;border:1px solid var(--border-soft);border-radius:5px;background:none;cursor:pointer;}
-  .char-name-input{flex:1;min-width:60px;background:transparent;border:none;border-bottom:1px solid transparent;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:600;color:var(--text-parchment);padding:3px 2px;}
-  .char-name-input:focus{border-bottom-color:var(--accent-aether-dim);box-shadow:none;outline:none;}
-  .char-badge{font-size:10.5px;background:rgba(224,135,106,0.16);color:var(--accent-coral);border:1px solid rgba(224,135,106,0.4);padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap;display:none;}
-  .char-badge.show{display:inline-block;}
-  .char-del{margin-left:auto;}
-
-  .slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-  @media (max-width:560px){.slot-grid{grid-template-columns:repeat(2,1fr);}}
-  .slot-cell{display:flex;flex-direction:column;gap:4px;}
-  .slot-countdown{font-family:'Cinzel',serif;font-weight:600;font-size:14.5px;color:var(--accent-aether);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .slot-countdown.ready{color:var(--accent-coral);}
-  .slot-date-row{display:flex;align-items:center;gap:2px;}
-  .slot-date-row span{font-size:11px;color:var(--text-dim);flex:0 0 auto;}
-  .slot-time-row{display:flex;align-items:center;gap:2px;}
-  .slot-time-row span{font-size:11px;color:var(--text-dim);flex:0 0 auto;}
-  .slot-cell input[type=number]{width:0;flex:1;padding:5px 2px;font-size:12px;text-align:center;}
-
-  /* reference tables */
-  details.ref-table{
-    background:var(--bg-void-2);border:1px solid var(--border-soft);border-radius:10px;
-    margin-bottom:10px;overflow:hidden;
-  }
-  details.ref-table:last-child{margin-bottom:0;}
-  details.ref-table summary{
-    list-style:none;cursor:pointer;padding:13px 16px;
-    font-family:'Noto Serif TC',serif;font-size:14.5px;font-weight:600;color:var(--text-parchment);
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  details.ref-table summary::-webkit-details-marker{display:none;}
-  details.ref-table summary::after{content:'▾';color:var(--accent-gold);font-size:12px;transition:transform .2s ease;}
-  details.ref-table[open] summary::after{transform:rotate(180deg);}
-  details.ref-table summary:hover{background:var(--bg-panel-3);}
-  .table-scroll{overflow-x:auto;border-top:1px solid var(--border-soft);}
-  table{width:100%;border-collapse:collapse;min-width:420px;}
-  table thead th{
-    text-align:left;font-size:11.5px;letter-spacing:0.04em;color:var(--accent-gold);
-    font-weight:600;padding:9px 12px;border-bottom:1px solid var(--border-gold);white-space:nowrap;
-  }
-  table tbody td{
-    padding:7px 12px;font-size:13.5px;color:var(--text-parchment);
-    border-bottom:1px solid var(--border-soft);white-space:nowrap;
-  }
-  table tbody tr:last-child td{border-bottom:none;}
-  table tbody tr:hover td{background:rgba(195,166,121,0.05);}
-  table td.mono, table td.route{font-family:'IBM Plex Mono',monospace;color:var(--text-muted);}
-
-  /* route trees */
-  .tree-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  @media (max-width:700px){.tree-columns{grid-template-columns:1fr;}}
-  .tree-box{
-    background:var(--bg-void-2);border:1px solid var(--border-soft);border-radius:10px;
-    padding:16px 18px;overflow-x:auto;
-  }
-  .tree-box h3{
-    margin:0 0 10px;font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--accent-gold);
-  }
-  .tree-box pre{
-    margin:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.65;
-    color:var(--text-parchment);white-space:pre;
-  }
-  .tree-box .progress-line{
-    margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-soft);
-    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted);
-    white-space:pre-wrap;line-height:1.7;
-  }
-
-  footer.foot{text-align:center;margin-top:30px;font-size:12.5px;color:var(--text-dim);letter-spacing:0.05em;}
-
-  @media (max-width:520px){ h1{font-size:21px;} }
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Sans TC',sans-serif;color:#eadfce;font-size:14.5px;background:radial-gradient(ellipse 70% 320px at 50% 0,#c3a67920,transparent),#0b0809;padding:26px 20px 34px}
+.wrap{max-width:820px;margin:auto}h1,h2,h3,.cd{font-family:'Noto Serif TC',serif}.back{color:#a4917f;font-size:12.5px}
+h1{text-align:center;font-size:28px;letter-spacing:.22em;text-indent:.22em;margin:8px 0 20px}
+.tabs{display:flex;gap:4px;width:max-content;margin:0 auto 20px;padding:4px;border:1px solid #c3a67933;border-radius:99px;background:#130f10}.tabs span{padding:7px 18px;border-radius:99px;color:#a4917f;font-size:13.5px;white-space:nowrap}.tabs .on{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600}
+.card{background:linear-gradient(165deg,#1d1617,#130f10 70%);border:1px solid #c3a67924;border-radius:18px;padding:16px 18px 18px;box-shadow:inset 0 1px 0 #ffe8c012,0 14px 30px #0007;margin-bottom:14px}
+header{display:flex;align-items:center;gap:11px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid;border-image:linear-gradient(90deg,#c3a67966,#c3a67911) 1}h2{font-size:16px;letter-spacing:.1em;flex:1}.dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.badge{font-size:11.5px;color:#1a120c;background:linear-gradient(145deg,#e2c795,#a98a59);border-radius:99px;padding:2px 11px;font-weight:600}header b{color:#6f6054;font-weight:300;font-size:19px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.s{border:1px solid #c3a6791f;border-radius:13px;background:#0b080988;padding:11px 12px}.s small{display:block;color:#857667;font-size:11.5px;letter-spacing:.1em}.cd{font-size:19px;margin:3px 0 2px;white-space:nowrap}.cd i{font-style:normal;font-size:11.5px;color:#a4917f;margin:0 2px}
+.s.ready{border-color:#d9bd8c99;background:linear-gradient(160deg,#c3a67930,#c3a67908)}.ready .cd{color:#ecd09c}.idle .cd{color:#6f6256}
+.addc{display:flex;justify-content:space-between;border:1px dashed #c3a67944;border-radius:14px;padding:12px 18px;color:#857667}.addc u{text-decoration:none;color:#c3a679}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sub span{border:1px solid #c3a67933;border-radius:10px;padding:6px 13px;font-size:13px;color:#a4917f}.sub .on{color:#ecd09c;border-color:#d9bd8c;background:#c3a67918}
+table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}th{color:#c3a679;font-weight:500;font-size:12px;padding:8px 6px;border-bottom:1px solid #c3a67955}td{padding:9px 6px;border-bottom:1px solid #ffffff0a;white-space:nowrap}td.route{color:#ecd09c;letter-spacing:.08em}
+pre{font:12.5px/1.65 'DejaVu Sans Mono',monospace;overflow:hidden;color:#d9ccb9}
+@media(max-width:600px){body{padding:20px 14px}.slots{grid-template-columns:1fr 1fr}.tabs span{padding:7px 14px}table{font-size:12.5px}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a.back{text-decoration:none}[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c3a679;outline-offset:2px}
+.tabs button,.sub button{white-space:nowrap}.tabs button{padding:7px 18px;border-radius:99px;color:#a4917f;font-size:13.5px}.tabs button[aria-selected=true]{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600}
+.sub button{border:1px solid #c3a67933;border-radius:10px;padding:6px 13px;font-size:13px;color:#a4917f}.sub button[aria-selected=true]{color:#ecd09c;border-color:#d9bd8c;background:#c3a67918}
+.chars{display:flex;flex-direction:column}
+input[type=color]{width:20px;height:20px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;flex:0 0 auto}
+input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.name{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid transparent;color:inherit;font:600 16px 'Noto Serif TC',serif;letter-spacing:.1em;outline:none}.name:focus{border-bottom-color:#c3a679}
+.del{color:#6f6054;font-size:20px;font-weight:300;padding:2px 2px 2px 8px}.del:hover{color:#e0876a}
+.s{text-align:left;min-width:0}.s:hover{border-color:#c3a67977}.s span{display:block;color:#857667;font-size:11.5px;letter-spacing:.06em}.s .cd{display:block;font-size:19px;color:#eadfce;letter-spacing:0}.s.ready .cd{color:#ecd09c}.s.idle .cd{color:#6f6256}
+.addc{align-items:center;gap:10px;padding:6px 8px 6px 14px}.addc input[type=text]{flex:1;min-width:0;background:none;border:0;outline:none;color:inherit;font:inherit;font-size:16px;padding:7px 0}.addc input::placeholder{color:#857667}.addc:focus-within{border-color:#c3a679aa}.addc button{color:#c3a679;font-size:18px;padding:4px 12px}
+.empty{text-align:center;color:#857667;font-size:13px;padding:22px 0 26px}
+.scroll{overflow-x:auto}th,td{padding-left:10px;padding-right:10px;white-space:nowrap}th+th,td+td{border-left:1px solid #c3a67933}td{border-bottom:1px solid #c3a67926}tbody tr:nth-child(even){background:#c3a6790f}
+@media(max-width:600px){th,td{padding-left:6px;padding-right:6px}}
+pre{overflow-x:auto}.tree-note{margin-top:14px;padding-top:12px;border-top:1px solid #c3a67933;color:#a4917f;font-size:12.5px;line-height:1.7}
+#saveStatus{text-align:center;color:#e0876a;font-size:12.5px;margin-top:14px}
+dialog{margin:auto;width:min(340px,calc(100vw - 32px));color:#eadfce;background:linear-gradient(165deg,#231a1a,#151011);border:1px solid #c3a67955;border-radius:18px;padding:22px;box-shadow:0 24px 60px #000c}dialog::backdrop{background:#000a}
+dialog h3{font-size:16px;letter-spacing:.08em}dialog p{color:#a4917f;font-size:12.5px;margin:4px 0 16px}
+.dur input{appearance:textfield;-moz-appearance:textfield}.dur input::-webkit-inner-spin-button,.dur input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dur{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dur label{text-align:center;color:#a4917f;font-size:12px}
+.dur input{width:100%;margin-bottom:4px;text-align:center;font:22px 'Noto Serif TC',serif;color:#eadfce;background:#0b0809aa;border:1px solid #c3a67933;border-radius:11px;padding:10px 4px;outline:none}.dur input:focus{border-color:#d9bd8c}
+.err{color:#e0876a;font-size:12px;min-height:20px;margin-top:6px}
+.acts{display:flex;align-items:center;gap:8px}.acts button{padding:8px 14px;border-radius:10px;font-size:13.5px;color:#a4917f}.acts #clearBtn{margin-right:auto;padding-left:0}
+.acts .ok{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600}
 </style>
 </head>
 <body>
-<div class="stage">
-  <a href="index.html" class="home-link">← 回工具箱</a>
-  <header class="top">
-    <div class="crystal" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <polygon points="50,4 90,30 90,70 50,96 10,70 10,30" fill="none" stroke="#6fd3e0" stroke-width="3"/>
-        <polygon points="50,20 74,35 74,65 50,80 26,65 26,35" fill="rgba(111,211,224,0.15)" stroke="#c9ab7c" stroke-width="1.5"/>
-        <circle cx="50" cy="50" r="6" fill="#6fd3e0"/>
-      </svg>
-    </div>
-    <div class="title-block">
-      <h1>Submersible<span class="sub-cn">潛水艇</span></h1>
-    </div>
-    <div class="save-status" id="saveStatus">已載入</div>
-  </header>
-
-  <div class="block">
-    <h2>潛水艇時間</h2>
-    <p class="desc">每個角色 4 艘，依返航時間自動排序，可回收的角色會顯示標籤。</p>
-    <div class="add-row">
-      <input type="text" id="charNameInput" maxlength="30">
-      <input type="color" id="charColorInput" class="char-color-input" value="#6fd3e0" title="選擇顏色">
-      <button class="btn-primary" id="charAddBtn">新增角色</button>
-    </div>
-    <div class="char-list" id="charList"></div>
-  </div>
-
-  <div class="block">
-    <h2>擺爛艦訣路線時間表</h2>
-    <p class="desc">內容為固定參考資料，不會更改。點標題展開／收合各張表。</p>
-    <div id="refTables">
-  <details class="ref-table">
-    <summary>擺爛艦訣 50-85 半日收</summary>
-    <div class="table-scroll">
-    <table id="tbl-50-85-half">
+<div class="wrap">
+<a class="back" href="index.html">‹ 回工具箱</a>
+<h1>潛水艇</h1>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-group="main" data-i="0" aria-selected="true">返航時間</button><button type="button" role="tab" data-group="main" data-i="1" aria-selected="false">路線時間表</button><button type="button" role="tab" data-group="main" data-i="2" aria-selected="false">開圖樹</button></div>
+<div data-pane="main" data-i="0"><div class="chars" id="charList"></div>
+<div class="addc"><input type="color" id="charColorInput" value="#6fd3e0" aria-label="角色顏色"><input type="text" id="charNameInput" maxlength="30" placeholder="新增角色" aria-label="角色名稱"><button type="button" id="charAddBtn" aria-label="新增角色">＋</button></div>
+<div id="saveStatus" aria-live="polite"></div></div><div data-pane="main" data-i="1" hidden><div class="sub" role="tablist"><button type="button" role="tab" data-group="table" data-i="0" aria-selected="true">50–85 半日收</button><button type="button" role="tab" data-group="table" data-i="1" aria-selected="false">50–85 整日收</button><button type="button" role="tab" data-group="table" data-i="2" aria-selected="false">1–50 半日收</button><button type="button" role="tab" data-group="table" data-i="3" aria-selected="false">1–50 整日收</button></div><div data-pane="table" data-i="0"><section class="card"><div class="scroll"><table id="tbl-50-85-half">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>50</td><td>1121</td><td class="route">AB</td><td class="mono">0:23:48</td><td>一天</td></tr>
@@ -266,14 +93,7 @@
         <tr><td>83</td><td>1121</td><td class="route">DIJH</td><td class="mono">1:11:53</td><td>一天半</td></tr>
         <tr><td>84</td><td>1121</td><td class="route">OIJHL</td><td class="mono">1:20:42</td><td>兩天</td></tr>
       </tbody>
-    </table>
-    </div>
-  </details>
-
-  <details class="ref-table">
-    <summary>擺爛艦訣 50-85 整日收</summary>
-    <div class="table-scroll">
-    <table id="tbl-50-85-full">
+    </table></div></section></div><div data-pane="table" data-i="1" hidden><section class="card"><div class="scroll"><table id="tbl-50-85-full">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>50</td><td>1121</td><td class="route">AB</td><td class="mono">0:23:48</td><td>一天</td></tr>
@@ -312,14 +132,7 @@
         <tr><td>83</td><td>1121</td><td class="route">ADOMN</td><td class="mono">1:18:51</td><td>兩天</td></tr>
         <tr><td>84</td><td>1121</td><td class="route">OIJHL</td><td class="mono">1:20:42</td><td>兩天</td></tr>
       </tbody>
-    </table>
-    </div>
-  </details>
-
-  <details class="ref-table">
-    <summary>擺爛艦訣 1-50 半日收</summary>
-    <div class="table-scroll">
-    <table id="tbl-1-50-half">
+    </table></div></section></div><div data-pane="table" data-i="2" hidden><section class="card"><div class="scroll"><table id="tbl-1-50-half">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>1111</td><td class="route">AB</td><td class="mono">0:18:28</td><td>一天</td></tr>
@@ -341,14 +154,7 @@
         <tr><td>44</td><td>1121</td><td class="route">WV</td><td class="mono">1:11:15</td><td>一天半</td></tr>
         <tr><td>47</td><td>1121</td><td class="route">WV</td><td class="mono">1:11:15</td><td>一天半</td></tr>
       </tbody>
-    </table>
-    </div>
-  </details>
-
-  <details class="ref-table">
-    <summary>擺爛艦訣 1-50 整日收</summary>
-    <div class="table-scroll">
-    <table id="tbl-1-50-full">
+    </table></div></section></div><div data-pane="table" data-i="3" hidden><section class="card"><div class="scroll"><table id="tbl-1-50-full">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>1111</td><td class="route">AB</td><td class="mono">0:18:28</td><td>一天</td></tr>
@@ -370,19 +176,7 @@
         <tr><td>44</td><td>1121</td><td class="route">IUW</td><td class="mono">1:14:20</td><td>兩天</td></tr>
         <tr><td>47</td><td>1121</td><td class="route">ITY</td><td class="mono">1:14:55</td><td>兩天</td></tr>
       </tbody>
-    </table>
-    </div>
-  </details>
-  </div>
-  </div>
-
-  <div class="block">
-    <h2>點位開圖樹</h2>
-    <p class="desc">各海域探索點解鎖順序，內容為固定參考資料。</p>
-    <div class="tree-columns">
-      <div class="tree-box">
-        <h3>溺沒海（Deep-sea Site）點位開圖樹</h3>
-        <pre>A ─── C ─── F
+    </table></div></section></div></div><div data-pane="main" data-i="2" hidden><div class="sub" role="tablist"><button type="button" role="tab" data-group="tree" data-i="0" aria-selected="true">溺沒海</button><button type="button" role="tab" data-group="tree" data-i="1" aria-selected="false">灰海</button></div><div data-pane="tree" data-i="0"><section class="card"><pre>A ─── C ─── F
 │
 B ─── D ─── G ─── H ─── (M) ─── L ─── R
 │
@@ -396,31 +190,27 @@ N ─── O（解鎖第3艘）
 │       │     │
 W ── X  │     └─ Y ─── Z ─── AA ─── AB ─── AC
         │                                  │
-        U ─── V                            AD ─── 灰海A</pre>
-      </div>
-      <div class="tree-box">
-        <h3>灰海（Sea of Ash）</h3>
-        <pre>A ─── B ─── C ─── D ─── E ─── Q
+        U ─── V                            AD ─── 灰海A</pre></section></div><div data-pane="tree" data-i="1" hidden><section class="card"><pre>A ─── B ─── C ─── D ─── E ─── Q
                   │
                   F ─── G ─── H ─── K ─── L ─── P ─── R ──→ 翠浪海
                            │        └ T
                            │
                            I ─── J ─── N ─── O
-                           └ M         └ S</pre>
-        <div class="progress-line">1111 → (15級)1121→ (85級)3124不改 → 溺沒海OJ撈金</div>
-      </div>
-    </div>
-  </div>
-
-  <footer class="foot">資料存在你目前使用的瀏覽器裡，換裝置或清除瀏覽器資料需另外處理。</footer>
+                           └ M         └ S</pre><div class="tree-note">1111 → (15級)1121→ (85級)3124不改 → 溺沒海OJ撈金</div></section></div></div>
 </div>
-
+<dialog id="timeDlg" aria-labelledby="dlgTitle"><form id="timeForm" novalidate>
+<h3 id="dlgTitle"></h3><p>還剩多久返航？</p>
+<div class="dur"><label><input id="inD" type="number" inputmode="numeric" min="0" placeholder="0">天</label><label><input id="inH" type="number" inputmode="numeric" min="0" placeholder="0">時</label><label><input id="inM" type="number" inputmode="numeric" min="0" placeholder="0">分</label></div>
+<div class="err" id="dlgErr" aria-live="polite"></div>
+<div class="acts"><button type="button" id="clearBtn">設為未出發</button><button type="button" id="cancelBtn">取消</button><button type="submit" class="ok">儲存</button></div>
+</form></dialog>
 <script>
 (function(){
   const STORE_KEY = 'ff14-submarine-state-v1';
   let state = null;
   let saveTimer = null;
   const subRefs = {};
+  let editing = null;
 
   const hasCloudStorage = !!(window.storage && typeof window.storage.get === 'function' && typeof window.storage.set === 'function');
 
@@ -463,193 +253,134 @@ W ── X  │     └─ Y ─── Z ─── AA ─── AB ─── AC
     if(!Array.isArray(state.characters)) state.characters = [];
   }
 
-  function scheduleSave(){
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(save, 400);
-  }
+  const $ = id => document.getElementById(id);
+  function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
   async function save(){
+    clearTimeout(saveTimer); saveTimer = null;
     const ok = await storeSet(STORE_KEY, JSON.stringify(state));
-    const statusEl = document.getElementById('saveStatus');
-    if(statusEl) statusEl.innerHTML = ok ? '已儲存 · <b>' + new Date().toLocaleTimeString('zh-TW',{hour12:false}) + '</b>' : '儲存失敗，請確認網路或儲存權限';
+    $('saveStatus').textContent = ok ? '' : '儲存失敗，請確認網路或儲存權限';
   }
-
   function fmtCountdown(ms){
-    const s = Math.max(0, Math.floor(ms/1000));
-    const d = Math.floor(s/86400);
-    const h = Math.floor((s%86400)/3600);
-    const m = Math.floor((s%3600)/60);
-    const sec = s%60;
-    if(d>0) return `${d}天 ${h}小時 ${m}分`;
-    if(h>0) return `${h}小時 ${m}分 ${sec}秒`;
-    return `${m}分 ${sec}秒`;
+    const s = Math.max(0, Math.ceil(ms/1000));
+    const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+    if(d) return `${d}天${h}時${m}分`;
+    if(h) return `${h}時${m}分`;
+    return `${m}分${s%60}秒`;
   }
-  function fmtClock(dt){
-    return dt.toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  function fmtClock(t){
+    return new Date(t).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
   }
 
   function buildCharCard(ch){
-    const card = document.createElement('div');
-    card.className = 'char-card';
-    card.style.setProperty('--char-color', ch.color || '#c3a679');
-    card.dataset.id = ch.id;
-
-    const head = document.createElement('div');
-    head.className = 'char-head';
-    head.innerHTML = `
-      <input type="color" class="char-color-input" value="${ch.color||'#6fd3e0'}" title="選擇顏色">
-      <input type="text" class="char-name-input" maxlength="30">
-      <span class="char-badge">可回收</span>
-      <button class="btn-ghost char-del" aria-label="刪除角色">✕</button>
-    `;
-    const nameInput = head.querySelector('.char-name-input');
-    nameInput.value = ch.name;
-    nameInput.addEventListener('input', ()=>{ ch.name = nameInput.value; scheduleSave(); });
-
-    const colorInput = head.querySelector('.char-color-input');
-    colorInput.addEventListener('input', ()=>{
-      ch.color = colorInput.value;
-      card.style.setProperty('--char-color', ch.color);
-      scheduleSave();
-    });
-
-    head.querySelector('.char-del').addEventListener('click', ()=>{
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `<header><input type="color" aria-label="角色顏色"><input type="text" class="name" maxlength="30" aria-label="角色名稱"><span class="badge" hidden>可回收</span><button type="button" class="del" aria-label="刪除角色">×</button></header><div class="slots"></div>`;
+    const color = card.querySelector('input[type=color]'), name = card.querySelector('.name');
+    color.value = ch.color || '#6fd3e0';
+    name.value = ch.name;
+    name.addEventListener('input', ()=>{ ch.name = name.value; scheduleSave(); });
+    color.addEventListener('input', ()=>{ ch.color = color.value; scheduleSave(); });
+    card.querySelector('.del').addEventListener('click', ()=>{
       state.characters.splice(state.characters.indexOf(ch),1);
-      delete subRefs[ch.id];
-      renderCharacters(true);
-      scheduleSave();
+      renderCharacters(); scheduleSave();
     });
-
-    card.appendChild(head);
-
-    const grid = document.createElement('div');
-    grid.className = 'slot-grid';
-
-    const slotEls = [];
-    ch.subs.forEach((sub, i)=>{
-      const cell = document.createElement('div');
-      cell.className = 'slot-cell';
-      cell.innerHTML = `
-        <div class="slot-countdown"></div>
-        <div class="slot-date-row">
-          <input type="number" class="slot-month" min="1" max="12">
-          <span>/</span>
-          <input type="number" class="slot-day" min="1" max="31">
-        </div>
-        <div class="slot-time-row">
-          <input type="number" class="slot-hour" min="0" max="23">
-          <span>:</span>
-          <input type="number" class="slot-minute" min="0" max="59">
-        </div>
-      `;
-      const monthInput = cell.querySelector('.slot-month');
-      const dayInput = cell.querySelector('.slot-day');
-      const hourInput = cell.querySelector('.slot-hour');
-      const minuteInput = cell.querySelector('.slot-minute');
-      function commit(){
-        const m = Number(monthInput.value), d = Number(dayInput.value);
-        const hh = hourInput.value === '' ? NaN : Number(hourInput.value);
-        const mm = minuteInput.value === '' ? NaN : Number(minuteInput.value);
-        if(!m || !d || Number.isNaN(hh) || Number.isNaN(mm)) return;
-        const now = new Date();
-        let candidate = new Date(now.getFullYear(), m-1, d, hh, mm, 0, 0);
-        while(candidate.getTime() <= Date.now()) candidate.setFullYear(candidate.getFullYear()+1);
-        sub.returnAt = candidate.getTime();
-        updateSubOrderAndCountdowns();
-        scheduleSave();
-      }
-      [monthInput, dayInput, hourInput, minuteInput].forEach(inp => inp.addEventListener('change', commit));
-      grid.appendChild(cell);
-      slotEls.push({ countdownEl: cell.querySelector('.slot-countdown'), monthInput, dayInput, hourInput, minuteInput });
+    const slots = ch.subs.map((sub, i)=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = `<span>第 ${i+1} 艘</span><strong class="cd"></strong><span></span>`;
+      b.addEventListener('click', ()=>openDialog(ch, i));
+      card.querySelector('.slots').appendChild(b);
+      return b;
     });
-    card.appendChild(grid);
-
-    subRefs[ch.id] = { cardEl: card, badgeEl: head.querySelector('.char-badge'), slots: slotEls, sortKey: Infinity };
+    subRefs[ch.id] = { card, badge: card.querySelector('.badge'), slots };
     return card;
   }
 
-  function renderCharacters(rebuild){
-    const wrap = document.getElementById('charList');
-    if(rebuild){
-      wrap.innerHTML = '';
-      Object.keys(subRefs).forEach(k=>delete subRefs[k]);
-      if(!state.characters.length){
-        wrap.innerHTML = `<div class="empty-state"><span class="glyph">⚓</span>還沒有角色，新增一位開始追蹤潛水艇吧。</div>`;
-      }else{
-        state.characters.forEach(ch=> wrap.appendChild(buildCharCard(ch)));
-        wrap.style.display = 'flex';
-      }
-    }
-    updateSubOrderAndCountdowns();
+  function renderCharacters(){
+    const wrap = $('charList');
+    wrap.innerHTML = state.characters.length ? '' : '<div class="empty">還沒有角色，新增一位開始追蹤潛水艇吧。</div>';
+    Object.keys(subRefs).forEach(k=>delete subRefs[k]);
+    state.characters.forEach(ch=> wrap.appendChild(buildCharCard(ch)));
+    update(true);
   }
 
-  function updateSubOrderAndCountdowns(){
-    const now = Date.now();
+  // 更新倒數；可回收的角色排最前面，其次依返航時間
+  function update(sort){
+    const now = Date.now(), rank = {};
     state.characters.forEach(ch=>{
       const refs = subRefs[ch.id];
-      if(!refs) return;
-      let minRemain = Infinity;
-      let anyReady = false;
+      let min = Infinity, ready = false;
       ch.subs.forEach((sub, i)=>{
-        const s = refs.slots[i];
-        if(sub.returnAt){
-          const remain = sub.returnAt - now;
-          if(remain <= 0){
-            s.countdownEl.textContent = '已返航';
-            s.countdownEl.classList.add('ready');
-            anyReady = true;
-          }else{
-            s.countdownEl.textContent = fmtCountdown(remain);
-            s.countdownEl.classList.remove('ready');
-            if(remain < minRemain) minRemain = remain;
-          }
-          s.countdownEl.title = '返航 ' + fmtClock(new Date(sub.returnAt));
-          const active = document.activeElement;
-          if(active !== s.monthInput && active !== s.dayInput && active !== s.hourInput && active !== s.minuteInput){
-            const d = new Date(sub.returnAt);
-            s.monthInput.value = d.getMonth()+1;
-            s.dayInput.value = d.getDate();
-            s.hourInput.value = d.getHours();
-            s.minuteInput.value = String(d.getMinutes()).padStart(2,'0');
-          }
-        }else{
-          s.countdownEl.textContent = '未出發';
-          s.countdownEl.classList.remove('ready');
-          s.countdownEl.title = '';
-        }
+        const b = refs.slots[i], [, cd, note] = b.children;
+        const remain = sub.returnAt ? sub.returnAt - now : null;
+        const kind = remain === null ? 'idle' : remain <= 0 ? 'ready' : '';
+        if(kind === 'ready') ready = true;
+        else if(!kind) min = Math.min(min, remain);
+        b.className = 's ' + kind;
+        cd.textContent = kind === 'idle' ? '未出發' : kind === 'ready' ? '已返航' : fmtCountdown(remain);
+        note.textContent = kind === 'idle' ? '點一下設定' : fmtClock(sub.returnAt) + (kind ? '' : ' 返航');
       });
-      refs.sortKey = anyReady ? -1e15 : minRemain;
-      refs.badgeEl.classList.toggle('show', anyReady);
+      rank[ch.id] = ready ? -1 : min;
+      refs.badge.hidden = !ready;
     });
-
-    // Skip reordering while the person is actively working inside the submarine list —
-    // otherwise a card can jump away from under their cursor mid-edit.
-    const activeEl = document.activeElement;
-    const charListEl = document.getElementById('charList');
-    if(activeEl && charListEl.contains(activeEl)) return;
-
-    const ranked = [...state.characters].sort((a,b)=>(subRefs[a.id]?.sortKey ?? Infinity) - (subRefs[b.id]?.sortKey ?? Infinity));
-    ranked.forEach((ch, idx)=>{ if(subRefs[ch.id]) subRefs[ch.id].cardEl.style.order = idx; });
+    // 正在改名字或顏色時不重新排序，避免卡片跳走
+    const a = document.activeElement;
+    if(!sort && a && a.tagName === 'INPUT' && $('charList').contains(a)) return;
+    [...state.characters].sort((x,y)=> rank[x.id] === rank[y.id] ? 0 : rank[x.id] < rank[y.id] ? -1 : 1)
+      .forEach((ch, idx)=>{ subRefs[ch.id].card.style.order = idx; subRefs[ch.id].card.style.setProperty('--c', ch.color); });
   }
 
-  document.getElementById('charAddBtn').addEventListener('click', ()=>{
-    const nameInput = document.getElementById('charNameInput');
-    const colorInput = document.getElementById('charColorInput');
-    const name = nameInput.value.trim();
-    if(!name) return;
-    state.characters.push({
-      id: uid(), name, color: colorInput.value,
-      subs: [{returnAt:null},{returnAt:null},{returnAt:null},{returnAt:null}]
-    });
-    nameInput.value = '';
-    renderCharacters(true);
-    scheduleSave();
+  function openDialog(ch, i){
+    editing = { ch, i };
+    const remain = (ch.subs[i].returnAt || 0) - Date.now();
+    const total = remain > 0 ? Math.ceil(remain/60000) : 0;
+    $('inD').value = total ? Math.floor(total/1440) || '' : '';
+    $('inH').value = total ? Math.floor(total%1440/60) || '' : '';
+    $('inM').value = total ? total%60 || '' : '';
+    $('dlgTitle').textContent = `${ch.name}・第 ${i+1} 艘`;
+    $('dlgErr').textContent = '';
+    $('timeDlg').showModal();
+  }
+  function finish(returnAt){
+    editing.ch.subs[editing.i].returnAt = returnAt;
+    $('timeDlg').close();
+    if(document.activeElement) document.activeElement.blur();
+    update(true); save();
+  }
+  $('timeForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const v = ['inD','inH','inM'].map(id => Number($(id).value || 0));
+    const bad = ['inD','inH','inM'].some(id => $(id).validity.badInput) || v.some(n => !Number.isInteger(n) || n < 0);
+    const minutes = v[0]*1440 + v[1]*60 + v[2];
+    if(bad || !minutes || minutes > 525600){ $('dlgErr').textContent = '請輸入剩下的時間（整數）'; return; }
+    finish(Date.now() + minutes*60000);
   });
-  document.getElementById('charNameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('charAddBtn').click(); });
+  $('clearBtn').addEventListener('click', ()=>finish(null));
+  $('cancelBtn').addEventListener('click', ()=>$('timeDlg').close());
+
+  function addCharacter(){
+    const name = $('charNameInput').value.trim();
+    if(!name) return;
+    state.characters.push({ id: uid(), name, color: $('charColorInput').value,
+      subs: [{returnAt:null},{returnAt:null},{returnAt:null},{returnAt:null}] });
+    $('charNameInput').value = '';
+    renderCharacters(); scheduleSave();
+  }
+  $('charAddBtn').addEventListener('click', addCharacter);
+  $('charNameInput').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing) addCharacter(); });
+
+  document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('click', ()=>{
+    const g = tab.dataset.group;
+    document.querySelectorAll(`[data-group="${g}"]`).forEach(t=>t.setAttribute('aria-selected', t === tab));
+    document.querySelectorAll(`[data-pane="${g}"]`).forEach(p=>p.hidden = p.dataset.i !== tab.dataset.i);
+  }));
+  // 離開頁面前把還沒寫入的變更存起來
+  window.addEventListener('pagehide', ()=>{ if(saveTimer) save(); });
 
   async function init(){
     await load();
-    renderCharacters(true);
-    setInterval(()=>{ updateSubOrderAndCountdowns(); }, 1000);
+    renderCharacters();
+    setInterval(()=>update(false), 1000);
   }
   init();
 })();

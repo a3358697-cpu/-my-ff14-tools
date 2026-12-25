@@ -7,581 +7,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#17111a;
-    --panel:#1f1620;
-    --panel-2:#271b29;
-    --line:#4a3a45;
-    --line-soft:#382c37;
-    --brass:#c9a15d;
-    --brass-soft:#8a744a;
-    --ivory:#f0e6d8;
-    --ivory-dim:#a99c9f;
-    --wine:#8c3b4a;
-    --wine-soft:#5f2c36;
-    --ok:#7f9a6a;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--ink);
-    background-image:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,161,93,0.08), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(140,59,74,0.10), transparent 60%);
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    min-height:100vh;
-    padding:40px 20px 80px;
-  }
-  .wrap{max-width:1160px;margin:0 auto;}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{min-height:100vh;font-family:'Noto Sans TC',sans-serif;color:#eadfce;font-size:14.5px;background:radial-gradient(ellipse 70% 320px at 50% 0,#c3a67920,transparent),#0b0809;padding:26px 16px 40px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto}.back{color:#a4917f;font-size:12.5px;text-decoration:none}
+h1,h2,.serif{font-family:'Noto Serif TC',serif}
+h1{text-align:center;font-size:28px;letter-spacing:.22em;text-indent:.22em;margin:8px 0 18px}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}button:disabled{opacity:.3;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c3a679;outline-offset:2px}
+input,textarea{outline:none;font-size:16px}input::placeholder,textarea::placeholder{color:#857667}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.tabs{display:flex;gap:2px;width:max-content;max-width:100%;margin:0 auto 20px;padding:4px;border:1px solid #c3a67933;border-radius:99px;background:#130f10}
+.tabs button{padding:7px 16px;border-radius:99px;color:#a4917f;font-size:13.5px;white-space:nowrap}.tabs button[aria-selected=true]{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600}
+@media(max-width:400px){.tabs button{padding:7px 11px;font-size:13px}}
+.card{background:linear-gradient(165deg,#1d1617,#130f10 70%);border:1px solid #c3a67924;border-radius:18px;padding:16px 18px 18px;box-shadow:inset 0 1px 0 #ffe8c012,0 14px 30px #0007;margin-bottom:14px;min-width:0}
+.card>h2,.card>header{font-size:16px;letter-spacing:.1em;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid;border-image:linear-gradient(90deg,#c3a67966,#c3a67911) 1}
+.card>header{display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.grid>.card{margin:0}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.btn{border:1px solid #c3a67944;border-radius:10px;padding:7px 13px;font-size:13px;color:#c3a679;white-space:nowrap}.btn:hover{border-color:#d9bd8c}
+.gold{background:linear-gradient(145deg,#e2c795,#a98a59);color:#1a120c;font-weight:600;border-color:transparent}
+.del{color:#6f6054;font-size:20px;font-weight:300;padding:2px 4px 2px 8px;flex:0 0 auto}.del:hover{color:#e0876a}
+.field{background:#0b0809aa;border:1px solid #c3a67933;border-radius:11px;padding:8px 13px;min-width:0}.field:focus{border-color:#d9bd8c}
+.line-input{width:100%;background:none;border:0;border-bottom:1px solid #c3a67933;padding:6px 0;min-width:0}.line-input:focus{border-bottom-color:#d9bd8c}
+.addc{display:flex;justify-content:space-between;width:100%;margin-top:14px;border:1px dashed #c3a67944;border-radius:14px;padding:12px 18px;color:#a4917f}.addc u{text-decoration:none;color:#c3a679}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow .field{flex:1}
+.muted{color:#857667;font-size:12.5px;line-height:1.7}.empty{text-align:center;color:#857667;font-size:13px;padding:20px 0}
+textarea{width:100%;min-height:120px;resize:vertical;line-height:1.75;background:#0b080988;border:1px solid #c3a6791f;border-radius:11px;padding:12px 14px}textarea:focus{border-color:#c3a67988}
+#saveText{display:block;text-align:center;color:#e0876a;font-size:12.5px;margin-top:14px}
 
-  .home-link{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:13px;color:var(--ivory-dim);text-decoration:none;
-    margin-bottom:12px;transition:color .15s ease;
-  }
-  .home-link:hover{color:var(--brass);}
-
-  header.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:16px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:20px;
-    margin-bottom:24px;
-  }
-  .brand{display:flex;align-items:baseline;gap:14px;}
-  .brand .mark{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:16px;
-    letter-spacing:0.15em;
-    color:var(--brass);
-    border:1px solid var(--brass-soft);
-    padding:4px 10px;
-    border-radius:3px;
-  }
-  h1{
-    font-family:'Noto Serif TC', serif;
-    font-weight:700;
-    font-size:30px;
-    margin:0;
-    letter-spacing:0.03em;
-    color:var(--ivory);
-  }
-  .month-field{
-    display:flex;align-items:center;gap:8px;
-    font-size:15px;color:var(--ivory-dim);
-  }
-  .month-field input{
-    background:transparent;
-    border:none;
-    border-bottom:1px solid var(--line);
-    color:var(--brass);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:17px;
-    padding:2px 4px;
-    width:130px;
-  }
-  .month-field input:focus{outline:none;border-bottom-color:var(--brass);}
-
-  .save-status{
-    font-size:14px;color:var(--ivory-dim);
-    display:flex;align-items:center;gap:6px;
-    margin-top:6px;
-  }
-  .save-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);transition:opacity .3s;}
-  .save-dot.saving{background:var(--brass);}
-
-  h2.section-title{
-    font-family:'Noto Serif TC', serif;
-    font-size:17px;
-    font-weight:700;
-    color:var(--brass);
-    letter-spacing:0.04em;
-    margin:0 0 12px;
-  }
-
-  /* rules panel */
-  .rules-panel{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:26px;
-  }
-
-  /* collapsible employee panel */
-  details.rules-panel{padding:0;}
-  details.rules-panel > summary{
-    list-style:none;
-    cursor:pointer;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    font-family:'Noto Serif TC', serif;
-    font-size:17px;
-    font-weight:700;
-    color:var(--brass);
-    letter-spacing:0.04em;
-  }
-  details.rules-panel > summary::-webkit-details-marker{display:none;}
-  details.rules-panel > summary .emp-arrow{
-    font-size:13px;color:var(--brass-soft);transition:transform .2s ease;flex:0 0 auto;
-  }
-  details.rules-panel[open] > summary .emp-arrow{transform:rotate(180deg);}
-  details.rules-panel > summary:hover{background:var(--panel-2);}
-  .emp-collapsible-body{padding:16px 20px 18px;border-top:1px solid var(--line-soft);}
-
-  .rules-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
-    gap:14px;
-  }
-  .rule-card{
-    background:var(--panel-2);
-    border:1px solid var(--line-soft);
-    border-radius:8px;
-    padding:14px 16px;
-  }
-  .rule-card .pos-name{
-    font-family:'Noto Serif TC', serif;
-    font-size:16px;
-    font-weight:700;
-    color:var(--ivory);
-    margin-bottom:10px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .rule-card .pos-tag{
-    font-size:12px;
-    letter-spacing:0.05em;
-    color:var(--ivory-dim);
-    border:1px solid var(--line);
-    padding:2px 6px;
-    border-radius:3px;
-  }
-  .rule-field{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:5px 0;
-    border-bottom:1px dashed var(--line-soft);
-    font-size:14.5px;
-    color:var(--ivory-dim);
-  }
-  .rule-field:last-child{border-bottom:none;}
-  .rule-field input{
-    background:transparent;
-    border:none;
-    border-bottom:1px solid var(--line);
-    color:var(--brass);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:15px;
-    text-align:right;
-    width:80px;
-    padding:2px 2px;
-  }
-  .rule-field input:focus{outline:none;border-bottom-color:var(--brass);}
-  .rule-field.disabled{opacity:0.4;}
-  .rule-field.disabled input{pointer-events:none;}
-
-  .hint{font-size:13px;color:var(--ivory-dim);line-height:1.6;margin:0 0 14px;}
-
-  .employee-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
-  .employee-row{
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    background:var(--panel-2);border:1px solid var(--line-soft);
-    border-radius:8px;padding:10px 14px;
-  }
-  .employee-row .emp-name{
-    font-family:'Noto Serif TC', serif;font-size:15px;font-weight:700;
-    color:var(--ivory);min-width:80px;
-  }
-  .employee-row .emp-positions{display:flex;flex-wrap:wrap;gap:6px;flex:1;}
-  .pos-checkbox{
-    display:flex;align-items:center;gap:5px;
-    background:var(--panel);border:1px solid var(--line-soft);
-    border-radius:14px;padding:4px 10px 4px 8px;
-    font-size:12.5px;color:var(--ivory-dim);cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
-  .pos-checkbox input{accent-color:var(--brass);cursor:pointer;}
-  .pos-checkbox:has(input:checked){border-color:var(--brass-soft);color:var(--ivory);}
-  .employee-row .del-emp-btn{
-    flex:0 0 auto;background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:17px;line-height:1;padding:4px 6px;border-radius:5px;
-  }
-  .employee-row .del-emp-btn:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .add-employee-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line-soft);}
-  .add-employee-row input[type=text]{
-    background:var(--panel-2);border:1px solid var(--line-soft);color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;font-size:14px;padding:8px 12px;
-    border-radius:6px;min-width:120px;
-  }
-  .add-employee-positions{display:flex;flex-wrap:wrap;gap:6px;}
-
-  .note-card{
-    background:var(--panel-2);
-    border:1px dashed var(--line);
-    border-radius:8px;
-    padding:14px 16px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    color:var(--ivory-dim);
-    font-size:14.5px;
-    line-height:1.6;
-  }
-  .note-card .pos-name{
-    font-family:'Noto Serif TC', serif;
-    font-size:16px;
-    font-weight:700;
-    color:var(--ivory-dim);
-    margin-bottom:6px;
-  }
-
-  /* ledger table */
-  .ledger{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    overflow:hidden;
-    margin-bottom:24px;
-  }
-  .ledger-scroll{overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;min-width:1420px;}
-  thead th{
-    text-align:left;
-    font-size:13px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--brass);
-    font-weight:500;
-    padding:14px 10px;
-    border-bottom:1px solid var(--brass-soft);
-    white-space:nowrap;
-  }
-  thead th.num{text-align:right;}
-  tbody td{
-    padding:11px 10px;
-    border-bottom:1px solid var(--line-soft);
-    vertical-align:middle;
-  }
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{filter:brightness(1.2);}
-  tbody tr.paid-row{opacity:0.5;}
-  tbody tr.paid-row .col-name select,
-  tbody tr.paid-row .col-pos select{text-decoration:line-through;}
-  .paid-check{
-    width:17px;height:17px;
-    accent-color:var(--brass);
-    cursor:pointer;
-  }
-
-  td input[type=text], td input[type=number], td input[type=date], td select{
-    background:transparent;
-    border:1px solid transparent;
-    color:var(--ivory);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15.5px;
-    padding:6px 7px;
-    border-radius:5px;
-    width:100%;
-    transition:border-color .15s, background .15s;
-  }
-  td select{appearance:none;-webkit-appearance:none;background-image:none;cursor:pointer;}
-  td select option{background:var(--panel);color:var(--ivory);}
-  td input[type=number]{
-    font-family:'IBM Plex Mono', monospace;
-    text-align:right;
-  }
-  td input[type=date]{font-family:'IBM Plex Mono', monospace;font-size:14.5px;}
-  td input:hover, td select:hover{background:rgba(255,255,255,0.03);}
-  td input:focus, td select:focus{outline:none;border-color:var(--brass-soft);background:rgba(201,161,93,0.06);}
-
-  .col-date{width:118px;}
-  .col-paid{width:36px;text-align:center;}
-  .col-name{width:132px;}
-  .col-pos{width:100px;}
-  .col-timer{width:190px;}
-  .timer-cell{display:flex;flex-direction:column;gap:5px;}
-  .timer-row{display:flex;align-items:center;gap:4px;}
-  .timer-row span.sep{font-size:12px;color:var(--ivory-dim);flex:0 0 auto;}
-  .timer-row input[type=number]{width:0;flex:1;min-width:30px;text-align:center;padding:5px 2px;font-size:12.5px;}
-  .timer-btn{
-    flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ivory-dim);
-    font-family:'Noto Sans TC', sans-serif;font-size:11.5px;padding:4px 8px;border-radius:5px;cursor:pointer;
-    transition:border-color .15s,color .15s;white-space:nowrap;
-  }
-  .timer-btn:hover{border-color:var(--brass-soft);color:var(--brass);}
-  .timer-remain{flex:1;font-family:'IBM Plex Mono', monospace;font-size:12.5px;color:var(--brass);white-space:nowrap;}
-  .timer-remain.over{color:#e0876a;font-weight:700;}
-  .col-hours{width:82px;}
-  .col-sessions{width:74px;}
-  .col-guests{width:84px;}
-  .col-calc{width:112px;}
-  .col-total{width:122px;}
-  .col-note{min-width:130px;}
-  .col-res-date{width:100px;}
-  .col-res-name{width:120px;}
-  .col-res-staff{width:120px;}
-  .col-res-start{width:90px;}
-  .col-res-sessions{width:80px;}
-  .res-date-row, .res-time-row{display:flex;align-items:center;gap:3px;}
-  .res-date-row span, .res-time-row span{font-size:12px;color:var(--ivory-dim);flex:0 0 auto;}
-  .res-date-row input, .res-time-row input{width:0;flex:1;min-width:28px;text-align:center;padding:6px 3px;font-size:13.5px;}
-  table.table-compact{min-width:760px;}
-  .col-del{width:36px;text-align:center;}
-
-  .computed{color:var(--ivory);font-family:'IBM Plex Mono', monospace;text-align:right;padding-right:6px;font-size:15px;}
-  .computed.total{color:var(--brass);font-weight:500;}
-  .computed.dim{color:var(--ivory-dim);}
-  .computed.cut{color:var(--wine);}
-
-  .del-btn{
-    background:none;border:none;color:var(--ivory-dim);
-    cursor:pointer;font-size:18px;line-height:1;
-    padding:6px;border-radius:5px;
-  }
-  .del-btn:hover{color:var(--wine);background:rgba(140,59,74,0.15);}
-
-  .ledger-foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 20px;
-    background:var(--panel-2);
-    border-top:1px solid var(--line-soft);
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .add-btn{
-    background:transparent;
-    border:1px solid var(--brass-soft);
-    color:var(--brass);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:15px;
-    padding:8px 16px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:background .15s, border-color .15s;
-  }
-  .add-btn:hover{background:rgba(201,161,93,0.1);border-color:var(--brass);}
-  .clear-entries-btn{
-    background:transparent;
-    border:1px solid var(--line);
-    color:var(--ivory-dim);
-    font-family:'Noto Sans TC', sans-serif;
-    font-size:12.5px;
-    padding:8px 14px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
-  .clear-entries-btn:hover{border-color:var(--wine);color:var(--wine);}
-  .foot-hint{font-size:14px;color:var(--ivory-dim);}
-
-  .empty{
-    text-align:center;
-    padding:50px 20px;
-    color:var(--ivory-dim);
-    font-size:15.5px;
-  }
-
-  /* summary section */
-  .summary-row{
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:20px;
-    align-items:start;
-  }
-  @media (max-width:820px){
-    .summary-row{grid-template-columns:1fr;}
-    table{min-width:1420px;}
-  }
-
-  .by-employee{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:18px 20px;
-  }
-  .emp-line{
-    display:grid;
-    grid-template-columns:1fr auto auto auto;
-    gap:14px;
-    align-items:baseline;
-    padding:9px 0;
-    border-bottom:1px dashed var(--line-soft);
-    font-size:15px;
-  }
-  .emp-line:last-child{border-bottom:none;}
-  .emp-line .nm{color:var(--ivory);font-weight:500;}
-  .emp-line .meta{color:var(--ivory-dim);font-size:13.5px;font-family:'IBM Plex Mono', monospace;}
-  .emp-line .amt{color:var(--brass);font-family:'IBM Plex Mono', monospace;font-weight:500;text-align:right;}
-
-  .receipt{
-    position:relative;
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:22px 24px 20px;
-  }
-  .receipt::before, .receipt::after{
-    content:"";
-    position:absolute;left:0;right:0;height:8px;
-    background-image:radial-gradient(circle at 6px 4px, var(--ink) 4px, transparent 4.5px);
-    background-size:14px 8px;
-    background-repeat:repeat-x;
-  }
-  .receipt::before{top:-4px;}
-  .receipt::after{bottom:-4px;transform:rotate(180deg);}
-  .receipt h2{margin:0 0 14px;}
-  .receipt-line{
-    display:flex;justify-content:space-between;
-    font-size:15.5px;
-    padding:7px 0;
-    border-bottom:1px dashed var(--line-soft);
-    color:var(--ivory-dim);
-  }
-  .receipt-line span.v{font-family:'IBM Plex Mono', monospace;color:var(--ivory);}
-  .receipt-line.grand{
-    border-bottom:none;margin-top:6px;padding-top:14px;
-    border-top:1px solid var(--brass-soft);
-  }
-  .receipt-line.grand .k{font-family:'Noto Serif TC', serif;font-size:18px;color:var(--ivory);font-weight:700;}
-  .receipt-line.grand .v{font-size:24px;color:var(--brass);font-weight:500;}
-
-  .side-card{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-top:12px;
-  }
-  .side-card h3{font-family:'Noto Serif TC', serif;font-size:15px;font-weight:700;margin:0 0 8px;color:var(--brass);}
-  .side-card p{font-size:14.5px;color:var(--ivory-dim);line-height:1.6;margin:0 0 10px;}
-  .ghost-btn{
-    width:100%;background:transparent;border:1px solid var(--line);
-    color:var(--ivory-dim);font-family:'Noto Sans TC', sans-serif;font-size:14.5px;
-    padding:8px 10px;border-radius:6px;cursor:pointer;
-    transition:border-color .15s,color .15s;
-  }
-  .ghost-btn:hover{border-color:var(--wine);color:var(--wine);}
-
-  ::selection{background:var(--brass-soft);color:var(--ink);}
+.date{display:flex;justify-content:center;margin:-8px 0 18px}.date input{background:none;border:0;color:#c3a679;text-align:center;letter-spacing:.08em;font-size:14px;color-scheme:dark}
+.dot{width:10px;height:10px;flex:0 0 auto;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+select{background:#151011;border:0;border-radius:8px;cursor:pointer;min-width:0}
+.who{flex:1;font:600 17px 'Noto Serif TC',serif;background:transparent;padding:2px 0}.who option{background:#151011}
+.pos{appearance:none;-webkit-appearance:none;font-size:12.5px;border:1px solid var(--c);color:var(--c);border-radius:99px;padding:3px 12px;text-align:center;background:transparent}.pos option{background:#151011}
+.timer{background:#0b080988;border:1px solid #c3a6791f;border-radius:13px;padding:10px 12px;margin-bottom:10px}
+.t-top{display:flex;align-items:center;gap:8px}.t-top>div{flex:1}small{display:block;color:#857667;font-size:11.5px;letter-spacing:.06em}
+.timer-remain{display:block;font-size:20px;color:#ecd09c;white-space:nowrap}.timer-remain.over{color:#ff9d7a;font-weight:700}
+.t-bot{display:flex;align-items:center;gap:4px;margin-top:8px;color:#857667;font-size:12px}.t-bot span{margin-right:4px}.t-bot input{width:40px;background:none;border:0;border-bottom:1px solid #c3a67933;text-align:center}.t-bot button{margin-left:auto;color:#857667;font-size:12px;padding:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.n{border:1px solid #c3a6791f;border-radius:12px;padding:8px 2px 5px;text-align:center}
+.n p{display:flex;align-items:center}.n button{color:#c3a679;font-size:17px;width:24px;height:34px;flex:0 0 auto}.n input{flex:1;min-width:0;width:0;background:none;border:0;padding:0;text-align:center;font:18px 'Noto Serif TC',serif}.n input:disabled{opacity:.3}
+@media(max-width:340px){.n button{width:19px}.n input{font-size:13px}.card.entry{padding-left:12px;padding-right:12px}}
+.pay{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-top:1px solid #c3a67933;padding-top:11px}.pay strong{font:600 24px 'Noto Serif TC',serif;color:#ecd09c}
+.paid{display:flex;align-items:center;gap:7px;font-size:13px;color:#a4917f;cursor:pointer;padding:6px 0}
+.paid-check{appearance:none;-webkit-appearance:none;width:21px;height:21px;border-radius:50%;border:1px solid #8d7658;display:grid;place-items:center;cursor:pointer}
+.paid-check:checked{background:linear-gradient(145deg,#e2c795,#a98a59);border-color:transparent}.paid-check:checked::after{content:'✓';color:#1a120c;font-size:13px;font-weight:700}
+.paid-row{opacity:.55}.detail{color:#857667;font-size:12px;margin:6px 0 8px;line-height:1.7}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.total{text-align:center}.total>small{letter-spacing:.14em;color:#a4917f}.total strong{display:block;font-size:32px;color:#ecd09c;margin:2px 0 8px}.total .muted{text-align:left;margin-top:10px;font-size:12px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff0a;color:#a4917f;text-align:left}.line b{font-weight:400;color:#eadfce}
+.emp-line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid #ffffff0a}.emp-line .meta{color:#857667;font-size:12px}.emp-line .amt{color:#ecd09c;grid-column:2;grid-row:1}.foot-hint{color:#857667;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.rule-card{border:1px solid #c3a6791f;border-radius:13px;padding:12px 14px;background:#0b080966}
+.pos-name{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}.pos-tag{font-size:11.5px;color:#857667;font-weight:400}
+.rule-field{display:flex;justify-content:space-between;align-items:center;padding:4px 0;color:#a4917f;font-size:13.5px}.rule-field input{width:100px;text-align:right;background:none;border:0;border-bottom:1px solid #c3a67933;color:#ecd09c}.rule-field.disabled{opacity:.35}
+.employee-row{display:grid;grid-template-columns:1fr auto;gap:6px;padding:11px 0;border-bottom:1px solid #ffffff0a}.emp-name{font-weight:600}.emp-positions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.del-emp-btn{grid-column:2;grid-row:1;color:#6f6054;font-size:20px;padding:0 4px}
+.pos-checkbox{display:flex;align-items:center;gap:5px;border:1px solid #c3a67926;border-radius:99px;padding:4px 11px;font-size:12.5px;color:#a4917f;cursor:pointer}.pos-checkbox:has(input:checked){border-color:#d9bd8c;color:#ecd09c}.pos-checkbox input{accent-color:#c3a679}
+.newemp{display:flex;flex-direction:column;gap:10px;margin-top:14px;align-items:flex-start}.newemp .field{width:100%}.checks{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html" class="home-link">← 回工具箱</a>
-
-  <header class="top">
-    <div>
-      <div class="brand">
-        <span class="mark">RP店</span>
-        <h1>接待台帳</h1>
-      </div>
-      <div class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveText">已儲存</span></div>
-    </div>
-    <div class="month-field">
-      日期
-      <input type="date" id="dateLabel" value="2026-08-18">
-    </div>
-  </header>
-
-  <div class="rules-panel">
-    <h2 class="section-title">招募</h2>
-    <textarea id="recruitText" rows="3" style="width:100%;resize:vertical;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ivory);font-family:'Noto Sans TC',sans-serif;font-size:15px;padding:12px 14px;line-height:1.7;"></textarea>
-    <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-      <button class="ghost-btn" id="recruitCopy" type="button">複製</button>
-      <button class="ghost-btn" id="recruitReset" type="button">恢復預設</button>
-      <span class="foot-hint" id="recruitMsg"></span>
-    </div>
-  </div>
-
-  <div class="rules-panel">
-    <h2 class="section-title">職位薪水計算</h2>
-    <div class="rules-grid" id="rulesGrid"></div>
-  </div>
-
-  <div class="ledger">
-    <h2 class="section-title" style="padding:18px 20px 0;">每日紀錄（日結）</h2>
-    <div class="ledger-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th class="col-paid"></th>
-          <th class="col-name">姓名</th>
-          <th class="col-pos">職位</th>
-          <th class="col-timer">服務計時（一節20分）</th>
-          <th class="num col-hours">工時</th>
-          <th class="num col-sessions">節數</th>
-          <th class="num col-guests">額外人頭</th>
-          <th class="num col-calc">底薪收入</th>
-          <th class="num col-calc">業績小計</th>
-          <th class="num col-calc">店家抽成</th>
-          <th class="num col-total">當日應發</th>
-          <th class="col-note">備註</th>
-          <th class="col-del"></th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    </div>
-    <div class="empty" id="emptyState" style="display:none;">目前沒有紀錄，點下方按鈕新增第一筆。</div>
-    <div class="ledger-foot">
-      <button class="add-btn" id="addRow">+ 新增每日紀錄</button>
-      <span class="foot-hint" id="countHint">共 0 筆紀錄</span>
-      <button class="clear-entries-btn" id="clearEntriesBtn" type="button">清空本日紀錄</button>
-    </div>
-  </div>
-
-  <div class="rules-panel">
-    <h2 class="section-title">自由筆記</h2>
-    <textarea id="freeNotes" placeholder="" style="width:100%;min-height:120px;resize:vertical;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;color:var(--ivory);font-family:'Noto Sans TC',sans-serif;font-size:15px;padding:12px 14px;line-height:1.7;"></textarea>
-  </div>
-
-  <div class="summary-row">
-    <div class="by-employee">
-      <h2 class="section-title">依員工彙總</h2>
-      <div id="empList"></div>
-    </div>
-    <div>
-      <div class="receipt">
-        <h2 class="section-title">全店彙總</h2>
-        <div class="receipt-line"><span>紀錄筆數</span><span class="v" id="sumCount">0 筆</span></div>
-        <div class="receipt-line"><span>總工時</span><span class="v" id="sumHours">0</span></div>
-        <div class="receipt-line"><span>總節數</span><span class="v" id="sumSessions">0</span></div>
-        <div class="receipt-line"><span>總業績（指名+人頭）</span><span class="v" id="sumRevenue">$0</span></div>
-        <div class="receipt-line grand"><span class="k">員工實際拿到薪資</span><span class="v" id="sumTotal">$0</span></div>
-        <div class="receipt-line"><span>店家抽成收入</span><span class="v" id="sumStoreCut">$0</span></div>
-        <div class="receipt-line"><span>－ 員工底薪支出</span><span class="v" id="sumWages">$0</span></div>
-        <div class="receipt-line grand"><span class="k">店家實際拿到</span><span class="v" id="sumStoreNet">$0</span></div>
-        <p style="margin:10px 2px 0;font-size:12px;color:var(--ivory-dim);line-height:1.5;">員工實際拿到＝底薪＋業績扣掉店家抽成後的分成。店家實際拿到＝店家抽成－員工底薪。</p>
-      </div>
-    </div>
-  </div>
-
-  <details class="rules-panel">
-    <summary>員工管理 <span class="emp-arrow">▾</span></summary>
-    <div class="emp-collapsible-body">
-      <p class="hint">在這裡新增／刪除員工、調整每位員工可選的職位，不用再找我改程式碼。刪除員工不會刪掉他過去的每日紀錄。</p>
-      <div id="employeeList" class="employee-list"></div>
-      <div class="add-employee-row">
-        <input type="text" id="newEmployeeName" placeholder="新員工姓名" maxlength="20">
-        <div class="add-employee-positions" id="newEmployeePositions"></div>
-        <button class="add-btn" id="addEmployeeBtn" type="button">＋ 新增員工</button>
-      </div>
-    </div>
-  </details>
-
+<a class="back" href="index.html">‹ 回工具箱</a>
+<h1>接待台帳</h1>
+<div class="date"><input type="date" id="dateLabel" aria-label="日期"></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-i="0" aria-selected="true">今日紀錄</button><button type="button" role="tab" data-i="1" aria-selected="false">結算</button><button type="button" role="tab" data-i="2" aria-selected="false">招募筆記</button><button type="button" role="tab" data-i="3" aria-selected="false">設定</button></div>
+<div data-pane="0">
+<div class="grid" id="tbody"></div>
+<div class="empty" id="emptyState" style="display:none">目前沒有紀錄</div>
+<button type="button" class="addc" id="addRow"><span>新增每日紀錄</span><u>＋</u></button>
+<div class="foot"><span class="muted" id="countHint">共 0 筆紀錄</span><button type="button" class="btn" id="clearEntriesBtn">清空本日紀錄</button></div>
 </div>
-
+<div data-pane="1" hidden>
+<div class="grid"><section class="card total"><small>店家實際拿到</small><strong class="serif" id="sumStoreNet">$0</strong><div class="line">店家抽成收入<b id="sumStoreCut">$0</b></div><div class="line">員工底薪支出<b id="sumWages">$0</b></div><div class="line">員工實際拿到薪資<b id="sumTotal">$0</b></div><div class="line">總業績（指名+人頭）<b id="sumRevenue">$0</b></div><div class="line">紀錄筆數<b id="sumCount">0 筆</b></div><div class="line">總工時<b id="sumHours">0</b></div><div class="line">總節數<b id="sumSessions">0</b></div><p class="muted">員工實際拿到＝底薪＋業績扣掉店家抽成後的分成。店家實際拿到＝店家抽成－員工底薪。</p></section><section class="card"><h2>依員工彙總</h2><div id="empList"></div></section></div>
+</div>
+<div data-pane="2" hidden>
+<section class="card"><h2>招募</h2><textarea id="recruitText" rows="3" aria-label="招募文案"></textarea>
+<div class="row"><button type="button" class="btn gold" id="recruitCopy">複製</button><button type="button" class="btn" id="recruitReset">恢復預設</button><span class="muted" id="recruitMsg"></span></div></section>
+<section class="card"><h2>自由筆記</h2><textarea id="freeNotes" aria-label="自由筆記"></textarea></section>
+</div>
+<div data-pane="3" hidden>
+<section class="card"><h2>職位薪水計算</h2><div class="rules" id="rulesGrid"></div></section>
+<section class="card"><h2>員工管理</h2><p class="muted">刪除員工不會刪掉他過去的每日紀錄。</p><div id="employeeList"></div>
+<div class="newemp"><input type="text" class="field" id="newEmployeeName" placeholder="新員工姓名" maxlength="20" aria-label="新員工姓名"><div class="checks" id="newEmployeePositions"></div><button type="button" class="btn gold" id="addEmployeeBtn">＋ 新增員工</button></div></section>
+</div>
+<span id="saveText" aria-live="polite"></span>
+</div>
 <script>
+
 const STORAGE_KEY = 'rp-payroll:state-v2';
 
 const POSITIONS = ['正式調酒','實習調酒','保安','攝影'];
@@ -706,22 +218,15 @@ async function loadState(){
 
 let saveTimer = null;
 function scheduleSave(){
-  const dot = document.getElementById('saveDot');
   const text = document.getElementById('saveText');
-  dot.classList.add('saving');
-  text.textContent = '儲存中…';
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
-    try{
-      await persistState();
-      dot.classList.remove('saving');
-      text.textContent = '已儲存';
-    }catch(e){
-      dot.classList.remove('saving');
-      text.textContent = '儲存失敗，請確認網路或改用工具箱首頁的備份功能';
-    }
+    saveTimer = null;
+    try{ await persistState(); text.textContent = ''; }
+    catch(e){ text.textContent = '儲存失敗，請確認網路或改用工具箱首頁的備份功能'; }
   }, 400);
 }
+window.addEventListener('pagehide', ()=>{ if(saveTimer) persistState(); });
 
 function renderRules(){
   const grid = document.getElementById('rulesGrid');
@@ -731,8 +236,6 @@ function renderRules(){
     const color = POSITION_COLORS[pos] || 'var(--brass)';
     const card = document.createElement('div');
     card.className = 'rule-card';
-    card.style.boxShadow = `inset 4px 0 0 ${color}`;
-    card.style.background = `${color}1f`;
     {
       card.innerHTML = `
         <div class="pos-name" style="color:${color};">${pos}<span class="pos-tag">${r.hasSession ? '底薪＋抽成' : '純底薪'}</span></div>
@@ -850,35 +353,31 @@ function renderEntries(){
   document.getElementById('countHint').textContent = `共 ${state.entries.length} 筆紀錄`;
 
   state.entries.forEach(entry => {
-    const c = calcEntry(entry);
-    const r = state.rules[entry.position] || { hourly:0, sessionFee:0, guestBonus:0, cutRate:0, hasSession:false };
-    const posColor = POSITION_COLORS[entry.position] || 'var(--brass)';
-    const allowedPositions = state.employeeRoster[entry.name] || POSITIONS;
-    const posLocked = allowedPositions.length <= 1;
-    const tr = document.createElement('tr');
-    tr.dataset.id = entry.id;
-    tr.style.background = `${posColor}2e`;
-    tr.style.boxShadow = `inset 4px 0 0 ${posColor}`;
-    if(entry.paid) tr.classList.add('paid-row');
-    const totalDisplay = c.total;
-    tr.innerHTML = `
-      <td class="col-paid"><input type="checkbox" class="paid-check" data-field="paid" ${entry.paid ? 'checked' : ''} aria-label="已發薪"></td>
-      <td class="col-name"><select data-field="name">${nameOptions(entry.name)}</select></td>
-      <td class="col-pos"><select data-field="position" ${posLocked ? 'disabled' : ''} style="color:${posColor};border-color:${posColor}88;background:${posColor}3d;font-weight:700;border-radius:5px;">${positionOptionsForEmployee(entry.name, entry.position)}</select></td>
-      <td class="col-timer">${timerCellHtml(entry)}</td>
-      <td class="col-hours"><input type="number" data-field="hours" min="0" step="0.5" value="${entry.hours}"></td>
-      <td class="col-sessions"><input type="number" data-field="sessions" min="0" step="1" value="${entry.sessions}" ${r.hasSession ? '' : 'disabled'}></td>
-      <td class="col-guests"><input type="number" data-field="guests" min="0" step="1" value="${entry.guests}" ${r.hasSession ? '' : 'disabled'}></td>
-      <td class="col-calc"><div class="computed dim">${fmtMoney(c.hourlyPay)}</div></td>
-      <td class="col-calc"><div class="computed dim">${r.hasSession ? fmtMoney(c.revenue) : '—'}</div></td>
-      <td class="col-calc"><div class="computed cut">${r.hasSession ? '－' + fmtMoney(c.cut) : '—'}</div></td>
-      <td class="col-total"><div class="computed total">${fmtMoney(totalDisplay)}</div></td>
-      <td class="col-note"><input type="text" data-field="note" placeholder="備註" value="${escapeAttr(entry.note)}"></td>
-      <td class="col-del"><button class="del-btn" data-action="delete" aria-label="刪除">×</button></td>
-    `;
-    tbody.appendChild(tr);
+    const r = state.rules[entry.position] || { hasSession:false };
+    const posColor = POSITION_COLORS[entry.position] || '#c9a15d';
+    const allowed = state.employeeRoster[entry.name] || POSITIONS;
+    const card = document.createElement('section');
+    card.className = 'card entry' + (entry.paid ? ' paid-row' : '');
+    card.dataset.id = entry.id;
+    card.style.setProperty('--c', posColor);
+    const stepper = (field, label, step, on) => `<div class="n"><small>${label}</small><p>
+      <button type="button" data-step="${field}" data-d="${-step}" aria-label="${label}減少" ${on?'':'disabled'}>−</button>
+      <input type="number" inputmode="decimal" data-field="${field}" min="0" step="${step}" value="${entry[field]}" aria-label="${label}" ${on?'':'disabled'}>
+      <button type="button" data-step="${field}" data-d="${step}" aria-label="${label}增加" ${on?'':'disabled'}>＋</button></p></div>`;
+    card.innerHTML = `
+      <header><i class="dot"></i><select class="who" data-field="name" aria-label="姓名">${nameOptions(entry.name)}</select>
+        <select class="pos" data-field="position" aria-label="職位" ${allowed.length <= 1 ? 'disabled' : ''}>${positionOptionsForEmployee(entry.name, entry.position)}</select>
+        <button type="button" class="del" data-action="delete" aria-label="刪除">×</button></header>
+      ${timerCellHtml(entry)}
+      <div class="nums">${stepper('hours','工時',0.5,true)}${stepper('sessions','節數',1,r.hasSession)}${stepper('guests','額外人頭',1,r.hasSession)}</div>
+      <div class="pay"><div><small>當日應發</small><strong data-c="total"></strong></div>
+        <label class="paid">已發薪<input type="checkbox" class="paid-check" data-field="paid" ${entry.paid ? 'checked' : ''}></label></div>
+      <div class="detail">底薪 <span data-c="hourly"></span>・業績 <span data-c="revenue"></span>・店家抽成 <span data-c="cut"></span></div>
+      <input type="text" class="line-input" data-field="note" placeholder="備註" value="${escapeAttr(entry.note)}">`;
+    tbody.appendChild(card);
+    updateRowComputed(card, entry);
   });
-
+  updateTimerDisplays();
   renderSummary();
 }
 
@@ -931,20 +430,34 @@ function renderSummary(){
   }
 }
 
-function updateRowComputed(tr, entry){
+function updateRowComputed(card, entry){
   const c = calcEntry(entry);
-  const r = state.rules[entry.position] || { hourly:0, sessionFee:0, guestBonus:0, cutRate:0, hasSession:false };
-  const calcCells = tr.querySelectorAll('td.col-calc .computed');
-  calcCells[0].textContent = fmtMoney(c.hourlyPay);
-  calcCells[1].textContent = r.hasSession ? fmtMoney(c.revenue) : '—';
-  calcCells[2].textContent = r.hasSession ? '－' + fmtMoney(c.cut) : '—';
-  tr.querySelector('td.col-total .computed').textContent = fmtMoney(c.total);
+  const r = state.rules[entry.position] || { hasSession:false };
+  const set = (k, v) => { card.querySelector(`[data-c="${k}"]`).textContent = v; };
+  set('hourly', fmtMoney(c.hourlyPay));
+  set('revenue', r.hasSession ? fmtMoney(c.revenue) : '—');
+  set('cut', r.hasSession ? '－' + fmtMoney(c.cut) : '—');
+  set('total', fmtMoney(c.total));
 }
+
+document.getElementById('tbody').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-step]');
+  if(!btn) return;
+  const card = btn.closest('.entry');
+  const entry = state.entries.find(x => x.id === card.dataset.id);
+  if(!entry) return;
+  const field = btn.dataset.step;
+  entry[field] = Math.max(0, Math.round(((Number(entry[field]) || 0) + Number(btn.dataset.d)) * 100) / 100);
+  card.querySelector(`input[data-field="${field}"]`).value = entry[field];
+  updateRowComputed(card, entry);
+  renderSummary();
+  scheduleSave();
+});
 
 document.getElementById('tbody').addEventListener('input', (e) => {
   const field = e.target.dataset.field;
   if(!field) return;
-  const tr = e.target.closest('tr');
+  const tr = e.target.closest('.entry');
   const entry = state.entries.find(x => x.id === tr.dataset.id);
   if(!entry) return;
   if(field === 'hours' || field === 'sessions' || field === 'guests'){
@@ -960,7 +473,7 @@ document.getElementById('tbody').addEventListener('input', (e) => {
 
 document.getElementById('tbody').addEventListener('change', (e) => {
   const field = e.target.dataset.field;
-  const tr = e.target.closest('tr');
+  const tr = e.target.closest('.entry');
   const entry = state.entries.find(x => x.id === tr.dataset.id);
   if(!entry) return;
   if(field === 'name'){
@@ -982,7 +495,7 @@ document.getElementById('tbody').addEventListener('change', (e) => {
 
 document.getElementById('tbody').addEventListener('click', (e) => {
   if(e.target.dataset.action === 'delete'){
-    const tr = e.target.closest('tr');
+    const tr = e.target.closest('.entry');
     state.entries = state.entries.filter(x => x.id !== tr.dataset.id);
     renderEntries();
     scheduleSave();
@@ -993,11 +506,11 @@ document.getElementById('addRow').addEventListener('click', () => {
   state.entries.push(newEntry());
   renderEntries();
   scheduleSave();
-  const rows = document.querySelectorAll('#tbody tr');
+  const rows = document.querySelectorAll('#tbody .entry');
   if(rows.length){
     const lastId = state.entries[state.entries.length - 1].id;
     const targetRow = [...rows].find(r => r.dataset.id === lastId);
-    if(targetRow) targetRow.querySelector('input[data-field="name"]').focus();
+    if(targetRow) targetRow.querySelector('[data-field="name"]').focus();
   }
 });
 
@@ -1042,22 +555,17 @@ document.getElementById('freeNotes').addEventListener('input', (e) => {
 const TIMER_MINUTES = 20;
 
 function timerCellHtml(entry){
-  const hasStart = !!entry.timerStart;
-  const d = hasStart ? new Date(entry.timerStart) : null;
-  const hv = hasStart ? d.getHours() : '';
-  const mv = hasStart ? String(d.getMinutes()).padStart(2, '0') : '';
-  return `<div class="timer-cell">
-    <div class="timer-row">
-      <input type="number" class="timer-h" data-timer="h" min="0" max="23" value="${hv}" aria-label="開始時">
-      <span class="sep">:</span>
-      <input type="number" class="timer-m" data-timer="m" min="0" max="59" value="${mv}" aria-label="開始分">
-      <button type="button" class="timer-btn" data-timer-action="now" title="以現在時間開始計時">現在</button>
-    </div>
-    <div class="timer-row">
-      <span class="timer-remain" data-timer-remain>—</span>
-      <button type="button" class="timer-btn" data-timer-action="extend" title="續時 20 分鐘">續+20</button>
-      <button type="button" class="timer-btn" data-timer-action="clear" title="清除計時">✕</button>
-    </div>
+  const d = entry.timerStart ? new Date(entry.timerStart) : null;
+  const hv = d ? d.getHours() : '';
+  const mv = d ? String(d.getMinutes()).padStart(2, '0') : '';
+  return `<div class="timer">
+    <div class="t-top"><div><small>服務計時・一節 20 分</small><span class="timer-remain serif" data-timer-remain>—</span></div>
+      <button type="button" class="btn" data-timer-action="now" title="以現在時間開始計時">開始</button>
+      <button type="button" class="btn" data-timer-action="extend" title="續時 20 分鐘">續 +20</button></div>
+    <div class="t-bot"><span>開始時間</span>
+      <input type="number" class="timer-h" data-timer="h" min="0" max="23" value="${hv}" aria-label="開始時" placeholder="--">:
+      <input type="number" class="timer-m" data-timer="m" min="0" max="59" value="${mv}" aria-label="開始分" placeholder="--">
+      <button type="button" data-timer-action="clear">清除計時</button></div>
   </div>`;
 }
 
@@ -1077,7 +585,7 @@ function syncTimerInputs(tr, entry){
 
 function updateTimerDisplays(){
   const now = Date.now();
-  document.querySelectorAll('#tbody tr').forEach(tr => {
+  document.querySelectorAll('#tbody .entry').forEach(tr => {
     const el = tr.querySelector('[data-timer-remain]');
     if(!el) return;
     const entry = state.entries.find(x => x.id === tr.dataset.id);
@@ -1100,7 +608,7 @@ function updateTimerDisplays(){
 document.getElementById('tbody').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-timer-action]');
   if(!btn) return;
-  const tr = btn.closest('tr');
+  const tr = btn.closest('.entry');
   const entry = state.entries.find(x => x.id === tr.dataset.id);
   if(!entry) return;
   const action = btn.dataset.timerAction;
@@ -1128,7 +636,7 @@ document.getElementById('tbody').addEventListener('click', (e) => {
 
 document.getElementById('tbody').addEventListener('change', (e) => {
   if(!e.target.dataset.timer) return;
-  const tr = e.target.closest('tr');
+  const tr = e.target.closest('.entry');
   const entry = state.entries.find(x => x.id === tr.dataset.id);
   if(!entry) return;
   const hv = tr.querySelector('.timer-h').value;
@@ -1225,6 +733,12 @@ async function init(){
 }
 
 init();
+
+
+document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('click', ()=>{
+  document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected', t === tab));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden = p.dataset.pane !== tab.dataset.i);
+}));
 </script>
 </body>
 </html>

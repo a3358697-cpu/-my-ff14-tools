@@ -6,388 +6,90 @@
 <title>乙太紀錄簿 ‧ FF14 Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-void:#0a0807;
-    --bg-void-2:#120e0c;
-    --bg-panel:#1a1411;
-    --bg-panel-2:#221a16;
-    --bg-panel-3:#2a201b;
-    --border-soft:#54453a;
-    --border-gold:#7d6a54;
-    --text-parchment:#e8ddd0;
-    --text-muted:#a4917f;
-    --text-dim:#6b5c4d;
-    --accent-gold:#c3a679;
-    --accent-gold-soft:#87715a;
-    --accent-aether:#6fd3e0;
-    --accent-aether-dim:#3a7d8a;
-    --accent-coral:#e0876a;
-    --accent-violet:#b48ee0;
-    --shadow-deep: 0 20px 60px rgba(0,0,0,0.55);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  html,body{margin:0;padding:0;}
-  body{
-    min-height:100vh;
-    font-size:17px;
-    background:
-      radial-gradient(circle, rgba(195,166,121,0.05) 1px, transparent 1.5px) 0 0/28px 28px,
-      radial-gradient(circle at 15% 0%, rgba(195,166,121,0.045), transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(58,125,138,0.04), transparent 40%),
-      linear-gradient(180deg, var(--bg-void) 0%, var(--bg-void-2) 100%);
-    color:var(--text-parchment);
-    font-family:'Noto Sans TC','Noto Serif TC',serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .stage{
-    max-width:960px;
-    margin:0 auto;
-    padding:26px 18px 70px;
-  }
-
-  /* ---------- Header ---------- */
-  .home-link{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:13px;color:var(--text-dim);text-decoration:none;
-    margin-bottom:12px;transition:color .15s ease;
-  }
-  .home-link:hover{color:var(--accent-gold);}
-
-  header.top{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin-bottom:18px;
-    padding-bottom:18px;
-    border-bottom:1px solid var(--border-soft);
-    position:relative;
-  }
-  header.top::after{
-    content:'◆';
-    position:absolute;
-    left:50%;bottom:-7px;
-    transform:translateX(-50%);
-    font-size:9px;
-    color:var(--accent-gold-soft);
-    background:var(--bg-void-2);
-    padding:0 9px;
-  }
-  .crystal{
-    width:36px;height:36px;flex:0 0 auto;position:relative;
-    animation:spin 14s linear infinite;
-  }
-  .crystal svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(111,211,224,0.55));}
-  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion: reduce){.crystal{animation:none;}}
-  .title-block{flex:1;min-width:0;}
-  h1{
-    font-family:'Cinzel','Noto Serif TC',serif;
-    font-weight:600;
-    font-size:26px;
-    letter-spacing:0.06em;
-    margin:0 0 3px;
-    color:var(--text-parchment);
-  }
-  h1 .sub-cn{
-    font-family:'Noto Serif TC',serif;
-    font-size:16px;
-    font-weight:500;
-    color:var(--accent-aether);
-    letter-spacing:0.15em;
-    margin-left:8px;
-  }
-  .clock{
-    font-family:'Cinzel',serif;
-    font-size:13px;
-    color:var(--text-muted);
-    letter-spacing:0.05em;
-    text-align:right;
-    line-height:1.6;
-    flex:0 0 auto;
-  }
-  .clock b{color:var(--accent-gold);font-weight:600;}
-
-  /* ---------- Sheet: sections connected, divided by lines ---------- */
-  .sheet{
-    position:relative;
-    border:1px solid var(--border-soft);
-    border-radius:16px;
-    background:linear-gradient(160deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
-    box-shadow:var(--shadow-deep);
-    overflow:hidden;
-  }
-  .section-row{
-    display:grid;
-    grid-template-columns:120px 1fr;
-    border-top:1px solid var(--border-soft);
-    position:relative;
-    background:linear-gradient(100deg,
-      rgba(var(--sec-rgb, 195,166,121), 0.22) 0%,
-      rgba(var(--sec-rgb, 195,166,121), 0.08) 40%,
-      rgba(var(--sec-rgb, 195,166,121), 0.02) 70%,
-      transparent 100%);
-  }
-  .section-row:first-child{border-top:none;}
-  .section-row:not(:first-child)::before{
-    content:'◆';
-    position:absolute;
-    top:-6px;left:50%;
-    transform:translateX(-50%);
-    font-size:8px;
-    line-height:1;
-    color:var(--accent-gold-soft);
-    background:var(--bg-panel-2);
-    padding:0 9px;
-  }
-  .section-label{
-    padding:22px 14px 22px 22px;
-    display:flex;
-    flex-direction:column;
-  }
-  .section-label h2{
-    font-family:'Noto Serif TC',serif;
-    font-size:19px;
-    font-weight:600;
-    margin:0;
-    line-height:1.4;
-    color:var(--sec, var(--accent-gold));
-  }
-  .section-label h2::before{
-    content:'◆';
-    display:inline-block;
-    font-size:8px;
-    color:var(--sec, var(--accent-gold-soft));
-    margin-right:8px;
-    vertical-align:middle;
-    transform:translateY(-2px);
-  }
-  .section-reset-btn{
-    margin-top:8px;
-    align-self:flex-start;
-    padding:6px 13px;
-    font-size:12px;
-  }
-  .section-content{
-    padding:22px 24px 22px 0;
-    min-width:0;
-  }
-  @media (max-width:680px){
-    .section-row{grid-template-columns:1fr;}
-    .section-label{padding:18px 18px 6px;}
-    .section-label h2{margin-bottom:2px;}
-    .section-content{padding:8px 18px 22px;}
-  }
-
-  /* ---------- shared form bits ---------- */
-  .add-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
-  input[type=text], input[type=number], input[type=date], input[type=datetime-local], textarea{
-    background:var(--bg-void-2);
-    border:1px solid var(--border-soft);
-    color:var(--text-parchment);
-    font-family:'Noto Sans TC',sans-serif;
-    font-size:15.5px;
-    padding:10px 13px;
-    border-radius:8px;
-    outline:none;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  input[type=text]{flex:1;min-width:140px;}
-  input:focus, textarea:focus{
-    border-color:var(--accent-aether-dim);
-    box-shadow:0 0 0 2px rgba(111,211,224,0.15);
-  }
-  input:focus-visible, textarea:focus-visible, button:focus-visible{
-    outline:2px solid var(--accent-aether);
-    outline-offset:2px;
-  }
-  button{
-    font-family:'Noto Sans TC',sans-serif;
-    cursor:pointer;
-    border-radius:8px;
-    border:1px solid var(--border-soft);
-    background:var(--bg-panel-3);
-    color:var(--text-parchment);
-    font-size:14.5px;
-    padding:10px 16px;
-    transition:border-color .15s ease, color .15s ease, background .15s ease;
-  }
-  button:hover{border-color:var(--accent-gold-soft);color:var(--accent-gold);}
-  .btn-primary{
-    background:linear-gradient(160deg, rgba(var(--sec-rgb, 195,166,121),0.22), rgba(var(--sec-rgb, 195,166,121),0.07));
-    border-color:var(--sec, var(--accent-gold-soft));
-    color:var(--sec, var(--accent-gold));
-    font-weight:600;
-  }
-  .btn-primary:hover{border-color:var(--sec, var(--accent-gold));color:#fff;}
-  .btn-ghost{background:transparent;border-color:transparent;color:var(--text-dim);padding:6px 8px;font-size:17px;line-height:1;}
-  .btn-ghost:hover{color:var(--accent-coral);}
-
-  ul.item-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
-  .item-row{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--bg-void-2);
-    border:1px solid var(--border-soft);
-    border-radius:8px;
-    padding:8px 11px;
-  }
-  .item-row.done{opacity:0.5;}
-  .item-row.done .item-text{text-decoration:line-through;}
-  .crystal-check{
-    flex:0 0 auto;width:16px;height:16px;border:1.5px solid var(--accent-gold-soft);background:transparent;
-    transform:rotate(45deg);cursor:pointer;padding:0;border-radius:2px;
-    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
-  }
-  .crystal-check.checked{background:var(--accent-aether);border-color:var(--accent-aether);box-shadow:0 0 10px 1px rgba(111,211,224,0.75);}
-  .item-text{font-size:15px;color:var(--text-parchment);word-break:break-word;outline:none;cursor:text;border-bottom:1px dotted transparent;}
-  .item-text:focus{border-bottom-color:var(--accent-gold-soft);}
-  .item-text:hover{border-bottom-color:var(--border-soft);}
-  .empty-state{text-align:center;padding:26px 12px;color:var(--text-dim);font-size:14px;border:1px dashed var(--border-soft);border-radius:10px;width:100%;}
-  .empty-state .glyph{font-size:20px;display:block;margin-bottom:6px;color:var(--accent-gold-soft);}
-
-  /* ---------- Goals ---------- */
-
-  /* ---------- Misc / notes ---------- */
-  textarea{width:100%;min-height:120px;resize:vertical;line-height:1.75;font-size:15.5px;}
-  .full-note{padding:20px 24px;border-top:1px solid var(--border-soft);}
-  .misc-note-label{font-size:13px;color:var(--text-dim);margin-bottom:8px;display:block;letter-spacing:0.05em;font-family:'Noto Serif TC',serif;font-weight:600;}
-
-  .image-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;}
-  .image-thumb{
-    position:relative;width:72px;height:72px;flex:0 0 auto;
-    border-radius:8px;overflow:hidden;border:1px solid var(--border-soft);
-    background:var(--bg-void-2);cursor:zoom-in;
-  }
-  .image-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-  .image-thumb .del-img{
-    position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;
-    background:rgba(0,0,0,0.65);color:var(--text-parchment);border:none;font-size:10px;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;padding:0;
-  }
-  .image-usage{margin-top:8px;font-size:12px;color:var(--text-dim);}
-  .image-usage.warn{color:var(--accent-coral);}
-  .image-add-btn{
-    width:72px;height:72px;flex:0 0 auto;border-radius:8px;
-    border:1px dashed var(--border-soft);background:var(--bg-void-2);
-    color:var(--text-dim);font-size:22px;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .image-add-btn:hover{color:var(--accent-gold);border-color:var(--accent-gold-soft);}
-
-  .lightbox{
-    position:fixed;inset:0;background:rgba(2,2,1,0.9);
-    display:none;align-items:center;justify-content:center;z-index:50;
-    padding:24px;cursor:zoom-out;
-  }
-  .lightbox.show{display:flex;}
-  .lightbox img{max-width:92vw;max-height:92vh;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,0.6);}
-
-  .field-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-  .sub-field-label{font-size:12.5px;color:var(--text-dim);}
-
-  footer.foot{text-align:center;margin-top:30px;font-size:12.5px;color:var(--text-dim);letter-spacing:0.05em;}
-
-  @media (max-width:520px){
-    .clock{display:none;}
-    h1{font-size:21px;}
-  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:'Noto Sans TC',sans-serif;font-size:14.5px;color:#eadfce;background:radial-gradient(ellipse 70% 320px at 50% 0,#c3a67920,transparent),#0b0809;-webkit-font-smoothing:antialiased}
+  .stage{max-width:860px;margin:0 auto;padding:26px 20px 40px}
+  h1,h2,.ring em{font-family:'Noto Serif TC',serif;font-style:normal}
+  .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .home-link{color:#a4917f;font-size:12.5px;text-decoration:none}.home-link:hover{color:#c3a679}
+  .top{text-align:center;margin:8px 0 26px}h1{font-size:28px;letter-spacing:.22em;text-indent:.22em;font-weight:600}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;background:linear-gradient(165deg,#1d1617,#130f10 70%);border-radius:18px;padding:18px 20px 14px;border:1px solid #c3a67924;box-shadow:inset 0 1px 0 #ffe8c012,0 14px 30px #0007}
+  header{display:flex;align-items:center;gap:13px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid;border-image:linear-gradient(90deg,#c3a67966,#c3a67911) 1}
+  .ttl{flex:1}h2{font-size:16px;letter-spacing:.12em;font-weight:600}header small{color:#a4917f;font-size:12px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .reset{display:block;color:#a4917f;font-size:12px;padding:2px 8px 2px 0}.reset:hover{color:#c3a679}
+  .tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#dcc193;background:linear-gradient(145deg,#c3a67933,#c3a6790a);border:1px solid #c3a67933}
+  .ring{position:relative;width:42px;height:42px}.ring svg{width:42px;height:42px;transform:rotate(-90deg);fill:none;stroke:#c3a67922;stroke-width:2.5}
+  .ring .p{stroke:#d9bd8c;stroke-linecap:round;transition:stroke-dasharray .3s}.ring em{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#dcc193}
+  ul{list-style:none}
+  .item-row{display:flex;align-items:center;gap:13px;min-height:44px;padding:6px 0}.item-row+.item-row{border-top:1px solid #ffffff0a}
+  .check{width:19px;height:19px;flex:0 0 auto;border-radius:50%;border:1px solid #8d7658;display:grid;place-items:center;position:relative}
+  .check::after{content:'';position:absolute;inset:-12px -6px}
+  .check .i{width:14px;height:14px;stroke-width:2.6}
+  .done .check{background:linear-gradient(145deg,#e2c795,#a98a59);border-color:transparent;color:#1a120c;box-shadow:0 0 10px #c3a67955}
+  .item-text{flex:1;min-width:0;word-break:break-word;outline:none;cursor:text;border-bottom:1px solid transparent}.item-text:focus{border-bottom-color:#c3a679}
+  .done .item-text{color:#8a7a6b;text-decoration:line-through}
+  .del{color:#6f6054;font-size:19px;font-weight:300;padding:4px 2px 4px 10px}.del:hover{color:#e0876a}
+  .empty-state{min-height:56px;display:flex;align-items:center;justify-content:center;color:#857667;font-size:13px;text-align:center}
+  .add-row{display:flex;align-items:center;margin-top:auto;border:1px solid #c3a67926;background:#0b080966;border-radius:11px}
+  .add-row:focus-within{border-color:#c3a67988}
+  .add-row input{flex:1;min-width:0;background:none;border:0;outline:none;color:#eadfce;font:inherit;font-size:16px;padding:8px 14px}
+  input::placeholder,textarea::placeholder{color:#857667}
+  .add-row button{color:#c3a679;font-size:18px;padding:6px 14px}
+  button:focus-visible,a:focus-visible{outline:2px solid #c3a679;outline-offset:2px}
+  .note{grid-column:1/-1}.note header{border:0;margin:0}
+  textarea{width:100%;min-height:110px;resize:vertical;border-radius:11px;background:#0b080988;border:1px solid #c3a6791c;padding:12px 14px;color:#eadfce;font:inherit;font-size:16px;line-height:1.75;outline:none;margin-bottom:12px}
+  textarea:focus{border-color:#c3a67988}
+  .image-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .image-add-btn{display:flex;align-items:center;gap:8px;color:#a4917f;font-size:12.5px;padding:6px 4px}.image-add-btn:hover{color:#c3a679}
+  .image-thumb{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid #c3a67933;cursor:zoom-in}
+  .image-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .del-img{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#000b;font-size:10px}
+  .image-usage{margin-top:8px;font-size:12px;color:#857667}.image-usage:empty{display:none}.image-usage.warn{color:#e0876a}
+  .lightbox{position:fixed;inset:0;background:rgba(2,2,1,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lightbox.show{display:flex}.lightbox img{max-width:92vw;max-height:92vh;border-radius:8px}
+  .foot{text-align:center;margin-top:18px;font-size:11.5px;color:#857667}
+  @media (max-width:600px){main{grid-template-columns:minmax(0,1fr)}.stage{padding:20px 16px 32px}}
 </style>
 </head>
 <body>
 <div class="stage">
-  <a href="index.html" class="home-link">← 回工具箱</a>
-  <header class="top">
-    <div class="crystal" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <polygon points="50,4 90,30 90,70 50,96 10,70 10,30" fill="none" stroke="#6fd3e0" stroke-width="3"/>
-        <polygon points="50,20 74,35 74,65 50,80 26,65 26,35" fill="rgba(111,211,224,0.15)" stroke="#c3a679" stroke-width="1.5"/>
-        <circle cx="50" cy="50" r="6" fill="#6fd3e0"/>
-      </svg>
-    </div>
-    <div class="title-block">
-      <h1>Aetheryte Ledger<span class="sub-cn">乙太紀錄簿</span></h1>
-    </div>
-    <div class="clock" id="clockBox">--:--:--</div>
-  </header>
-
-  <div class="sheet">
-
-    <!-- WEEKLY -->
-    <div class="section-row" id="panel-weekly" style="--sec:#d4b483; --sec-rgb:212,180,131;">
-      <div class="section-label">
-        <h2>每週任務</h2>
-        <button class="section-reset-btn" id="weeklyResetBtn">重置</button>
-      </div>
-      <div class="section-content">
-        <div class="add-row">
-          <input type="text" id="weeklyInput" maxlength="60">
-          <button class="btn-primary" id="weeklyAddBtn">新增</button>
-        </div>
-        <ul class="item-list" id="weeklyList"></ul>
-      </div>
-    </div>
-
-    <!-- DAILY -->
-    <div class="section-row" id="panel-daily" style="--sec:#c99f7a; --sec-rgb:201,159,122;">
-      <div class="section-label">
-        <h2>每日任務</h2>
-        <button class="section-reset-btn" id="dailyResetBtn">重置</button>
-      </div>
-      <div class="section-content">
-        <div class="add-row">
-          <input type="text" id="dailyInput" maxlength="60">
-          <button class="btn-primary" id="dailyAddBtn">新增</button>
-        </div>
-        <ul class="item-list" id="dailyList"></ul>
-      </div>
-    </div>
-
-    <!-- GOALS -->
-    <div class="section-row" id="panel-goals" style="--sec:#ab8a8f; --sec-rgb:171,138,143;">
-      <div class="section-label">
-        <h2>目標</h2>
-      </div>
-      <div class="section-content">
-        <div class="add-row">
-          <input type="text" id="goalTitleInput" maxlength="60">
-          <button class="btn-primary" id="goalAddBtn">新增</button>
-        </div>
-        <ul class="item-list" id="goalList"></ul>
-      </div>
-    </div>
-
-    <!-- MISC -->
-    <div class="section-row" id="panel-misc" style="--sec:#9689a0; --sec-rgb:150,137,160;">
-      <div class="section-label">
-        <h2>雜項</h2>
-      </div>
-      <div class="section-content">
-        <div class="add-row">
-          <input type="text" id="miscInput" maxlength="60">
-          <button class="btn-primary" id="miscAddBtn">新增</button>
-        </div>
-        <ul class="item-list" id="miscList"></ul>
-      </div>
-    </div>
-
-    <!-- FREE NOTES: spans full width, not confined to the label column -->
-    <div class="full-note">
-      <span class="misc-note-label">自由筆記（自動儲存）</span>
-      <textarea id="miscNotes"></textarea>
-      <div class="image-row" id="imageRow">
-        <button class="image-add-btn" id="imageAddBtn" aria-label="新增圖片" type="button">＋</button>
-      </div>
+  <a href="index.html" class="home-link">‹ 回工具箱</a>
+  <div class="top"><h1>乙太紀錄簿</h1></div>
+  <main>
+    <section class="card" id="panel-weekly">
+      <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="ttl"><h2>每週任務</h2><button class="reset" id="weeklyResetBtn" type="button">重置</button></div><div class="ring" id="weeklyRing"></div></header>
+      <ul class="item-list" id="weeklyList"></ul>
+      <div class="add-row"><input type="text" id="weeklyInput" maxlength="60" placeholder="新增項目" aria-label="新增每週任務"><button id="weeklyAddBtn" type="button" aria-label="新增">＋</button></div>
+    </section>
+    <section class="card" id="panel-daily">
+      <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600l1.4 1.400M17 17l1.400 1.400M18.4 5.600 17 7M7 17l-1.400 1.400"/></svg></span><div class="ttl"><h2>每日任務</h2><button class="reset" id="dailyResetBtn" type="button">重置</button></div><div class="ring" id="dailyRing"></div></header>
+      <ul class="item-list" id="dailyList"></ul>
+      <div class="add-row"><input type="text" id="dailyInput" maxlength="60" placeholder="新增項目" aria-label="新增每日任務"><button id="dailyAddBtn" type="button" aria-label="新增">＋</button></div>
+    </section>
+    <section class="card" id="panel-goals">
+      <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4 2.500 4H6"/></svg></span><div class="ttl"><h2>目標</h2></div><small id="goalsCount"></small></header>
+      <ul class="item-list" id="goalList"></ul>
+      <div class="add-row"><input type="text" id="goalTitleInput" maxlength="60" placeholder="新增項目" aria-label="新增目標"><button id="goalAddBtn" type="button" aria-label="新增">＋</button></div>
+    </section>
+    <section class="card" id="panel-misc">
+      <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6zM15 4v4h4M9 13h7M9 16h5"/></svg></span><div class="ttl"><h2>雜項</h2></div><small id="miscCount"></small></header>
+      <ul class="item-list" id="miscList"></ul>
+      <div class="add-row"><input type="text" id="miscInput" maxlength="60" placeholder="新增項目" aria-label="新增雜項"><button id="miscAddBtn" type="button" aria-label="新增">＋</button></div>
+    </section>
+    <section class="card note">
+      <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></span><div class="ttl"><h2>自由筆記</h2></div><small>自動儲存</small></header>
+      <textarea id="miscNotes" placeholder="寫點什麼…" aria-label="自由筆記"></textarea>
+      <div class="image-row" id="imageRow"><button class="image-add-btn" id="imageAddBtn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>加入圖片</button></div>
       <div class="image-usage" id="imageUsage"></div>
       <input type="file" id="imageFileInput" accept="image/*" multiple style="display:none;">
-    </div>
-
-  </div>
-
+    </section>
+  </main>
   <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt=""></div>
-
-  <footer class="foot"><span id="storageMode"></span><br><span id="saveStatus">尚未儲存</span></footer>
+  <footer class="foot" id="saveStatus" aria-live="polite"></footer>
 </div>
 
 <script>
@@ -415,7 +117,6 @@
 
   function defaultState(){
     return {
-      settings:{ dailyResetHour:23, weeklyResetHour:23, weeklyResetDay:2 },
       daily:{ periodStart:null, items:[] },
       weekly:{ periodStart:null, items:[] },
       goals:[],
@@ -433,7 +134,7 @@
       state = await migrateFromV1();
     }
     const d = defaultState();
-    if(!state.settings) state.settings = d.settings;
+    delete state.settings;
     if(!state.daily) state.daily = d.daily;
     if(!state.weekly) state.weekly = d.weekly;
     if(!state.goals) state.goals = [];
@@ -459,7 +160,7 @@
   async function save(){
     const ok = await storeSet(STORE_KEY, JSON.stringify(state));
     const statusEl = document.getElementById('saveStatus');
-    if(statusEl) statusEl.textContent = ok ? '已儲存 · ' + new Date().toLocaleTimeString('zh-TW',{hour12:false}) : '儲存失敗，請確認網路或儲存權限';
+    if(statusEl) statusEl.textContent = ok ? '' : '儲存失敗，請確認網路或儲存權限';
   }
 
   // ---------- formatting (no year anywhere) ----------
@@ -480,20 +181,36 @@
     return dt.toLocaleDateString('zh-TW',{month:'2-digit',day:'2-digit'});
   }
 
+  const CHECK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>';
+
+  // 每週／每日的完成進度圓環
+  function renderRing(id, items){
+    const total = items.length, done = items.filter(it=>it.done).length, c = 106.8;
+    const el = document.getElementById(id);
+    el.style.visibility = total ? 'visible' : 'hidden';
+    el.innerHTML = total ? `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/>${done ? `<circle class="p" cx="20" cy="20" r="17" stroke-dasharray="${c*done/total} ${c}"/>` : ''}</svg><em>${done}/${total}</em>` : '';
+  }
+  function renderCounts(){
+    renderRing('weeklyRing', state.weekly.items);
+    renderRing('dailyRing', state.daily.items);
+    document.getElementById('goalsCount').textContent = state.goals.length ? state.goals.length + ' 項' : '';
+    document.getElementById('miscCount').textContent = state.misc.items.length ? state.misc.items.length + ' 項' : '';
+  }
+
   // ---------- generic checklist renderer ----------
   function renderChecklist(listEl, items, emptyText, emptyGlyph){
     listEl.innerHTML = '';
     if(!items.length){
-      listEl.innerHTML = `<li class="empty-state"><span class="glyph">${emptyGlyph}</span>${emptyText}</li>`;
+      listEl.innerHTML = `<li class="empty-state">${emptyText}</li>`;
       return;
     }
     items.forEach(it=>{
       const li = document.createElement('li');
       li.className = 'item-row' + (it.done?' done':'');
       li.innerHTML = `
-        <button class="crystal-check ${it.done?'checked':''}" aria-label="切換完成"></button>
+        <button class="check" type="button" aria-label="切換完成" aria-pressed="${it.done}">${it.done?CHECK:''}</button>
         <span class="item-text" contenteditable="true" spellcheck="false"></span>
-        <button class="btn-ghost" aria-label="刪除">✕</button>
+        <button class="del" type="button" aria-label="刪除">×</button>
       `;
       const textEl = li.querySelector('.item-text');
       textEl.textContent = it.text;
@@ -505,10 +222,10 @@
         if(val){ it.text = val; textEl.textContent = val; scheduleSave(); }
         else{ textEl.textContent = it.text; }
       });
-      li.querySelector('.crystal-check').addEventListener('click', ()=>{
+      li.querySelector('.check').addEventListener('click', ()=>{
         it.done = !it.done; renderAll(); scheduleSave();
       });
-      li.querySelector('.btn-ghost').addEventListener('click', ()=>{
+      li.querySelector('.del').addEventListener('click', ()=>{
         items.splice(items.indexOf(it),1); renderAll(); scheduleSave();
       });
       listEl.appendChild(li);
@@ -535,11 +252,7 @@
     renderDaily();
     renderGoals();
     renderMisc();
-  }
-
-  function renderClock(){
-    const now = new Date();
-    document.getElementById('clockBox').innerHTML = `台灣時間<br><b>${now.toLocaleTimeString('zh-TW',{hour12:false})}</b>`;
+    renderCounts();
   }
 
   // ---------- input wiring ----------
@@ -666,19 +379,10 @@
 
   // ---------- init ----------
   async function init(){
-    document.getElementById('storageMode').textContent = hasCloudStorage
-      ? '資料儲存在你的 Claude 帳號中，換裝置登入也會同步。'
-      : '資料只存在這台裝置的瀏覽器裡，換裝置或清除瀏覽器資料就不會保留，建議定期到工具箱備份。';
     await load();
-    document.getElementById('saveStatus').textContent = '已載入 · ' + new Date().toLocaleTimeString('zh-TW',{hour12:false});
     document.getElementById('miscNotes').value = state.misc.notes || '';
-    renderWeekly();
-    renderDaily();
-    renderGoals();
-    renderMisc();
+    renderAll();
     renderImages();
-    renderClock();
-    setInterval(()=>{ renderClock(); }, 1000);
   }
   init();
 })();

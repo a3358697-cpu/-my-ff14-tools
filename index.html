@@ -160,27 +160,58 @@
   a.link-btn:hover{border-color:var(--accent-gold-soft);color:var(--accent-gold);transform:translateY(-1px);}
   a.link-btn .arrow{font-size:12px;color:var(--accent-gold-soft);}
   footer{text-align:center;margin-top:40px;font-size:11.5px;color:var(--text-dim);letter-spacing:0.05em;}
+
+  /* 簡約版面 */
+  h1{margin-bottom:24px;}
+  .stage{padding-bottom:20px;}
+  .categories{gap:16px;}
+  .category{gap:8px;}
+  .category-title{border:0;padding-bottom:6px;}
+  a.tool-card{padding:10px 12px;border-color:#332a24;border-radius:12px;}
+  .tool-name{margin:0;}
+  .tool-icon{border:0;background:rgba(195,166,121,.09);}
+  .ext{font-size:12px;opacity:.55;}
+  .tool-icon svg,.lg-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .links-panel,.backup-panel{margin-top:22px;padding-top:14px;border-color:#332a24;}
+  .lg{display:grid;grid-template-columns:28px 1fr;gap:8px;margin-top:10px;align-items:start;}
+  .lg-icon{color:var(--accent-gold);padding-top:8px;text-align:center;}
+  .links-row,.links-row + .links-row{margin:0;gap:8px;}
+  a.link-btn{font-size:13.5px;padding:6px 11px;border-color:#332a24;}
+  .backup-panel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;}
+  .backup-panel h2{margin:0;font-size:14px;}
+  .backup-btn{padding:7px 13px;font-size:13px;}
+  .backup-last,.backup-status{margin:0;}
+  .backup-status{min-height:0;color:var(--text-muted);}
+  footer{margin-top:20px;color:var(--text-muted);}
+  @media (max-width:520px){
+    .categories{gap:12px;}
+    .category{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .category-title{grid-column:1/-1;text-align:left;padding:0;}
+    a.tool-card{gap:9px;padding:9px;}
+    .tool-name{font-size:14px;}
+    a.link-btn{font-size:13px;padding:5px 9px;}
+    .lg{grid-template-columns:20px 1fr;}
+    .links-row,.links-row + .links-row{gap:6px;}
+    footer{display:none;}
+  }
 </style>
 </head>
 <body>
 <div class="stage">
   <h1>工具箱</h1>
-  <p class="sub">你的個人小工具入口</p>
   <div class="categories">
     <div class="category">
       <div class="category-title">日常個人</div>
       <a class="tool-card" href="ff14-tracker.html">
-        <div class="tool-icon">◆</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></div>
         <div>
           <div class="tool-name">乙太紀錄簿</div>
-          <p class="tool-desc">每週／每日任務、目標、雜項</p>
         </div>
       </a>
       <a class="tool-card" href="submarine.html">
-        <div class="tool-icon">⚓</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13c0 5 3 8 7 8s7-3 7-8M9 11h6"/></svg></div>
         <div>
           <div class="tool-name">潛水艇</div>
-          <p class="tool-desc">潛水艇時間、路線時間表、點位開圖樹</p>
         </div>
       </a>
     </div>
@@ -189,24 +220,21 @@
     <div class="category">
       <div class="category-title">夜酌</div>
       <a class="tool-card" href="salary-tracker.html">
-        <div class="tool-icon">￥</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></div>
         <div>
           <div class="tool-name">接待台帳</div>
-          <p class="tool-desc">招募文案、每日紀錄、自由筆記</p>
         </div>
       </a>
       <a class="tool-card" href="security-log.html">
-        <div class="tool-icon">✚</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
         <div>
           <div class="tool-name">保安紀錄</div>
-          <p class="tool-desc">流程、確認事項、人數金額、ID到訪次數</p>
         </div>
       </a>
       <a class="tool-card" href="night-macros.html">
-        <div class="tool-icon">✎</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></div>
         <div>
           <div class="tool-name">巨集/宏</div>
-          <p class="tool-desc">保安、接待固定宏，公關範本可自行編輯</p>
         </div>
       </a>
     </div>
@@ -214,31 +242,27 @@
     <div class="category">
       <div class="category-title">甜綿菓室</div>
       <a class="tool-card" href="sweet-pos.html">
-        <div class="tool-icon">☕</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10h1a3 3 0 010 6h-1M9 3v3M13 3v3"/></svg></div>
         <div>
           <div class="tool-name">點餐窗口</div>
-          <p class="tool-desc">點餐、結帳、當日合計上繳</p>
         </div>
       </a>
       <a class="tool-card" href="sweet-macros.html">
-        <div class="tool-icon">✎</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></div>
         <div>
           <div class="tool-name">巨集/宏</div>
-          <p class="tool-desc">接待招呼範本參考</p>
         </div>
       </a>
       <a class="tool-card" href="boardgames.html">
-        <div class="tool-icon">♣</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01"/></svg></div>
         <div>
           <div class="tool-name">桌遊</div>
-          <p class="tool-desc">各遊戲固定宏參考</p>
         </div>
       </a>
       <a class="tool-card" href="https://a3358697-cpu.github.io/cafe-werewolf/#host" target="_blank" rel="noopener noreferrer">
-        <div class="tool-icon">🐺</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 4h6l5-4-1 10-7 7-7-7zM9 12h.01M15 12h.01"/></svg></div>
         <div>
-          <div class="tool-name">狼人殺(主持用)</div>
-          <p class="tool-desc">外部主持工具 ↗</p>
+          <div class="tool-name">狼人殺(主持用) <span class="ext">↗</span></div>
         </div>
       </a>
     </div>
@@ -246,24 +270,21 @@
     <div class="category">
       <div class="category-title">貓尾草</div>
       <a class="tool-card" href="neko-salary-tracker.html">
-        <div class="tool-icon">￥</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></div>
         <div>
           <div class="tool-name">接待台帳</div>
-          <p class="tool-desc">客人購買、店員罐罐、營業結算</p>
         </div>
       </a>
       <a class="tool-card" href="neko-security-log.html">
-        <div class="tool-icon">✚</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
         <div>
           <div class="tool-name">保安紀錄</div>
-          <p class="tool-desc">流程、確認事項、人數金額、ID到訪次數</p>
         </div>
       </a>
       <a class="tool-card" href="neko-macros.html">
-        <div class="tool-icon">✎</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></div>
         <div>
           <div class="tool-name">巨集/宏</div>
-          <p class="tool-desc">內容僅供參考，之後陸續新增</p>
         </div>
       </a>
     </div>
@@ -271,54 +292,63 @@
     <div class="category">
       <div class="category-title">宵兔</div>
       <a class="tool-card" href="https://a3358697-cpu.github.io/xiaotu-warren/admin.html" target="_blank" rel="noopener noreferrer">
-        <div class="tool-icon">☾</div>
+        <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg></div>
         <div>
-          <div class="tool-name">預約後台</div>
-          <p class="tool-desc">外部後台 ↗</p>
+          <div class="tool-name">預約後台 <span class="ext">↗</span></div>
         </div>
       </a>
     </div>
   </div>
 
-  <div class="links-panel">
-    <h2>常用連結</h2>
-    <div class="links-row">
-      <a class="link-btn" href="https://5p.nbb.ffxiv.cn/#/workshop" target="_blank" rel="noopener noreferrer">潛水艇工坊 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://beherw.github.io/FFXIV_Market/" target="_blank" rel="noopener noreferrer">市場查詢 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://andycom12000.github.io/ff14-craft-helper/#/" target="_blank" rel="noopener noreferrer">製作工坊 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://isla-liu.github.io/ffxiv-best-craft-zhtw/#/welcome" target="_blank" rel="noopener noreferrer">生產巨集 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://cycleapple.github.io/xiv-tc-treasure-finder/" target="_blank" rel="noopener noreferrer">藏寶圖查詢 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://glamxiv.com/" target="_blank" rel="noopener noreferrer">幻化櫃 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://island.xivtc.com/" target="_blank" rel="noopener noreferrer">無人島工坊 <span class="arrow">↗</span></a>
+  <div class="links-panel" aria-label="常用連結">
+    <div class="lg">
+      <span class="lg-icon" title="遊戲工具" role="img" aria-label="遊戲工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a5 5 0 00-5 7l-6 6 3 3 6-6a5 5 0 007-5l-3 3-3-1-1-3z"/>\</svg></span>
+      <div class="links-row">
+      <a class="link-btn" href="https://5p.nbb.ffxiv.cn/#/workshop" target="_blank" rel="noopener noreferrer">潛水艇工坊</a>
+      <a class="link-btn" href="https://beherw.github.io/FFXIV_Market/" target="_blank" rel="noopener noreferrer">市場查詢</a>
+      <a class="link-btn" href="https://andycom12000.github.io/ff14-craft-helper/#/" target="_blank" rel="noopener noreferrer">製作工坊</a>
+      <a class="link-btn" href="https://isla-liu.github.io/ffxiv-best-craft-zhtw/#/welcome" target="_blank" rel="noopener noreferrer">生產巨集</a>
+      <a class="link-btn" href="https://cycleapple.github.io/xiv-tc-treasure-finder/" target="_blank" rel="noopener noreferrer">藏寶圖查詢</a>
+      <a class="link-btn" href="https://glamxiv.com/" target="_blank" rel="noopener noreferrer">幻化櫃</a>
+      <a class="link-btn" href="https://island.xivtc.com/" target="_blank" rel="noopener noreferrer">無人島工坊</a>
     </div>
-    <div class="links-row">
-      <a class="link-btn" href="https://sweet-cotton-cafeff14.vercel.app/" target="_blank" rel="noopener noreferrer">甜綿菓室 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://night-lounge.vercel.app/" target="_blank" rel="noopener noreferrer">夜酌 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://a3358697-cpu.github.io/neko-cafe/veilclub-lab-main/sites/cattail/" target="_blank" rel="noopener noreferrer">貓尾草 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://a3358697-cpu.github.io/xiaotu-warren/index.html" target="_blank" rel="noopener noreferrer">宵兔 <span class="arrow">↗</span></a>
     </div>
-    <div class="links-row">
-      <a class="link-btn" href="https://reurl.cc/main/tw" target="_blank" rel="noopener noreferrer">縮短網址 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://claude.com/" target="_blank" rel="noopener noreferrer">Claude <span class="arrow">↗</span></a>
+    <div class="lg">
+      <span class="lg-icon" title="店舖" role="img" aria-label="店舖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5zM10 20v-6h4v6"/>\</svg></span>
+      <div class="links-row">
+      <a class="link-btn" href="https://sweet-cotton-cafeff14.vercel.app/" target="_blank" rel="noopener noreferrer">甜綿菓室</a>
+      <a class="link-btn" href="https://night-lounge.vercel.app/" target="_blank" rel="noopener noreferrer">夜酌</a>
+      <a class="link-btn" href="https://a3358697-cpu.github.io/neko-cafe/veilclub-lab-main/sites/cattail/" target="_blank" rel="noopener noreferrer">貓尾草</a>
+      <a class="link-btn" href="https://a3358697-cpu.github.io/xiaotu-warren/index.html" target="_blank" rel="noopener noreferrer">宵兔</a>
     </div>
-    <div class="links-row">
-      <a class="link-btn" href="https://housing.hohoshshou.dpdns.org/" target="_blank" rel="noopener noreferrer">旅者營地 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://xiv-tc-rp-map.vercel.app/" target="_blank" rel="noopener noreferrer">光之街角 <span class="arrow">↗</span></a>
-      <a class="link-btn" href="https://lakeside-blooms-photo-society.replit.app/photostudio" target="_blank" rel="noopener noreferrer">畔湖花攝 <span class="arrow">↗</span></a>
+    </div>
+    <div class="lg">
+      <span class="lg-icon" title="常用" role="img" aria-label="常用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/>\</svg></span>
+      <div class="links-row">
+      <a class="link-btn" href="https://reurl.cc/main/tw" target="_blank" rel="noopener noreferrer">縮短網址</a>
+      <a class="link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+      <a class="link-btn" href="https://claude.com/" target="_blank" rel="noopener noreferrer">Claude</a>
+    </div>
+    </div>
+    <div class="lg">
+      <span class="lg-icon" title="社群" role="img" aria-label="社群"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/>\</svg></span>
+      <div class="links-row">
+      <a class="link-btn" href="https://housing.hohoshshou.dpdns.org/" target="_blank" rel="noopener noreferrer">旅者營地</a>
+      <a class="link-btn" href="https://xiv-tc-rp-map.vercel.app/" target="_blank" rel="noopener noreferrer">光之街角</a>
+      <a class="link-btn" href="https://lakeside-blooms-photo-society.replit.app/photostudio" target="_blank" rel="noopener noreferrer">畔湖花攝</a>
+    </div>
     </div>
   </div>
 
   <div class="backup-panel">
     <h2>備份與還原</h2>
-    <p>以防萬一，建議偶爾下載一份備份存起來。備份檔會包含以上所有工具目前的資料；還原時會蓋掉對應工具目前的內容，請小心操作。</p>
     <div class="backup-actions">
       <button class="backup-btn" id="downloadBackupBtn" type="button">下載備份</button>
       <button class="backup-btn" id="importBackupBtn" type="button">還原備份</button>
       <input type="file" id="importBackupFile" accept=".json" style="display:none;">
     </div>
     <div class="backup-last" id="backupLast"></div>
-    <div class="backup-status" id="backupStatus"></div>
+    <div class="backup-status" id="backupStatus" aria-live="polite"></div>
   </div>
 
   <footer>資料存在你目前使用的瀏覽器裡，換裝置或清除瀏覽器資料需另外處理。</footer>
@@ -449,9 +479,6 @@
     reader.readAsText(file);
   });
 
-  if(!hasCloudStorage){
-    statusEl.textContent = '目前是用瀏覽器本機儲存，建議定期下載備份以防資料遺失。';
-  }
   refreshBackupReminder();
 })();
 </script>
