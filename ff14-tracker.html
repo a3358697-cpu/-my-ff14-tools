@@ -53,12 +53,14 @@
   .lightbox.show{display:flex}.lightbox img{max-width:92vw;max-height:92vh;border-radius:8px}
   .foot{text-align:center;margin-top:18px;font-size:11.5px;color:#857667}
   @media (max-width:600px){main{grid-template-columns:minmax(0,1fr)}.stage{padding:20px 16px 32px}}
+.shop-emb{display:grid;place-items:center;width:46px;height:46px;margin:2px auto 0;border-radius:50%;border:1px solid #d9bd8c;color:#d9bd8c;box-shadow:0 0 0 4px #d9bd8c1a,0 0 22px #d9bd8c4d}.shop-emb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}h1{color:#eadfce}body{min-height:100vh}
 </style>
 </head>
 <body>
 <div class="stage">
   <a href="index.html" class="home-link">‹ 回工具箱</a>
-  <div class="top"><h1>乙太紀錄簿</h1></div>
+  <div class="top"><div class="shop-emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9zM12 8l3.500 4-3.500 4-3.500-4z"/></svg></div>
+<h1>乙太紀錄簿</h1></div>
   <main>
     <section class="card" id="panel-weekly">
       <header><span class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="ttl"><h2>每週任務</h2><button class="reset" id="weeklyResetBtn" type="button">重置</button></div><div class="ring" id="weeklyRing"></div></header>

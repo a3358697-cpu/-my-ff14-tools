@@ -45,14 +45,40 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
  footer{display:none}
 }
 @media(max-width:359px){.links-row{grid-template-columns:repeat(2,minmax(0,1fr))}a.tool-card{gap:7px}.tool-name{font-size:14px}}
+
+.category:nth-child(1){--c:#d9bd8c}.category:nth-child(2){--c:#a9a0e0}.category:nth-child(3){--c:#e3a1b6}.category:nth-child(4){--c:#a3c48f}.category:nth-child(5){--c:#8fbcd9}
+.stage{max-width:1140px;padding-top:40px}h1{margin-bottom:8px}
+.orn{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:30px}.orn i{width:90px;height:1px;background:linear-gradient(90deg,transparent,#c3a679)}.orn i:last-child{transform:scaleX(-1)}.orn b{width:7px;height:7px;transform:rotate(45deg);border:1px solid #c3a679}
+.categories{align-items:stretch}
+.category{padding:0 10px 10px;overflow:hidden;gap:0;justify-content:flex-start}
+.category-title{margin:0 -10px 8px;padding:16px 0 13px;font-size:17px;color:var(--c);background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--c) 30%,transparent),transparent 80%);border:0;border-bottom:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-image:none}
+.emb{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 9px;border-radius:50%;border:1px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 10%,transparent),0 0 22px color-mix(in srgb,var(--c) 30%,transparent);text-indent:0}
+.emb svg,.ic svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.emb svg{width:27px;height:27px;stroke-width:1.4}
+a.tool-card{min-height:52px;padding:8px}
+.tool-icon{color:var(--c);border-color:color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.links-panel{background:none;border:0;box-shadow:none;margin-top:26px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;row-gap:18px}
+.lg,.lg+.lg{display:block;border:0;padding:0 14px}.lg+.lg{border-left:1px solid #c3a67933}.lg-icon{display:none}
+.lg:first-child{flex-basis:100%;display:flex;justify-content:center;padding-bottom:16px;border-bottom:1px solid #c3a67922}.lg+.lg:nth-child(2){border-left:0}
+.links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 2px}
+a.link-btn{flex-direction:column;justify-content:flex-start;gap:7px;width:68px;min-height:0;border:0;background:none;padding:0;font-size:12.5px;color:#cbbda9;white-space:nowrap}
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--k,#d9bd8c) 40%,transparent);background:color-mix(in srgb,var(--k,#d9bd8c) 10%,transparent);color:var(--k,#d9bd8c)}.ic svg{width:21px;height:21px;stroke-width:1.5}a.link-btn:hover .ic{border-color:var(--k,#d9bd8c);background:color-mix(in srgb,var(--k,#d9bd8c) 22%,transparent)}
+.stage .backup-panel{background:none;border:0;box-shadow:none;justify-content:center;margin-top:20px;padding:0;gap:10px}
+.backup-panel h2{display:none}.backup-btn{font-size:13.5px;padding:6px 12px}.backup-last,.backup-status{flex-basis:100%;text-align:center}footer{margin-top:12px}
+@media(max-width:900px){.lg,.lg+.lg{flex-basis:100%;border-left:0;display:flex;justify-content:center;padding:0 0 16px;border-bottom:1px solid #c3a67922}.lg:last-child{border-bottom:0;padding-bottom:0}.links-row{width:100%}}
+@media(max-width:600px){
+ h1{margin-bottom:6px}.orn{margin-bottom:20px}
+ .category{padding:0 8px 8px}.category-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 -8px 6px;padding:11px 0}.emb{width:34px;height:34px;margin:0}.emb svg{width:19px;height:19px}
+ .links-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}a.link-btn{width:auto;font-size:12px;padding:0;min-height:0}
+}
 </style>
 </head>
 <body>
 <div class="stage">
   <h1>工具箱</h1>
+  <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
   <div class="categories">
     <div class="category">
-      <div class="category-title">日常個人</div>
+      <div class="category-title"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9zM12 8l3.500 4-3.500 4-3.500-4z"/></svg></span>日常個人</div>
       <a class="tool-card" href="ff14-tracker.html">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></div>
         <div>
@@ -69,7 +95,7 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
 
 
     <div class="category">
-      <div class="category-title">夜酌</div>
+      <div class="category-title"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg></span>夜酌</div>
       <a class="tool-card" href="salary-tracker.html">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></div>
         <div>
@@ -91,7 +117,7 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
     </div>
 
     <div class="category">
-      <div class="category-title">甜綿菓室</div>
+      <div class="category-title"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 11h1a3 3 0 010 6h-1M8 3c-1 2 1 2 0 4M12 3c-1 2 1 2 0 4"/></svg></span>甜綿菓室</div>
       <a class="tool-card" href="sweet-pos.html">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10h1a3 3 0 010 6h-1M9 3v3M13 3v3"/></svg></div>
         <div>
@@ -119,7 +145,7 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
     </div>
 
     <div class="category">
-      <div class="category-title">貓尾草</div>
+      <div class="category-title"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 4h6l5-4-1 10-7 7-7-7zM9 12h.01M15 12h.01M11 15h2"/></svg></span>貓尾草</div>
       <a class="tool-card" href="neko-salary-tracker.html">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg></div>
         <div>
@@ -141,7 +167,7 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
     </div>
 
     <div class="category">
-      <div class="category-title">宵兔</div>
+      <div class="category-title"><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11C6 8 6 2 8 2s3 5 3 8M15 11c3-3 3-9 1-9s-3 5-3 8M12 10c4 0 7 2.500 7 6s-3 5-7 5-7-1.500-7-5 3-6 7-6zM9 15h.01M15 15h.01"/></svg></span>宵兔</div>
       <a class="tool-card" href="https://a3358697-cpu.github.io/xiaotu-warren/admin.html" target="_blank" rel="noopener noreferrer">
         <div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg></div>
         <div>
@@ -155,38 +181,38 @@ footer{text-align:center;margin-top:24px;font-size:12px;color:#857667;letter-spa
     <div class="lg">
       <span class="lg-icon" title="遊戲工具" role="img" aria-label="遊戲工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a5 5 0 00-5 7l-6 6 3 3 6-6a5 5 0 007-5l-3 3-3-1-1-3z"/></svg></span>
       <div class="links-row">
-      <a class="link-btn" href="https://5p.nbb.ffxiv.cn/#/workshop" target="_blank" rel="noopener noreferrer">潛水艇工坊</a>
-      <a class="link-btn" href="https://beherw.github.io/FFXIV_Market/" target="_blank" rel="noopener noreferrer">市場查詢</a>
-      <a class="link-btn" href="https://andycom12000.github.io/ff14-craft-helper/#/" target="_blank" rel="noopener noreferrer">製作工坊</a>
-      <a class="link-btn" href="https://isla-liu.github.io/ffxiv-best-craft-zhtw/#/welcome" target="_blank" rel="noopener noreferrer">生產巨集</a>
-      <a class="link-btn" href="https://cycleapple.github.io/xiv-tc-treasure-finder/" target="_blank" rel="noopener noreferrer">藏寶圖查詢</a>
-      <a class="link-btn" href="https://glamxiv.com/" target="_blank" rel="noopener noreferrer">幻化櫃</a>
-      <a class="link-btn" href="https://island.xivtc.com/" target="_blank" rel="noopener noreferrer">無人島工坊</a>
+      <a class="link-btn" href="https://5p.nbb.ffxiv.cn/#/workshop" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 12c0-5 16-5 16 0s-16 5-16 0M12 5v4"/></svg></span>潛水艇工坊</a>
+      <a class="link-btn" href="https://beherw.github.io/FFXIV_Market/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>市場查詢</a>
+      <a class="link-btn" href="https://andycom12000.github.io/ff14-craft-helper/#/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 1-4-4zM12 9l-9 9 3 3 9-9"/></svg></span>製作工坊</a>
+      <a class="link-btn" href="https://isla-liu.github.io/ffxiv-best-craft-zhtw/#/welcome" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span>生產巨集</a>
+      <a class="link-btn" href="https://cycleapple.github.io/xiv-tc-treasure-finder/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span>藏寶圖查詢</a>
+      <a class="link-btn" href="https://glamxiv.com/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 112-2c0 1-2 2-2 3l9 8H3l9-8M3 16v2h18v-2"/></svg></span>幻化櫃</a>
+      <a class="link-btn" href="https://island.xivtc.com/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 10C9 6 5 6 3 8c3 0 6 0 9 2zM12 10c3-4 7-4 9-2-3 0-6 0-9 2zM6 21h12"/></svg></span>無人島工坊</a>
     </div>
     </div>
     <div class="lg">
       <span class="lg-icon" title="店舖" role="img" aria-label="店舖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5zM10 20v-6h4v6"/></svg></span>
       <div class="links-row">
-      <a class="link-btn" href="https://sweet-cotton-cafeff14.vercel.app/" target="_blank" rel="noopener noreferrer">甜綿菓室</a>
-      <a class="link-btn" href="https://night-lounge.vercel.app/" target="_blank" rel="noopener noreferrer">夜酌</a>
-      <a class="link-btn" href="https://a3358697-cpu.github.io/neko-cafe/veilclub-lab-main/sites/cattail/" target="_blank" rel="noopener noreferrer">貓尾草</a>
-      <a class="link-btn" href="https://a3358697-cpu.github.io/xiaotu-warren/index.html" target="_blank" rel="noopener noreferrer">宵兔</a>
+      <a class="link-btn" href="https://sweet-cotton-cafeff14.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="ic" style="--k:#e3a1b6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 11h1a3 3 0 010 6h-1M9 3v3M13 3v3"/></svg></span>甜綿菓室</a>
+      <a class="link-btn" href="https://night-lounge.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="ic" style="--k:#a9a0e0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg></span>夜酌</a>
+      <a class="link-btn" href="https://a3358697-cpu.github.io/neko-cafe/veilclub-lab-main/sites/cattail/" target="_blank" rel="noopener noreferrer"><span class="ic" style="--k:#a3c48f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l5 4h6l5-4-1 10-7 7-7-7zM9 12h.01M15 12h.01"/></svg></span>貓尾草</a>
+      <a class="link-btn" href="https://a3358697-cpu.github.io/xiaotu-warren/index.html" target="_blank" rel="noopener noreferrer"><span class="ic" style="--k:#8fbcd9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11C6 8 6 2 8 2s3 5 3 8M15 11c3-3 3-9 1-9s-3 5-3 8M12 10c4 0 7 2.500 7 6s-3 5-7 5-7-1.500-7-5 3-6 7-6z"/></svg></span>宵兔</a>
     </div>
     </div>
     <div class="lg">
       <span class="lg-icon" title="常用" role="img" aria-label="常用"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/></svg></span>
       <div class="links-row">
-      <a class="link-btn" href="https://reurl.cc/main/tw" target="_blank" rel="noopener noreferrer">縮短網址</a>
-      <a class="link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
-      <a class="link-btn" href="https://claude.com/" target="_blank" rel="noopener noreferrer">Claude</a>
+      <a class="link-btn" href="https://reurl.cc/main/tw" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 8l3-3a4 4 0 016 6l-3 3M15 16l-3 3a4 4 0 01-6-6l3-3"/></svg></span>縮短網址</a>
+      <a class="link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></span>ChatGPT</a>
+      <a class="link-btn" href="https://claude.com/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></span>Claude</a>
     </div>
     </div>
     <div class="lg">
       <span class="lg-icon" title="社群" role="img" aria-label="社群"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg></span>
       <div class="links-row">
-      <a class="link-btn" href="https://housing.hohoshshou.dpdns.org/" target="_blank" rel="noopener noreferrer">旅者營地</a>
-      <a class="link-btn" href="https://xiv-tc-rp-map.vercel.app/" target="_blank" rel="noopener noreferrer">光之街角</a>
-      <a class="link-btn" href="https://lakeside-blooms-photo-society.replit.app/photostudio" target="_blank" rel="noopener noreferrer">畔湖花攝</a>
+      <a class="link-btn" href="https://housing.hohoshshou.dpdns.org/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L12 4l9 16zM9 20l3-6 3 6"/></svg></span>旅者營地</a>
+      <a class="link-btn" href="https://xiv-tc-rp-map.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11zM12 8v4M10 10h4"/></svg></span>光之街角</a>
+      <a class="link-btn" href="https://lakeside-blooms-photo-society.replit.app/photostudio" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7z"/></svg></span>畔湖花攝</a>
     </div>
     </div>
   </div>
