@@ -749,8 +749,8 @@ function pushAtt(shop,date,list){
   try{
     const v=Object.assign({events:[],att:[]},JSON.parse(localStorage.getItem(K))||{});
     const manual=v.att.filter(r=>r.src!==shop&&r.shop===shop&&r.date===date&&hours[r.name]);
-    if(manual.length&&!confirm(`出勤表裡 ${date} 已有手動填的：${[...new Set(manual.map(r=>r.name))].join('、')}。\n仍要加入嗎？時數會加在一起。`)) return '';
-    v.att=v.att.filter(r=>!(r.src===shop&&r.date===date));
+    if(manual.length&&!confirm(`出勤表裡 ${date} 已有：${[...new Set(manual.map(r=>r.name))].join('、')}。\n會改成結算的時數，要繼續嗎？`)) return '';
+    v.att=v.att.filter(r=>!(r.shop===shop&&r.date===date&&(r.src===shop||hours[r.name])));
     Object.entries(hours).forEach(([name,h],i)=>v.att.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),shop,date,name,hours:h,src:shop}));
     localStorage.setItem(K,JSON.stringify(v));
     return `已記到出勤表：${date}，${Object.keys(hours).length} 人`;

@@ -87,14 +87,15 @@ select{background:#151011;border:1px solid #93b48033;border-radius:10px;padding:
 <datalist id="gl"></datalist>
 <script>
 const ITEMS={can:{n:"特級優質罐罐",p:30000,t:"can"},sym:{n:"貓咪交響樂",p:100000,t:"s"},spec:{n:"貓咪限定服務",p:300000,t:"s"},heal:{n:"喵喵療程",p:100000,t:"s",r:.8},shot:{n:"喵喵健康針",p:300000,t:"shot"},photo:{n:"留影喵念",p:300000,t:"photo"},party:{n:"吸貓派對",p:500000,t:"party"}};
-const ROSTER=["Winnie","一十木音也","米哈獅","西札伊","呼啊啊","長尾貓鯊","紅豆泥臭臭","破貓","累累","雪賢","晷藍","奧爾古斯塔斯","餘煙","醺柒","柴貓yuki","超大啾吉","Vinaz（維奈斯）","西瓜牛奶"];
+const ROSTER=["Winnie","一十木音也","米哈獅","西札伊","呼啊啊","長尾鯊貓","紅豆泥臭臭","破貓","累累","雪賢","晷藍","奧爾古斯塔斯","餘煙","醺柒","柴貓yuki","超大啾吉","Vinaz（維奈斯）","西瓜牛奶"];
 const KEY="cattail-payroll-v2";
+const fixNames=o=>{(o.staff||[]).forEach(s=>{if(s.pick==="長尾貓鯊")s.pick="長尾鯊貓"});return o};
 const fmt=n=>(n<0?"-":"")+Math.round(Math.abs(n)).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let uid=Date.now();const nid=()=>String(++uid);
 const fresh=()=>({date:new Date().toISOString().slice(0,10),guests:0,fee:50000,staff:[],sales:[],paid:{}});
 let S=fresh();
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+try{const r=localStorage.getItem(KEY);if(r)S=fixNames(Object.assign(fresh(),JSON.parse(r)))}catch(e){}
 S.staff.forEach(s=>{if(s.gh===undefined){if(s.role==="guard"){s.gh=s.hours;s.hours=0}else s.gh=0}});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false}catch(e){saveFailed=true}};
 const nm=s=>s.pick==="__other"?(s.other||"(其他)"):(s.pick||"(未選)");
@@ -196,7 +197,7 @@ const app=document.getElementById("app");
 const sale=el=>S.sales.find(x=>x.id===el.closest("[data-xid]")?.dataset.xid);
 app.addEventListener("change",e=>{
  const t=e.target,f=t.dataset.f;
- if(t.dataset.imp!==undefined){const file=t.files&&t.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!Array.isArray(o.staff)||!Array.isArray(o.sales))throw 0;if(confirm("匯入會覆蓋目前的紀錄,確定嗎?")){S=Object.assign(fresh(),o);S.staff.forEach(x=>{if(x.gh===undefined){x.gh=0}});save();render()}}catch(err){alert("這不是有效的備份檔")}};rd.readAsText(file);return}
+ if(t.dataset.imp!==undefined){const file=t.files&&t.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!Array.isArray(o.staff)||!Array.isArray(o.sales))throw 0;if(confirm("匯入會覆蓋目前的紀錄,確定嗎?")){S=fixNames(Object.assign(fresh(),o));S.staff.forEach(x=>{if(x.gh===undefined){x.gh=0}});save();render()}}catch(err){alert("這不是有效的備份檔")}};rd.readAsText(file);return}
  if(t.dataset.paid!==undefined){S.paid[t.dataset.paid]=t.checked}
  else if(t.dataset.k){const k=t.dataset.k;S[k]=k==="date"?t.value:Math.max(0,+t.value||0)}
  else if(t.dataset.add){const x=sale(t);if(t.value&&!x.list.includes(t.value)&&!((x.item==="photo"||x.item==="shot")&&t.value===x.who))x.list.push(t.value)}
@@ -377,8 +378,8 @@ function pushAtt(shop,date,list){
   try{
     const v=Object.assign({events:[],att:[]},JSON.parse(localStorage.getItem(K))||{});
     const manual=v.att.filter(r=>r.src!==shop&&r.shop===shop&&r.date===date&&hours[r.name]);
-    if(manual.length&&!confirm(`出勤表裡 ${date} 已有手動填的：${[...new Set(manual.map(r=>r.name))].join('、')}。\n仍要加入嗎？時數會加在一起。`)) return '';
-    v.att=v.att.filter(r=>!(r.src===shop&&r.date===date));
+    if(manual.length&&!confirm(`出勤表裡 ${date} 已有：${[...new Set(manual.map(r=>r.name))].join('、')}。\n會改成結算的時數，要繼續嗎？`)) return '';
+    v.att=v.att.filter(r=>!(r.shop===shop&&r.date===date&&(r.src===shop||hours[r.name])));
     Object.entries(hours).forEach(([name,h],i)=>v.att.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),shop,date,name,hours:h,src:shop}));
     localStorage.setItem(K,JSON.stringify(v));
     return `已記到出勤表：${date}，${Object.keys(hours).length} 人`;
