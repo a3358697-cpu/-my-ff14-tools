@@ -56,7 +56,7 @@ dialog h3{font-size:16px;letter-spacing:.08em}dialog p{color:#a4917f;font-size:1
 <div class="tabs" role="tablist"><button type="button" role="tab" data-group="main" data-i="0" aria-selected="true">返航時間</button><button type="button" role="tab" data-group="main" data-i="1" aria-selected="false">路線時間表</button><button type="button" role="tab" data-group="main" data-i="2" aria-selected="false">開圖樹</button></div>
 <div data-pane="main" data-i="0"><div class="chars" id="charList"></div>
 <div class="addc"><input type="color" id="charColorInput" value="#6fd3e0" aria-label="角色顏色"><input type="text" id="charNameInput" maxlength="30" placeholder="新增角色" aria-label="角色名稱"><button type="button" id="charAddBtn" aria-label="新增角色">＋</button></div>
-<div id="saveStatus" aria-live="polite"></div></div><div data-pane="main" data-i="1" hidden><div class="sub" role="tablist"><button type="button" role="tab" data-group="table" data-i="0" aria-selected="true">50–85 半日收</button><button type="button" role="tab" data-group="table" data-i="1" aria-selected="false">50–85 整日收</button><button type="button" role="tab" data-group="table" data-i="2" aria-selected="false">1–50 半日收</button><button type="button" role="tab" data-group="table" data-i="3" aria-selected="false">1–50 整日收</button></div><div data-pane="table" data-i="0"><section class="card"><div class="scroll"><table id="tbl-50-85-half">
+<div id="saveStatus" aria-live="polite"></div></div><div data-pane="main" data-i="1" hidden><div class="sub" role="tablist"><button type="button" role="tab" data-group="table" data-i="1" aria-selected="true">50–85 整日收</button><button type="button" role="tab" data-group="table" data-i="0" aria-selected="false">50–85 半日收</button><button type="button" role="tab" data-group="table" data-i="3" aria-selected="false">1–50 整日收</button><button type="button" role="tab" data-group="table" data-i="2" aria-selected="false">1–50 半日收</button></div><div data-pane="table" data-i="0" hidden><section class="card"><div class="scroll"><table id="tbl-50-85-half">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>50</td><td>1121</td><td class="route">AB</td><td class="mono">0:23:48</td><td>一天</td></tr>
@@ -95,7 +95,7 @@ dialog h3{font-size:16px;letter-spacing:.08em}dialog p{color:#a4917f;font-size:1
         <tr><td>83</td><td>1121</td><td class="route">DIJH</td><td class="mono">1:11:53</td><td>一天半</td></tr>
         <tr><td>84</td><td>1121</td><td class="route">OIJHL</td><td class="mono">1:20:42</td><td>兩天</td></tr>
       </tbody>
-    </table></div></section></div><div data-pane="table" data-i="1" hidden><section class="card"><div class="scroll"><table id="tbl-50-85-full">
+    </table></div></section></div><div data-pane="table" data-i="1"><section class="card"><div class="scroll"><table id="tbl-50-85-full">
       <thead><tr><th>等級段</th><th>配置</th><th>航線</th><th>時間</th><th>收艇間隔</th></tr></thead>
       <tbody>
         <tr><td>50</td><td>1121</td><td class="route">AB</td><td class="mono">0:23:48</td><td>一天</td></tr>
