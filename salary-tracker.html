@@ -741,6 +741,30 @@ document.querySelectorAll('[role=tab]').forEach(tab=>tab.addEventListener('click
   document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected', t === tab));
   document.querySelectorAll('[data-pane]').forEach(p=>p.hidden = p.dataset.pane !== tab.dataset.i);
 }));
+
+function pushAtt(shop,date,list){
+  const K='ff14-schedule:state-v1';
+  const hours={};list.forEach(([n,h])=>{n=(n||'').trim();if(n&&h>0)hours[n]=(hours[n]||0)+h});
+  if(!date||!Object.keys(hours).length) return '沒有可以記的時數（要有名字和工時）';
+  try{
+    const v=Object.assign({events:[],att:[]},JSON.parse(localStorage.getItem(K))||{});
+    const manual=v.att.filter(r=>r.src!==shop&&r.shop===shop&&r.date===date&&hours[r.name]);
+    if(manual.length&&!confirm(`出勤表裡 ${date} 已有手動填的：${[...new Set(manual.map(r=>r.name))].join('、')}。\n仍要加入嗎？時數會加在一起。`)) return '';
+    v.att=v.att.filter(r=>!(r.src===shop&&r.date===date));
+    Object.entries(hours).forEach(([name,h],i)=>v.att.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),shop,date,name,hours:h,src:shop}));
+    localStorage.setItem(K,JSON.stringify(v));
+    return `已記到出勤表：${date}，${Object.keys(hours).length} 人`;
+  }catch(e){ return '寫入失敗，請改到出勤表手動填'; }
+}
+
+(()=>{
+  const box=document.createElement('div'); box.style.cssText='text-align:center;margin:14px 0';
+  box.innerHTML='<button type="button" class="btn" id="logAtt">記到出勤表</button><p class="muted" id="logMsg" style="margin-top:8px" aria-live="polite"></p>';
+  document.querySelector('[data-pane="1"]').appendChild(box);
+  document.getElementById('logAtt').addEventListener('click',()=>{
+    document.getElementById('logMsg').textContent=pushAtt('night',state.date,state.entries.map(e=>[e.name,Number(e.hours)||0]));
+  });
+})();
 </script>
 </body>
 </html>

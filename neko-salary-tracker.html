@@ -182,7 +182,7 @@ function render(){
   ${line("入場費",fmt(c.entrance))}${line("罐罐（收入－店員實拿）",fmt(c.storeCan))}${line("服務店家分成",fmt(c.svcStore))}${line("店家總收入",fmt(c.storeInc))}${line("扣底薪","-"+fmt(c.baseTot))}${line("當晚總營收",fmt(c.totalRev),"strong")}
   <p class="muted">對帳：總營收－店員應發－淨利 = <b class="${c.diff?"neg":""}">${fmt(c.diff)}</b>（應為 0）${c.missing?`・<span class="neg">有 ${c.missing} 筆服務還沒選貓咪</span>`:""}</p></section>
  <section class="card"><h2>發薪</h2>${rows?rows+line("底薪合計",fmt(c.baseTot))+line("罐罐合計",fmt(c.canPay))+line("應發合計",fmt(c.payTot),"strong")+`<p class="muted status">${paidN===S.staff.length?"<b>全部發完了</b>":`已發 ${paidN}/${S.staff.length} 位・還沒發 <b>${fmt(unpaid)}</b> Gil`}</p>`:'<div class="empty">還沒有店員紀錄</div>'}</section>
- <section class="card"><h2>匯出與備份</h2><div class="btns"><button type="button" class="btn gold" data-act="copy">複製結算文字</button><button type="button" class="btn" data-act="img" data-kind="settle" data-mode="dl">匯出結算圖片</button><button type="button" class="btn" data-act="img" data-kind="settle" data-mode="cp">複製結算圖片</button><button type="button" class="btn" data-act="export">匯出備份</button><label class="btn">匯入備份<input type="file" accept="application/json" data-imp="1" hidden></label></div><p class="muted" id="msg"></p><button type="button" class="reset" data-act="reset">清空本晚（保留店員名單）</button></section>`;
+ <section class="card"><h2>匯出與備份</h2><div class="btns"><button type="button" class="btn gold" data-act="copy">複製結算文字</button><button type="button" class="btn" data-act="log">記到出勤表</button><button type="button" class="btn" data-act="img" data-kind="settle" data-mode="dl">匯出結算圖片</button><button type="button" class="btn" data-act="img" data-kind="settle" data-mode="cp">複製結算圖片</button><button type="button" class="btn" data-act="export">匯出備份</button><label class="btn">匯入備份<input type="file" accept="application/json" data-imp="1" hidden></label></div><p class="muted" id="msg"></p><button type="button" class="reset" data-act="reset">清空本晚（保留店員名單）</button></section>`;
 
  document.getElementById("app").innerHTML=`<div class="date"><input type="date" data-k="date" value="${S.date}" aria-label="日期"></div>
  <div class="tabs" role="tablist">${TABS.map((n,i)=>`<button type="button" role="tab" data-tab="${i}">${n}</button>`).join("")}</div>
@@ -221,6 +221,7 @@ app.addEventListener("click",e=>{
  else if(a==="export"){const blob=new Blob([JSON.stringify(S)],{type:"application/json"});const u=document.createElement("a");u.href=URL.createObjectURL(blob);u.download="貓尾草-結算備份-"+S.date+".json";document.body.appendChild(u);u.click();u.remove();setTimeout(()=>URL.revokeObjectURL(u.href),2000);return}
  else if(a==="reset"){if(confirm("要清空本晚的入場、購買與罐罐紀錄嗎?店員名單與工時會保留。")){S={...fresh(),staff:S.staff.map(s=>({...s,cans:0}))}}}
  else if(a==="img"){exportImg(b);return}
+ else if(a==="log"){document.getElementById("msg").textContent=pushAtt("neko",S.date,S.staff.filter(s=>s.pick&&(s.pick!=="__other"||s.other)).map(s=>[nm(s),(+s.hours||0)+(+s.gh||0)]));return}
  else if(a==="copy"){const c=calc();
   const txt=`貓尾草結算 ${S.date}\n`+S.staff.map(s=>`${nm(s)}:${fmt(c.P[s.id].total)}${S.paid[s.id]?"(已發)":""}(底薪 ${fmt(c.P[s.id].base)}+罐罐 ${fmt(c.P[s.id].can)}+服務 ${fmt(c.P[s.id].total-c.P[s.id].base-c.P[s.id].can)})`).join("\n")+`\n總營收 ${fmt(c.totalRev)}|淨利 ${fmt(c.net)}|店家 ${fmt(c.net*.2)}|股東 ${fmt(c.net*.8)}`;
   const done=m=>{const el=document.getElementById("msg");if(el)el.textContent=m};
@@ -368,6 +369,21 @@ function exportImg(b){
  else{try{navigator.clipboard.write([new ClipboardItem({"image/png":new Promise((res,rej)=>cv.toBlob(bl=>bl?res(bl):rej(),"image/png"))})]).then(()=>say("已複製圖片,可直接貼到 Discord。"),()=>say("無法複製,請改用下載。"))}catch(e){say("這個瀏覽器不支援複製圖片,請改用下載。")}}}
 
 render();
+
+function pushAtt(shop,date,list){
+  const K='ff14-schedule:state-v1';
+  const hours={};list.forEach(([n,h])=>{n=(n||'').trim();if(n&&h>0)hours[n]=(hours[n]||0)+h});
+  if(!date||!Object.keys(hours).length) return '沒有可以記的時數（要有名字和工時）';
+  try{
+    const v=Object.assign({events:[],att:[]},JSON.parse(localStorage.getItem(K))||{});
+    const manual=v.att.filter(r=>r.src!==shop&&r.shop===shop&&r.date===date&&hours[r.name]);
+    if(manual.length&&!confirm(`出勤表裡 ${date} 已有手動填的：${[...new Set(manual.map(r=>r.name))].join('、')}。\n仍要加入嗎？時數會加在一起。`)) return '';
+    v.att=v.att.filter(r=>!(r.src===shop&&r.date===date));
+    Object.entries(hours).forEach(([name,h],i)=>v.att.push({id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),shop,date,name,hours:h,src:shop}));
+    localStorage.setItem(K,JSON.stringify(v));
+    return `已記到出勤表：${date}，${Object.keys(hours).length} 人`;
+  }catch(e){ return '寫入失敗，請改到出勤表手動填'; }
+}
 </script>
 </body>
 </html>
