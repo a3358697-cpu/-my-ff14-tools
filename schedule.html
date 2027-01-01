@@ -50,6 +50,13 @@ dialog h3{font:600 16px 'Noto Serif TC',serif;margin-bottom:12px}.fields{display
 .del{color:#e0876a;font-size:13px;padding:8px}.rec{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rec span{flex:1;color:var(--c)}.rec .step{margin:0}
 #msg{display:block;text-align:center;color:#e0876a;font-size:13px}[hidden]{display:none!important}
 @media(max-width:700px){.card{padding:14px 10px}table{font-size:12.5px}.cell{min-height:54px;padding:3px}.cell i{font-size:0;height:5px;padding:0;background:var(--c)}}
+/* 放大字級 */
+.wrap{max-width:1040px}.back{font-size:15px}.tabs button{font-size:17px}.nav h2{font-size:20px}.sq{min-width:40px;height:40px;font-size:16px}
+.month>span{font-size:15px}.cell{min-height:104px;padding:6px}.cell em{font-size:16px}.cell i{font-size:15px;line-height:1.7;padding:0 6px}.legend{font-size:15px}
+.dayhead h3,.card>h3{font-size:19px}.line{font-size:15.5px}.ev{padding:11px 14px;font-size:18px}.ev b{font-size:15px}.ev small{font-size:16px;margin-top:3px}.none{font-size:15px}
+label,.whohead,.link{font-size:14.5px}label>input,label>select,label>textarea{font-size:17px}.chip{font-size:16px}.chip small{font-size:13px}.gold{font-size:16.5px}
+table{font-size:16px}th{font-size:14px}.tot{font-size:16.5px}.empty{font-size:15px}.del{font-size:15px}dialog h3{font-size:19px}
+@media(max-width:700px){.cell{min-height:56px;padding:3px}.cell em{font-size:15px}.cell i{font-size:0;height:6px;padding:0}table{font-size:14.5px}th{font-size:13px}.ev{font-size:17px}.month>span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -73,7 +80,7 @@ dialog h3{font:600 16px 'Noto Serif TC',serif;margin-bottom:12px}.fields{display
 <dialog id="evDlg"><h3 id="evTitle"></h3><form class="fields" id="evForm">
 <label>標題<input id="ev_title" maxlength="60" required></label>
 <label>分類<select id="ev_cat"></select></label>
-<div class="two"><label>日期<input type="date" id="ev_date" required></label><label>時間（可不填）<input type="time" id="ev_time"></label></div>
+<div class="two"><label>日期<input type="date" id="ev_date" required></label><label>時間（可不填）<input type="text" id="ev_time" maxlength="8" autocomplete="off" placeholder="例如 2000"></label></div>
 <label>備註<textarea id="ev_note" rows="2" maxlength="300"></textarea></label>
 <div class="acts"><button type="submit" class="gold">儲存</button><button type="button" class="line" data-close>取消</button><button type="button" class="del" id="evDel">刪除</button></div>
 </form></dialog>
@@ -167,6 +174,15 @@ function render(){
 
 // ── 行事曆 ──
 let current=null;
+// 打 20、930、2000、20:00 都可以
+function normTime(v){
+  const x=v.normalize('NFKC').replace(/\s/g,'').replace(/[點时時.]/,':').replace(/分$/,'');
+  if(!x) return '';
+  const m=x.match(/^(\d{1,2}):?$/)||x.match(/^(\d{1,2}):(\d{2})$/)||x.match(/^(\d{1,2})(\d{2})$/);
+  if(!m) return null;
+  const h=+m[1],n=+(m[2]||0);
+  return h<24&&n<60?pad(h)+':'+pad(n):null;
+}
 function openEvent(id){
   current=S.events.find(e=>e.id===id)||null;
   const e=current||{cat:'shop',date:cursor,time:'',title:'',note:''};
@@ -179,6 +195,9 @@ $('newEv').onclick=()=>openEvent(null);
 $('evForm').addEventListener('submit',ev=>{
   ev.preventDefault();const o={};for(const k of ['title','cat','date','time','note'])o[k]=$('ev_'+k).value.trim();
   if(!o.title||!o.date)return;
+  const t=normTime(o.time);
+  if(t===null){alert('時間看不懂，請打像 20:00 或 2000');$('ev_time').focus();return}
+  o.time=t;
   current?Object.assign(current,o):S.events.push({id:uid(),...o});
   cursor=o.date;$('evDlg').close();save();render();
 });
