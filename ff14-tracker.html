@@ -423,7 +423,7 @@ dialog h3{font:600 19px 'Noto Serif TC',serif;margin-bottom:12px}.fields{display
 <dialog id="evDlg"><h3 id="evTitle"></h3><form class="fields" id="evForm">
 <label>標題<input id="ev_title" maxlength="60" required></label>
 <label>分類<select id="ev_cat"></select></label>
-<div class="two"><label>日期<input type="date" id="ev_date" required></label><label>時間（可不填）<input type="text" id="ev_time" maxlength="8" autocomplete="off" placeholder="例如 2000"></label></div>
+<div class="two"><label>日期<input type="date" id="ev_date" required></label><label>時間（可不填）<input type="text" id="ev_time" maxlength="24" autocomplete="off" placeholder="例如 20~22"></label></div>
 <label>備註<textarea id="ev_note" rows="2" maxlength="300"></textarea></label>
 <div class="acts"><button type="submit" class="gold">儲存</button><button type="button" class="line" data-close>取消</button><button type="button" class="evdel" id="evDel">刪除</button></div>
 </form></dialog>
@@ -467,9 +467,16 @@ function renderCal(){
 function render(){$('range').textContent=`${cursor.slice(0,4)} 年 ${+cursor.slice(5,7)} 月`;renderCal()}
 // ── 行事曆 ──
 let current=null;
-// 打 20、930、2000、20:00 都可以
+// 一格就能打時段：20~22、2000~2230；只打一個時間也可以
 function normTime(v){
-  const x=v.normalize('NFKC').replace(/\s/g,'').replace(/[點时時.]/,':').replace(/分$/,'');
+  const parts=v.normalize('NFKC').replace(/\s/g,'').split(/[~〜\-–—到至]/);
+  if(parts.length===1) return oneTime(parts[0]);
+  if(parts.length!==2) return null;
+  const a=oneTime(parts[0]),b=oneTime(parts[1]);
+  return a&&b?a+'~'+b:null;
+}
+function oneTime(v){
+  const x=v.replace(/[點时時.]/,':').replace(/分$/,'');
   if(!x) return '';
   const m=x.match(/^(\d{1,2}):?$/)||x.match(/^(\d{1,2}):(\d{2})$/)||x.match(/^(\d{1,2})(\d{2})$/);
   if(!m) return null;
@@ -489,7 +496,7 @@ $('evForm').addEventListener('submit',ev=>{
   ev.preventDefault();const o={};for(const k of ['title','cat','date','time','note'])o[k]=$('ev_'+k).value.trim();
   if(!o.title||!o.date)return;
   const t=normTime(o.time);
-  if(t===null){alert('時間看不懂，請打像 20:00 或 2000');$('ev_time').focus();return}
+  if(t===null){alert('時間看不懂，請打像 20~22 或 2000~2230');$('ev_time').focus();return}
   o.time=t;
   current?Object.assign(current,o):events.push({id:uid(),...o});
   cursor=o.date;$('evDlg').close();save();render();
