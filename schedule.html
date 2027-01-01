@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>行事曆與出勤</title>
+<title>出勤時數</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,12 +63,9 @@ table{font-size:16px}th{font-size:14px}.tot{font-size:16.5px}.empty{font-size:15
 <div class="wrap">
 <a class="back" href="index.html">‹ 回工具箱</a>
 <div class="shop-emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9zM12 8l3.5 4-3.5 4-3.5-4z"/></svg></div>
-<h1>行事曆與出勤</h1>
-<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="0">行事曆</button><button type="button" role="tab" data-tab="1">出勤時數</button></div>
+<h1>出勤時數</h1>
 <div class="nav"><button type="button" class="sq" data-move="-1" aria-label="上一個">‹</button><h2 id="range"></h2><button type="button" class="sq" data-move="1" aria-label="下一個">›</button><button type="button" class="sq" data-move="0">今天</button></div>
-<div data-pane="0"><section class="card"><div class="month" id="month"></div><div class="legend" id="legend"></div></section>
-<section class="card"><div class="dayhead"><h3 id="dayTitle"></h3><button type="button" class="line" id="newEv">＋ 新增</button></div><div id="dayList"></div></section></div>
-<div data-pane="1">
+<div>
 <section class="card">
 <div class="form"><label>店舖<select id="a_shop"></select></label><label>日期<input type="date" id="a_date"></label></div>
 <div class="who"><div class="whohead"><span>名字（可多選）</span><button type="button" class="link" id="editNames">編輯名單</button></div><div class="chips" id="names"></div><div id="nameTool"></div></div>
@@ -77,18 +74,10 @@ table{font-size:16px}th{font-size:14px}.tot{font-size:16.5px}.empty{font-size:15
 <div id="attBody"></div><div class="acts"><button type="button" class="line" id="copyAtt">複製本週出勤</button></div></div>
 <span id="msg" aria-live="polite"></span>
 </div>
-<dialog id="evDlg"><h3 id="evTitle"></h3><form class="fields" id="evForm">
-<label>標題<input id="ev_title" maxlength="60" required></label>
-<label>分類<select id="ev_cat"></select></label>
-<div class="two"><label>日期<input type="date" id="ev_date" required></label><label>時間（可不填）<input type="text" id="ev_time" maxlength="8" autocomplete="off" placeholder="例如 2000"></label></div>
-<label>備註<textarea id="ev_note" rows="2" maxlength="300"></textarea></label>
-<div class="acts"><button type="submit" class="gold">儲存</button><button type="button" class="line" data-close>取消</button><button type="button" class="del" id="evDel">刪除</button></div>
-</form></dialog>
 <dialog id="cellDlg"><h3 id="cellTitle"></h3><div id="cellList"></div><div class="acts"><button type="button" class="line" data-close>完成</button></div></dialog>
 <script>
 const KEY='ff14-schedule:state-v1';
 const SHOPS={night:['夜酌','#a9a0e0'],sweet:['甜綿菓室','#e3a1b6'],neko:['貓尾草','#a3c48f']};
-const CATS={shop:['店務','#d9bd8c'],todo:['處理事項','#8fbcd9'],book:['預約','#e0957a']};
 const DEFAULTS={
   sweet:['Awawa','Gabe','夏末微涼','紅豆泥臭臭','呼啊啊','長尾鯊貓','梅山司正','馥瑪','晷藍','五美兔'],
   neko:['Winnie','一十木音也','米哈獅','西札伊','呼啊啊','長尾鯊貓','紅豆泥臭臭','破貓','累累','雪賢','晷藍','奧爾古斯塔斯','餘煙','醺柒','柴貓yuki','超大啾吉','Vinaz（維奈斯）','西瓜牛奶'],
@@ -106,37 +95,22 @@ const add=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const wd=s=>(day(s).getDay()+6)%7;
 const md=s=>`${+s.slice(5,7)}/${+s.slice(8)}`;
 const today=()=>iso(new Date());
-let S={events:[],att:[],roster:{}};
+let S={att:[],roster:{}};
+function read(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function load(){
-  try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign({events:[],att:[],roster:{}},v)}catch(e){}
-  S.roster=S.roster||{};
-  // 試用版的班表資料轉成一般行事曆事項
-  S.events=S.events.map(e=>e.cat?e:{id:e.id,cat:'shop',date:e.date,time:e.start||'',title:[SHOPS[e.shop]?.[0],e.title].filter(Boolean).join(' ')||'店務',note:[e.staff,e.note].filter(Boolean).join('　')});
+  const v=read();S={att:v.att||[],roster:v.roster||{}};
   S.att.forEach(r=>{if(r.name==='長尾貓鯊')r.name='長尾鯊貓'});
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('msg').textContent=''}catch(e){$('msg').textContent='儲存失敗，關閉頁面後資料可能不會保留'}}
+// 行事曆存在同一筆資料裡，這裡只更新出勤的部分
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.assign({events:[]},read(),S)));$('msg').textContent=''}catch(e){$('msg').textContent='儲存失敗，關閉頁面後資料可能不會保留'}}
 function nightRoster(){
   try{const r=JSON.parse(localStorage.getItem('rp-payroll:state-v2')).employeeRoster;const k=Object.keys(r);if(k.length)return k}catch(e){}
   return DEFAULTS.night;
 }
 const roster=shop=>shop==='night'?nightRoster():(S.roster[shop]||DEFAULTS[shop]);
 
-let tab=0,cursor=today(),picked=new Set(),editing=false;
+let cursor=today(),picked=new Set(),editing=false;
 const monday=()=>add(cursor,-wd(cursor));
-const eventsOn=d=>S.events.filter(e=>e.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-
-function renderCal(){
-  const first=cursor.slice(0,8)+'01',start=add(first,-wd(first));
-  let h=[...WD].map(w=>`<span>${w}</span>`).join('');
-  for(let i=0;i<42;i++){
-    const d=add(start,i);if(i>=28&&i%7===0&&d.slice(0,7)!==cursor.slice(0,7))break;
-    const list=eventsOn(d);
-    h+=`<button type="button" class="cell${d.slice(0,7)!==cursor.slice(0,7)?' dim':''}${d===today()?' today':''}" data-day="${d}" aria-pressed="${d===cursor}" aria-label="${md(d)}，${list.length} 件"><em>${day(d).getDate()}</em>${list.slice(0,3).map(e=>`<i style="--c:${CATS[e.cat][1]}">${esc(e.title)}</i>`).join('')}</button>`;
-  }
-  $('month').innerHTML=h;
-  $('dayTitle').textContent=`${md(cursor)}（${WD[wd(cursor)]}）`;
-  $('dayList').innerHTML=eventsOn(cursor).map(e=>`<button type="button" class="ev" style="--c:${CATS[e.cat][1]}" data-ev="${e.id}"><b>${CATS[e.cat][0]}</b>${esc(e.time)} ${esc(e.title)}${e.note?`<small>${esc(e.note)}</small>`:''}</button>`).join('')||'<div class="none">沒有事項</div>';
-}
 const weekAtt=()=>{const m=monday(),end=add(m,6);return S.att.filter(r=>r.date>=m&&r.date<=end)};
 const sum=list=>Math.round(list.reduce((t,r)=>t+r.hours,0)*100)/100;
 function renderNames(){
@@ -164,44 +138,11 @@ function renderAtt(){
     :'<section class="card"><div class="empty">這一週還沒有出勤紀錄</div></section>';
 }
 function render(){
-  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.tab===tab));
-  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=+p.dataset.pane!==tab);
   const m=monday();
-  $('range').textContent=tab===0?`${cursor.slice(0,4)} 年 ${+cursor.slice(5,7)} 月`:`${md(m)} – ${md(add(m,6))}`;
+  $('range').textContent=`${md(m)} – ${md(add(m,6))}`;
   $('a_date').value=cursor;
-  tab?renderAtt():renderCal();
+  renderAtt();
 }
-
-// ── 行事曆 ──
-let current=null;
-// 打 20、930、2000、20:00 都可以
-function normTime(v){
-  const x=v.normalize('NFKC').replace(/\s/g,'').replace(/[點时時.]/,':').replace(/分$/,'');
-  if(!x) return '';
-  const m=x.match(/^(\d{1,2}):?$/)||x.match(/^(\d{1,2}):(\d{2})$/)||x.match(/^(\d{1,2})(\d{2})$/);
-  if(!m) return null;
-  const h=+m[1],n=+(m[2]||0);
-  return h<24&&n<60?pad(h)+':'+pad(n):null;
-}
-function openEvent(id){
-  current=S.events.find(e=>e.id===id)||null;
-  const e=current||{cat:'shop',date:cursor,time:'',title:'',note:''};
-  $('evTitle').textContent=current?'修改事項':'新增事項';
-  for(const k of ['title','cat','date','time','note']) $('ev_'+k).value=e[k]||'';
-  $('evDel').hidden=!current;
-  $('evDlg').showModal();
-}
-$('newEv').onclick=()=>openEvent(null);
-$('evForm').addEventListener('submit',ev=>{
-  ev.preventDefault();const o={};for(const k of ['title','cat','date','time','note'])o[k]=$('ev_'+k).value.trim();
-  if(!o.title||!o.date)return;
-  const t=normTime(o.time);
-  if(t===null){alert('時間看不懂，請打像 20:00 或 2000');$('ev_time').focus();return}
-  o.time=t;
-  current?Object.assign(current,o):S.events.push({id:uid(),...o});
-  cursor=o.date;$('evDlg').close();save();render();
-});
-$('evDel').onclick=()=>{if(confirm('刪除這件事項？')){S.events=S.events.filter(e=>e!==current);$('evDlg').close();save();render()}};
 
 // ── 出勤 ──
 const clampH=v=>Math.max(0,Math.min(24,Math.round((+v||0)*100)/100));
@@ -245,15 +186,7 @@ $('copyAtt').onclick=()=>{
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tab!==undefined){tab=+d.tab;render()}
-  else if(d.move){
-    if(d.move==='0') cursor=today();
-    else if(tab===0){const x=day(cursor.slice(0,8)+'01');x.setMonth(x.getMonth()+ +d.move);cursor=iso(x)}
-    else cursor=add(cursor,7*+d.move);
-    render();
-  }
-  else if(d.day){cursor=d.day;render()}
-  else if(d.ev) openEvent(d.ev);
+  if(d.move){cursor=d.move==='0'?today():add(cursor,7*+d.move);render()}
   else if(d.pick!==undefined){picked.has(d.pick)?picked.delete(d.pick):picked.add(d.pick);renderNames()}
   else if(d.drop!==undefined){const shop=$('a_shop').value;if(confirm(`把「${d.drop}」從名單移除？已經記錄的時數不會刪掉。`)){S.roster[shop]=roster(shop).filter(n=>n!==d.drop);save();renderNames()}}
   else if(b.id==='addName') addName();
@@ -266,8 +199,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key==='rp-payroll:state-v2'){load();render()}});
 load();
 const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-$('a_shop').innerHTML=opt(SHOPS);$('ev_cat').innerHTML=opt(CATS);
-$('legend').innerHTML=Object.values(CATS).map(v=>`<span style="--c:${v[1]}">${v[0]}</span>`).join('');
+$('a_shop').innerHTML=opt(SHOPS);
 render();
 </script>
 </body>
